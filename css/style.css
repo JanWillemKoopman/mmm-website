@@ -1,8 +1,14 @@
 /* ==========================================================
    Werkt Mijn Marketing? — stijl
-   Maten zijn afgeleid van een ontwerp van 1536px breed en
-   schalen mee met de schermbreedte (via --u). Binnen de kaarten
-   schaalt alles mee met de kaartbreedte (via --c).
+
+   Homepage, drie lay-outs:
+   1. Poster   — desktop, laptop, tablet liggend: het ontwerp van
+                 1536×992 schaalt op breedte én hoogte en past
+                 altijd volledig in beeld (--u = 1 ontwerppixel).
+   2. Rijen    — tablet staand en telefoon liggend: kaarten als
+                 horizontale rijen (beeld links, tekst rechts).
+   3. Stapel   — telefoon staand: kaarten onder elkaar.
+   Binnen een kaart schaalt alles mee met de kaartbreedte (cqw).
    ========================================================== */
 
 :root {
@@ -18,7 +24,7 @@
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* 1 ontwerppixel; groeit tot max. 1600px schermbreedte */
+  /* Vervolgpagina's: 1 ontwerppixel, schaalt op breedte */
   --u: calc(min(100vw, 1600px) / 1536);
 }
 
@@ -26,7 +32,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -36,11 +45,14 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a { color: inherit; }
 
-/* ---------- Header ---------- */
+/* ==========================================================
+   Header (vervolgpagina's)
+   ========================================================== */
 
 .site-header {
   height: calc(84 * var(--u));
@@ -70,7 +82,40 @@ a { color: inherit; }
   stroke-linecap: round;
 }
 
-/* ---------- Intro ---------- */
+@media (max-width: 900px) {
+  .site-header { height: 68px; margin: 0 16px; padding-left: 4px; }
+  .brand { font-size: 19px; gap: 12px; }
+  .brand-icon { width: 42px; height: 32px; }
+}
+
+/* ==========================================================
+   Homepage — 1. Poster (standaard)
+   ========================================================== */
+
+.home {
+  /* Kleinste van breedte- en hoogteschaal; begrensd voor
+     leesbaarheid (min) en beeldscherpte (max). */
+  --u: clamp(0.5px, min(calc(100vw / 1536), calc(100vh / 992)), 1.15px);
+
+  max-width: none;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-x: clip;
+}
+
+@supports (height: 100svh) {
+  .home {
+    --u: clamp(0.5px, min(calc(100vw / 1536), calc(100svh / 992)), 1.15px);
+    min-height: 100svh;
+  }
+}
+
+.home main {
+  width: min(100%, calc(1536 * var(--u)));
+  margin-inline: auto;
+}
 
 .intro {
   padding: calc(40 * var(--u)) calc(46 * var(--u)) 0;
@@ -91,15 +136,14 @@ a { color: inherit; }
   line-height: 1.3;
   letter-spacing: -0.01em;
   margin: calc(2 * var(--u)) 0 0;
+  text-wrap: pretty;
 }
-
-/* ---------- Rolkeuze ---------- */
 
 .roles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: calc(10.5 * var(--u));
-  margin: calc(42 * var(--u)) calc(13 * var(--u)) calc(18 * var(--u)) calc(16 * var(--u));
+  margin: calc(42 * var(--u)) calc(13 * var(--u)) calc(40 * var(--u)) calc(16 * var(--u));
 }
 
 .role {
@@ -115,14 +159,15 @@ a { color: inherit; }
   color: var(--fg);
   text-decoration: none;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* 1 ontwerppixel binnen een kaart van 495px breed */
 .role > * { --c: calc(100cqw / 495); }
 
-.role--directie  { --bg: var(--teal); --fg: var(--white); --pad: 33; }
-.role--marketing { --bg: var(--pink); --fg: var(--ink);   --pad: 23; }
-.role--data      { --bg: var(--sage); --fg: var(--ink);   --pad: 26; }
+.role--directie  { --bg: var(--teal); --fg: var(--white); --pad: 33; --img: url("../img/directie.webp"); }
+.role--marketing { --bg: var(--pink); --fg: var(--ink);   --pad: 23; --img: url("../img/marketingmanager.webp"); }
+.role--data      { --bg: var(--sage); --fg: var(--ink);   --pad: 26; --img: url("../img/dataspecialist.webp"); }
 
 .role-img {
   position: absolute;
@@ -179,39 +224,121 @@ a { color: inherit; }
 }
 .role-arrow circle { transition: fill .3s; }
 
-.role:hover .role-img,
-.role:focus-visible .role-img { transform: scale(1.025); }
-
-.role:hover .role-arrow,
-.role:focus-visible .role-arrow { transform: translateX(calc(4 * var(--c))); }
-
-.role:hover .role-arrow circle,
-.role:focus-visible .role-arrow circle { fill: color-mix(in srgb, var(--fg) 14%, transparent); }
+@media (hover: hover) {
+  .role:hover .role-img { transform: scale(1.025); }
+  .role:hover .role-arrow { transform: translateX(calc(4 * var(--c))); }
+  .role:hover .role-arrow circle { fill: color-mix(in srgb, var(--fg) 14%, transparent); }
+}
 
 .role:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
+.role:focus-visible .role-arrow circle { fill: color-mix(in srgb, var(--fg) 14%, transparent); }
 
-/* ---------- Tablet & mobiel ---------- */
+/* ==========================================================
+   Homepage — gedeeld voor rijen en stapel
+   ========================================================== */
 
-@media (max-width: 900px) {
-  :root { --u: 1px; }
+@media (orientation: portrait) and (max-width: 1099px),
+       (orientation: landscape) and (max-width: 739px) {
+  .home {
+    --u: 1px;
+    --gutter: clamp(16px, 4vw, 32px);
+  }
 
-  .site-header { height: 68px; margin: 0 16px; padding-left: 4px; }
-  .brand { font-size: 19px; gap: 12px; }
-  .brand-icon { width: 42px; height: 32px; }
+  .home main {
+    width: 100%;
+    padding: 0 var(--gutter);
+  }
 
-  .intro { padding: 32px 20px 0; }
-  .intro h1 { font-size: clamp(48px, 13vw, 72px); }
-  .intro p { font-size: 19px; margin-top: 8px; }
+  .intro {
+    padding: clamp(28px, 6vw, 56px) 0 0;
+  }
+  .intro h1 {
+    font-size: clamp(38px, 9vw + 8px, 80px);
+    letter-spacing: -0.03em;
+  }
+  .intro p {
+    font-size: clamp(17px, 1.4vw + 12px, 23px);
+    margin-top: clamp(4px, 1vw, 10px);
+    text-wrap: balance;
+  }
 
   .roles {
     grid-template-columns: 1fr;
-    gap: 10px;
-    margin: 28px 12px 16px;
+    gap: clamp(10px, 2vw, 16px);
+    margin: clamp(22px, 5vw, 40px) 0 clamp(24px, 6vw, 48px);
   }
-  .roles .role { max-width: 520px; width: 100%; margin-inline: auto; }
+}
+
+/* ==========================================================
+   Homepage — 2. Rijen (tablet staand, telefoon liggend)
+   ========================================================== */
+
+@media (orientation: portrait) and (min-width: 540px) and (max-width: 1099px),
+       (orientation: landscape) and (max-width: 739px) {
+  .home main { max-width: 960px; margin-inline: auto; }
+
+  .role {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 44% 1fr;
+  }
+
+  /* Illustratie: bovenste deel van de kaart */
+  .role-img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 495 / 430;
+  }
+
+  /* Tekstvlak met hetzelfde papier als de kaart */
+  .role-text {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4cqw 4.5cqw;
+    background: var(--bg) var(--img) left bottom / 130% auto no-repeat;
+  }
+
+  .role h2 {
+    font-size: max(26px, 5.6cqw);
+    letter-spacing: -0.02em;
+  }
+  .role--marketing h2 { font-size: max(26px, 5.6cqw); letter-spacing: -0.03em; }
+
+  .role p,
+  .role--marketing p {
+    font-size: max(15px, 2.8cqw);
+    margin-top: max(6px, 1.4cqw);
+  }
+
+  .role-arrow {
+    right: 3.4cqw;
+    bottom: 3.4cqw;
+    width: 6.4cqw;
+    height: 6.4cqw;
+  }
+}
+
+/* ==========================================================
+   Homepage — 3. Stapel (telefoon staand)
+   ========================================================== */
+
+@media (orientation: portrait) and (max-width: 539px) {
+  .home main { max-width: 560px; margin-inline: auto; }
+
+  /* Iets meer lucht onder de tekst op smalle kaarten */
+  .role p { margin-top: calc(12 * var(--c)); }
+  .role-arrow {
+    width: calc(70 * var(--c));
+    height: calc(70 * var(--c));
+    right: calc(28 * var(--c));
+    bottom: calc(34 * var(--c));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
