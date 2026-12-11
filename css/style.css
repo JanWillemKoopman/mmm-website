@@ -674,7 +674,8 @@ picture source { display: none; }
 }
 
 /* ==========================================================
-   Marketingmanager — header en kop volgens het ontwerp
+   Doelgroeppagina's — header, en de kop van de marketingmanager,
+   volgens het ontwerp
 
    Drie ontwerpen, elk met eigen breedte (--W, in pixels van
    het ontwerp); alles schaalt mee met de paginabreedte:
@@ -687,32 +688,46 @@ picture source { display: none; }
    hand aan het mengpaneel.
    ========================================================== */
 
-.rolpagina--mm {
+/* Gedeeld door alle doelgroeppagina's: maateenheid en header */
+.rolpagina {
   max-width: 1920px;
   container-type: inline-size;
   --e: calc(100cqw / var(--W));
 
   /* mobiel */
   --W: 887;
-  --kop-h: 1498;
-  /* header */
   --mast-h: 273;  --icoon-y: 22;  --icoon-w: 123;  --naam-y: 17.7;  --naam: 72.7;
   --regel-y: 242.5;  --regel-h: 10;  --regel-x: 22;
-  /* terug */
+}
+
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
+  .rolpagina {
+    --W: 1086;
+    --mast-h: 239;  --icoon-y: 20;  --icoon-w: 109;  --naam-y: 14.3;  --naam: 63.9;
+    --regel-y: 210;  --regel-h: 9;  --regel-x: 29;
+  }
+}
+
+@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
+  .rolpagina {
+    --W: 1672;
+    --mast-h: 187;  --icoon-y: 19;  --icoon-w: 78;  --naam-y: 10;  --naam: 49.9;
+    --regel-y: 160;  --regel-h: 8;  --regel-x: 39;
+  }
+}
+
+/* Kop van de marketingmanager */
+.rolpagina--mm {
+  --kop-h: 1498;
   --terug-x: 61;  --terug-y: 45.2;  --terug: 45.1;
-  /* lagen */
   --papier-x: 0;  --papier-y: 96;  --papier-w: 874;
   --hand-x: 0;    --hand-y: 688;   --hand-w: 887;
-  /* vraag */
   --titel-x: 71.5;  --titel-y: 272.4;  --titel: 113.5;  --titel-lh: 111.7;
 }
 
 @media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
   .rolpagina--mm {
-    --W: 1086;
     --kop-h: 1207;
-    --mast-h: 239;  --icoon-y: 20;  --icoon-w: 109;  --naam-y: 14.3;  --naam: 63.9;
-    --regel-y: 210;  --regel-h: 9;  --regel-x: 29;
     --terug-x: 53;  --terug-y: 38.5;  --terug: 36.4;
     --papier-x: 0;  --papier-y: 54;  --papier-w: 904;
     --hand-x: 0;    --hand-y: 417;  --hand-w: 1086;
@@ -722,10 +737,7 @@ picture source { display: none; }
 
 @media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
   .rolpagina--mm {
-    --W: 1672;
     --kop-h: 752;
-    --mast-h: 187;  --icoon-y: 19;  --icoon-w: 78;  --naam-y: 10;  --naam: 49.9;
-    --regel-y: 160;  --regel-h: 8;  --regel-x: 39;
     --terug-x: 73;  --terug-y: 33.4;  --terug: 31;
     --papier-x: 11;  --papier-y: 41;  --papier-w: 1030;
     --hand-x: 538;   --hand-y: 21;   --hand-w: 1134;
