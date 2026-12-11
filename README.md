@@ -18,9 +18,15 @@ Elke kaart is een papieren poster in twee lagen:
 | `mobiel-<rol>-…` | dezelfde twee lagen voor de mobiele (liggende) kaarten |
 | `papier-<rol>.webp` | effen papier voor de kop van de vervolgpagina |
 | `<rol>.webp`, `mobiel-<rol>.webp` | de oorspronkelijke collages (bronbeeld, niet meer gebruikt op de site) |
+| `[tablet-\|mobiel-]marketingmanager-kop-papier.webp` | kop marketingmanager: het gescheurde vel (zonder tekst) per ontwerp |
+| `[tablet-\|mobiel-]marketingmanager-kop-hand.webp` | kop marketingmanager: de hand aan het mengpaneel per ontwerp |
+| `roze-textuur.webp` | naadloze tegel met de roze papierstructuur van de kop |
 
 De positie van elke laag staat in `css/style.css` (per rol `--x`, `--y`, `--w` in pixels van het bronbeeld),
 net als het gebaar bij aanwijzen (`--mx`, `--my`).
+
+De kop van `doelgroep/marketing-manager.html` volgt drie ontwerpen (mobiel 887, tablet 1086, desktop 1672 pixels breed);
+alle maten staan als ontwerppixels in `css/style.css` onder "Marketingmanager" en schalen mee met de paginabreedte.
 
 Bekijken: open `index.html` in je browser, of zet GitHub Pages aan (Settings → Pages → branch `main`, map `/`).
 De overgang tussen pagina's werkt alleen via een webserver (niet via `file://`), bijvoorbeeld `python3 -m http.server`.
