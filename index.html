@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="expect" href="#rollen" blocking="render">
+  <script src="js/poster.js"></script>
 </head>
 <body class="home">
   <header class="site-header home-header">
@@ -25,16 +27,38 @@
   </header>
   <main>
     <section class="intro">
-      <h1>Wat is jouw rol?</h1>
-      <p><span class="t-desk">Ontdek wat media mix modeling voor jou kan betekenen.</span><span class="t-mob">Kies de uitleg die bij jouw rol past.</span></p>
+      <h1>Wat is <span class="pencil-word">jouw<svg class="pencil" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="potlood" x="-4%" y="-60%" width="108%" height="220%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="ruis"/>
+            <feDisplacementMap in="SourceGraphic" in2="ruis" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+            <feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="11" result="korrel"/>
+            <feColorMatrix in="korrel" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.55" result="korrelmasker"/>
+            <feComposite in="rand" in2="korrelmasker" operator="in"/>
+          </filter>
+        </defs>
+        <g filter="url(#potlood)">
+          <path d="M3 11.6 C 37 12.4, 50 5.2, 97 4.4"/>
+          <path class="pencil-return" d="M10 12.6 C 41 12.8, 57 6.6, 93 5.6"/>
+        </g>
+      </svg></span> rol?</h1>
+      <p><span class="t-desk">Ontdek wat media mix modeling voor jou kan betekenen.</span><span class="t-mob">Ontdek wat media mix modeling voor jou betekent.</span></p>
     </section>
 
-    <nav class="roles" aria-label="Kies je rol">
+    <nav class="roles" id="rollen" aria-label="Kies je rol">
       <a class="role role--directie" href="doelgroep/directie.html">
-        <picture>
-          <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-directie.webp" width="985" height="331">
-          <img class="role-img" src="img/directie.webp" alt="" width="494" height="716">
-        </picture>
+        <div class="role-art" aria-hidden="true">
+          <div class="role-canvas">
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-directie-papier.webp" width="985" height="331">
+              <img class="role-base" src="img/directie-papier.webp" alt="" width="494" height="716">
+            </picture>
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-directie-laag.webp" width="406" height="320">
+              <img class="role-cut" src="img/directie-laag.webp" alt="" width="454" height="391">
+            </picture>
+          </div>
+        </div>
         <div class="role-text">
           <h2>Directie</h2>
           <p>Wat levert ons<br> marketingbudget op?</p>
@@ -46,10 +70,18 @@
       </a>
 
       <a class="role role--marketing" href="doelgroep/marketing-manager.html">
-        <picture>
-          <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-marketingmanager.webp" width="985" height="329">
-          <img class="role-img" src="img/marketingmanager.webp" alt="" width="491" height="716">
-        </picture>
+        <div class="role-art" aria-hidden="true">
+          <div class="role-canvas">
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-marketingmanager-papier.webp" width="985" height="329">
+              <img class="role-base" src="img/marketingmanager-papier.webp" alt="" width="491" height="716">
+            </picture>
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-marketingmanager-laag.webp" width="270" height="269">
+              <img class="role-cut" src="img/marketingmanager-laag.webp" alt="" width="293" height="319">
+            </picture>
+          </div>
+        </div>
         <div class="role-text">
           <h2>Marketingmanager</h2>
           <p><span class="t-desk">Hoe verdeel ik het budget<br> en onderbouw ik mijn keuzes?</span><span class="t-mob">Hoe verdeel en<br> verantwoord ik mijn<br> budget?</span></p>
@@ -61,10 +93,18 @@
       </a>
 
       <a class="role role--data" href="doelgroep/data-specialist.html">
-        <picture>
-          <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-dataspecialist.webp" width="985" height="338">
-          <img class="role-img" src="img/dataspecialist.webp" alt="" width="490" height="716">
-        </picture>
+        <div class="role-art" aria-hidden="true">
+          <div class="role-canvas">
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-dataspecialist-papier.webp" width="985" height="338">
+              <img class="role-base" src="img/dataspecialist-papier.webp" alt="" width="490" height="716">
+            </picture>
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 539px)" srcset="img/mobiel-dataspecialist-laag.webp" width="324" height="193">
+              <img class="role-cut" src="img/dataspecialist-laag.webp" alt="" width="383" height="338">
+            </picture>
+          </div>
+        </div>
         <div class="role-text">
           <h2>Dataspecialist</h2>
           <p><span class="t-desk">Hoe bouw en toets ik een<br> betrouwbaar model?</span><span class="t-mob">Hoe bouw en toets<br> ik het model?</span></p>

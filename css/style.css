@@ -9,6 +9,15 @@
                  horizontale rijen (beeld links, tekst rechts).
    3. Stapel   — telefoon staand: kaarten onder elkaar.
    Binnen een kaart schaalt alles mee met de kaartbreedte (cqw).
+
+   Elke kaart is een papieren poster in twee lagen:
+   - role-base: het papier met de collage, waaruit het
+     hoofdelement is weggeknipt (en het papier eronder aangevuld);
+   - role-cut:  dat ene uitgeknipte element met een eigen
+     schaduw, dat los van het papier ligt en bij aanwijzen
+     (of toetsenbordfocus) een klein gebaar maakt.
+   Posities staan per rol als ontwerppixels van het beeld
+   (--W × --H) in --x, --y, --w; de beweging in --mx, --my.
    ========================================================== */
 
 :root {
@@ -168,23 +177,51 @@ a { color: inherit; }
 /* 1 ontwerppixel binnen een kaart van 495px breed */
 .role > * { --c: calc(100cqw / 495); }
 
-.role--directie  { --bg: var(--teal); --fg: var(--white); --pad: 33; --img: url("../img/directie.webp"); }
-.role--marketing { --bg: var(--pink); --fg: var(--ink);   --pad: 23; --img: url("../img/marketingmanager.webp"); }
-.role--data      { --bg: var(--sage); --fg: var(--ink);   --pad: 26; --img: url("../img/dataspecialist.webp"); }
+.role--directie  { --bg: var(--teal); --fg: var(--white); --pad: 33; --img: url("../img/directie-papier.webp"); }
+.role--marketing { --bg: var(--pink); --fg: var(--ink);   --pad: 23; --img: url("../img/marketingmanager-papier.webp"); }
+.role--data      { --bg: var(--sage); --fg: var(--ink);   --pad: 26; --img: url("../img/dataspecialist-papier.webp"); }
+
+/* Beeldlagen (ontwerppixels van het beeld) */
+.role--directie  { --W: 494; --H: 716; --x: 0;   --y: 42;  --w: 454; --mx: 3;   --my: 0;   --ease: cubic-bezier(.25, .7, .25, 1); }
+.role--marketing { --W: 491; --H: 716; --x: 198; --y: 0;   --w: 293; --mx: 5.1; --my: -21; --ease: cubic-bezier(.3, 1.35, .55, 1); }
+.role--data      { --W: 490; --H: 716; --x: 107; --y: 171; --w: 383; --mx: 7;   --my: 5;   --ease: cubic-bezier(.25, .7, .25, 1); }
 
 picture { display: contents; }
 picture source { display: none; }
 .t-mob { display: none; }
 
-.role-img {
+.role-art {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+
+.role-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--W) / var(--H);
+  container-type: inline-size;
+}
+
+.role-base {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
 }
+
+/* Het element dat loskomt van het papier */
+.role-cut {
+  position: absolute;
+  left: calc(var(--x) / var(--W) * 100%);
+  top: calc(var(--y) / var(--H) * 100%);
+  width: calc(var(--w) / var(--W) * 100%);
+  height: auto;
+  transition: transform .45s var(--ease);
+  will-change: transform;
+}
+
+/* Het gebaar: 1 ontwerppixel = 100cqw / --W */
+.role-cut { --move: translate(calc(var(--mx) * 100cqw / var(--W)), calc(var(--my) * 100cqw / var(--W))); }
 
 .role-text {
   position: absolute;
@@ -231,17 +268,62 @@ picture source { display: none; }
 }
 .role-arrow circle { transition: fill .3s; }
 
+/* Aanwijzen met de muis en toetsenbordfocus: hetzelfde gebaar */
 @media (hover: hover) {
-  .role:hover .role-img { transform: scale(1.025); }
+  .role:hover .role-cut { transform: var(--move); }
   .role:hover .role-arrow { transform: translateX(calc(4 * var(--c))); }
   .role:hover .role-arrow circle { fill: color-mix(in srgb, var(--fg) 14%, transparent); }
 }
 
+.role:focus-visible .role-cut { transform: var(--move); }
+.role:focus-visible .role-arrow { transform: translateX(calc(4 * var(--c))); }
+.role:focus-visible .role-arrow circle { fill: color-mix(in srgb, var(--fg) 14%, transparent); }
+
+.role:focus { outline: none; }
 .role:focus-visible {
   outline: 3px solid var(--ink);
-  outline-offset: 3px;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--cream);
 }
-.role:focus-visible .role-arrow circle { fill: color-mix(in srgb, var(--fg) 14%, transparent); }
+
+/* Aanraken (telefoon, tablet): alleen het ronde pijltje reageert.
+   Groene kaart: crème cirkel met donkergroene pijl; de andere
+   twee: donkere cirkel met een pijl in de kaartkleur. */
+.role-arrow path { transition: stroke .15s; }
+.role-arrow circle { transition: fill .15s, stroke .15s; }
+
+@media (hover: none) {
+  .role:active .role-arrow circle,
+  .role.is-chosen .role-arrow circle { fill: var(--ink); stroke: var(--ink); }
+  .role:active .role-arrow path,
+  .role.is-chosen .role-arrow path { stroke: var(--bg); }
+
+  .role--directie:active .role-arrow circle,
+  .role--directie.is-chosen .role-arrow circle { fill: var(--cream); stroke: var(--cream); }
+  .role--directie:active .role-arrow path,
+  .role--directie.is-chosen .role-arrow path { stroke: var(--teal); }
+}
+
+/* Potloodstreep onder 'jouw' (alleen op mobiel zichtbaar) */
+.pencil-word {
+  position: relative;
+  white-space: nowrap;
+}
+.pencil {
+  display: none;
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  bottom: -0.1em;
+  height: 0.26em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.pencil .pencil-return { stroke-width: 1.4; opacity: .55; }
 
 /* ==========================================================
    Homepage — gedeeld voor rijen en stapel
@@ -272,6 +354,8 @@ picture source { display: none; }
     text-wrap: balance;
   }
 
+  .pencil { display: block; }
+
   .roles {
     grid-template-columns: 1fr;
     gap: clamp(10px, 2vw, 16px);
@@ -294,11 +378,10 @@ picture source { display: none; }
   }
 
   /* Illustratie: bovenste deel van de kaart */
-  .role-img {
+  .role-art {
     grid-area: 1 / 1;
-    position: static;
-    width: 100%;
-    height: auto;
+    position: relative;
+    inset: auto;
     aspect-ratio: 495 / 430;
   }
 
@@ -362,14 +445,16 @@ picture source { display: none; }
     height: max(21px, calc(48 * var(--p)));
   }
 
-  /* Inhoud gecentreerd in de ruimte onder de header */
+  /* Inhoud in de ruimte onder de header; de kop staat
+     ca. 28px hoger dan het midden (compacte introductie) */
   .home main {
     max-width: none;
-    padding: 0;
+    padding: 0 0 36px;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    justify-content: safe center;
   }
 
   .t-desk { display: none; }
@@ -384,19 +469,20 @@ picture source { display: none; }
   }
   .intro p {
     font-size: max(16px, calc(45 * var(--p)));
-    margin-top: calc(8 * var(--p));
-    text-wrap: wrap;
+    margin-top: calc(14 * var(--p));
+    text-wrap: pretty;
   }
+  .pencil { bottom: -0.08em; }
 
   .roles {
     gap: calc(19 * var(--p));
     margin: calc(42 * var(--p)) calc(18 * var(--p)) max(24px, calc(56 * var(--p))) calc(17 * var(--p));
   }
 
-  .role { aspect-ratio: var(--ar-m); }
-  .role--directie  { --ar-m: 985 / 331; }
-  .role--marketing { --ar-m: 985 / 329; }
-  .role--data      { --ar-m: 985 / 338; }
+  .role { aspect-ratio: var(--W) / var(--H); }
+  .role--directie  { --W: 985; --H: 331; --x: 0;   --y: 11;  --w: 406; }
+  .role--marketing { --W: 985; --H: 329; --x: 146; --y: 0;   --w: 270; }
+  .role--data      { --W: 985; --H: 338; --x: 102; --y: 145; --w: 324; }
 
   .role > * { --m: calc(100cqw / 985); }
 
@@ -435,47 +521,163 @@ picture source { display: none; }
   }
 }
 
+/* ==========================================================
+   Overgang homepage ↔ vervolgpagina (alleen als beweging mag)
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition-group(rol-beeld) {
+  animation-duration: .55s;
+  animation-timing-function: cubic-bezier(.3, .7, .2, 1);
+}
+::view-transition-old(rol-beeld),
+::view-transition-new(rol-beeld) {
+  animation-duration: .55s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .3s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
 
 /* ==========================================================
-   Doelgroeppagina's (tijdelijk)
+   Doelgroeppagina's
+
+   Bovenaan keert de gekozen poster terug: hetzelfde papier
+   en hetzelfde uitgeknipte element (directie: de kijker,
+   marketing: de hand, data: het ruitjespapier). Het element
+   ligt, net als op de kaart, tegen de rand waar het in de
+   collage is afgesneden.
    ========================================================== */
 
-.subpage {
-  max-width: 760px;
-  margin: 72px auto 96px;
-  padding: 0 24px;
+.rol-hero {
+  --bg: var(--teal);
+  --fg: var(--white);
+  --papier: url("../img/papier-directie.webp");
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  min-height: clamp(320px, 30vw, 470px);
+  background: var(--bg) var(--papier) center / cover;
+  color: var(--fg);
+  overflow: hidden;
 }
-.subpage .back {
+.rol-hero--directie  { --bg: var(--teal); --fg: var(--white); --papier: url("../img/papier-directie.webp"); }
+.rol-hero--marketing { --bg: var(--pink); --fg: var(--ink);   --papier: url("../img/papier-marketingmanager.webp"); }
+.rol-hero--data      { --bg: var(--sage); --fg: var(--ink);   --papier: url("../img/papier-dataspecialist.webp"); }
+
+.rol-hero__tekst {
+  align-self: center;
+  padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 64px);
+}
+
+.rol-hero .back {
   display: inline-block;
   font-size: 17px;
   text-decoration: none;
-  margin-bottom: 32px;
-  opacity: .75;
+  margin-bottom: clamp(20px, 3vw, 36px);
+  opacity: .8;
 }
-.subpage .back:hover { opacity: 1; }
-.subpage .pill {
-  display: inline-block;
+.rol-hero .back:hover { opacity: 1; text-decoration: underline; }
+
+.rol-hero .pill {
+  display: block;
+  width: fit-content;
   font-size: 15px;
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 999px;
-  background: var(--role-bg, var(--ink));
-  color: var(--role-fg, #fff);
-  margin-bottom: 20px;
+  border: 1.5px solid currentColor;
+  margin-bottom: 18px;
 }
-.subpage h1 {
+
+.rol-hero h1 {
   font-family: var(--serif);
   font-variation-settings: "opsz" 72;
   font-weight: 500;
-  font-size: clamp(40px, 6vw, 64px);
+  font-size: clamp(34px, 4.2vw, 62px);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  margin: 0 0 20px;
+  margin: 0;
+  max-width: 14em;
+  text-wrap: balance;
 }
-.subpage p { font-size: 20px; line-height: 1.5; }
+
+.rol-hero__beeld {
+  position: relative;
+  min-height: 240px;
+}
+.rol-hero__beeld img {
+  position: absolute;
+  height: auto;
+  view-transition-name: rol-beeld;
+}
+
+/* Marketing: de hand komt van boven rechts binnen */
+.rol-hero--marketing .rol-hero__beeld img {
+  top: 0;
+  right: 0;
+  width: auto;
+  height: 96%;
+  max-height: 440px;
+}
+
+/* Directie: de kijker staat linksonder, kijkt naar de tekst */
+.rol-hero--directie { grid-template-columns: minmax(0, 50%) minmax(0, 1fr); }
+.rol-hero--directie .rol-hero__beeld { order: -1; }
+.rol-hero--directie .rol-hero__beeld img {
+  left: 0;
+  bottom: 0;
+  width: auto;
+  height: 92%;
+  max-height: 440px;
+}
+
+/* Data: het voorste vel met de hand, tegen de rechterrand */
+.rol-hero--data .rol-hero__beeld img {
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: auto;
+  height: 86%;
+  max-height: 400px;
+}
+
+@media (max-width: 699px) {
+  .rol-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .rol-hero__tekst { padding: 24px 20px 32px; }
+  .rol-hero__beeld { min-height: 0; height: clamp(190px, 52vw, 300px); }
+
+  .rol-hero--marketing .rol-hero__beeld,
+  .rol-hero--data .rol-hero__beeld { order: -1; }
+  .rol-hero--marketing .rol-hero__tekst,
+  .rol-hero--data .rol-hero__tekst { padding-top: 8px; }
+
+  .rol-hero--directie { grid-template-columns: 1fr; }
+  .rol-hero--directie .rol-hero__beeld { order: 0; }
+  .rol-hero--directie .rol-hero__tekst { padding-bottom: 8px; }
+
+  .rol-hero--marketing .rol-hero__beeld img,
+  .rol-hero--directie .rol-hero__beeld img { height: 100%; }
+  .rol-hero--data .rol-hero__beeld img { height: 92%; }
+}
+
+.subpage {
+  max-width: 760px;
+  margin: clamp(40px, 6vw, 72px) auto 96px;
+  padding: 0 24px;
+}
+.subpage p { font-size: 20px; line-height: 1.5; margin-top: 0; }
 .subpage .placeholder {
   margin-top: 40px;
   padding: 24px;

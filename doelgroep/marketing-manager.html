@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="expect" href="#rol-beeld" blocking="render">
 </head>
-<body style="--role-bg: var(--pink); --role-fg: var(--ink)">
+<body class="rolpagina">
   <header class="site-header">
     <a class="brand" href="../index.html">
       <svg class="brand-icon" viewBox="0 0 56 42" aria-hidden="true">
@@ -21,10 +22,19 @@
     </a>
   </header>
 
+  <!-- Dezelfde poster als op de homepage, opengeslagen -->
+  <section class="rol-hero rol-hero--marketing">
+    <div class="rol-hero__tekst">
+      <a class="back" href="../index.html">← Terug naar overzicht</a>
+      <span class="pill">Marketingmanager</span>
+      <h1>Hoe verdeel ik het budget en onderbouw ik mijn keuzes?</h1>
+    </div>
+    <div class="rol-hero__beeld" aria-hidden="true">
+      <img id="rol-beeld" src="../img/marketingmanager-laag.webp" alt="" width="293" height="319">
+    </div>
+  </section>
+
   <main class="subpage">
-    <a class="back" href="../index.html">← Terug naar overzicht</a><br>
-    <span class="pill">Marketingmanager</span>
-    <h1>Hoe verdeel ik het budget en onderbouw ik mijn keuzes?</h1>
     <p>Verantwoord je keuzes richting directie en stuur je team aan op de kanalen die écht werken.</p>
     <div class="placeholder">Deze pagina wordt nog uitgewerkt met meer uitleg over media mix modeling voor de marketingmanager.</div>
   </main>

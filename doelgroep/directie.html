@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="expect" href="#rol-beeld" blocking="render">
 </head>
-<body style="--role-bg: var(--teal); --role-fg: #fff">
+<body class="rolpagina">
   <header class="site-header">
     <a class="brand" href="../index.html">
       <svg class="brand-icon" viewBox="0 0 56 42" aria-hidden="true">
@@ -21,10 +22,19 @@
     </a>
   </header>
 
+  <!-- Dezelfde poster als op de homepage, opengeslagen -->
+  <section class="rol-hero rol-hero--directie">
+    <div class="rol-hero__tekst">
+      <a class="back" href="../index.html">← Terug naar overzicht</a>
+      <span class="pill">Directie</span>
+      <h1>Wat levert ons marketingbudget op?</h1>
+    </div>
+    <div class="rol-hero__beeld" aria-hidden="true">
+      <img id="rol-beeld" src="../img/directie-laag.webp" alt="" width="454" height="391">
+    </div>
+  </section>
+
   <main class="subpage">
-    <a class="back" href="../index.html">← Terug naar overzicht</a><br>
-    <span class="pill">Directie</span>
-    <h1>Wat levert ons marketingbudget op?</h1>
     <p>Krijg grip op het rendement van je marketing en weet of je de juiste strategie volgt.</p>
     <div class="placeholder">Deze pagina wordt nog uitgewerkt met meer uitleg over media mix modeling voor de directie.</div>
   </main>
