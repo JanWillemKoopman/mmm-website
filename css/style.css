@@ -169,6 +169,10 @@ a { color: inherit; }
 .role--marketing { --bg: var(--pink); --fg: var(--ink);   --pad: 23; --img: url("../img/marketingmanager.webp"); }
 .role--data      { --bg: var(--sage); --fg: var(--ink);   --pad: 26; --img: url("../img/dataspecialist.webp"); }
 
+picture { display: contents; }
+picture source { display: none; }
+.t-mob { display: none; }
+
 .role-img {
   position: absolute;
   inset: 0;
@@ -288,6 +292,7 @@ a { color: inherit; }
 
   /* Illustratie: bovenste deel van de kaart */
   .role-img {
+    grid-area: 1 / 1;
     position: static;
     width: 100%;
     height: auto;
@@ -296,6 +301,7 @@ a { color: inherit; }
 
   /* Tekstvlak met hetzelfde papier als de kaart */
   .role-text {
+    grid-area: 1 / 2;
     position: static;
     display: flex;
     flex-direction: column;
@@ -325,19 +331,79 @@ a { color: inherit; }
 }
 
 /* ==========================================================
-   Homepage — 3. Stapel (telefoon staand)
+   Homepage — 3. Telefoon staand (eigen mobiel ontwerp)
+   Maten afgeleid van een ontwerp van 1024px breed (--p);
+   binnen een kaart van 985px breed (--m).
    ========================================================== */
 
 @media (orientation: portrait) and (max-width: 539px) {
-  .home main { max-width: 560px; margin-inline: auto; }
+  .home {
+    --p: calc(100vw / 1024);
+    justify-content: center;
+  }
 
-  /* Iets meer lucht onder de tekst op smalle kaarten */
-  .role p { margin-top: calc(12 * var(--c)); }
+  .home main { max-width: none; padding: 0; }
+
+  .t-desk { display: none; }
+  .t-mob { display: inline; }
+
+  .intro {
+    padding: max(28px, calc(72 * var(--p))) calc(38 * var(--p)) 0;
+  }
+  .intro h1 {
+    font-size: calc(108 * var(--p));
+    letter-spacing: -0.025em;
+  }
+  .intro p {
+    font-size: max(16px, calc(45 * var(--p)));
+    margin-top: calc(8 * var(--p));
+    text-wrap: wrap;
+  }
+
+  .roles {
+    gap: calc(19 * var(--p));
+    margin: calc(42 * var(--p)) calc(18 * var(--p)) max(24px, calc(56 * var(--p))) calc(17 * var(--p));
+  }
+
+  .role { aspect-ratio: var(--ar-m); }
+  .role--directie  { --ar-m: 985 / 331; }
+  .role--marketing { --ar-m: 985 / 329; }
+  .role--data      { --ar-m: 985 / 338; }
+
+  .role > * { --m: calc(100cqw / 985); }
+
+  .role-text {
+    left: calc(438 * var(--m));
+    right: calc(10 * var(--m));
+    top: calc(40 * var(--m));
+  }
+  .role--marketing .role-text { top: calc(37 * var(--m)); }
+  .role--data .role-text      { top: calc(35 * var(--m)); }
+
+  .role h2 {
+    font-size: calc(73 * var(--m));
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .role--marketing h2 {
+    font-size: calc(64 * var(--m));
+    letter-spacing: -0.03em;
+  }
+  .role--data h2 { letter-spacing: -0.012em; }
+
+  .role p,
+  .role--marketing p {
+    font-size: max(15px, calc(42 * var(--m)));
+    line-height: 1.1;
+    letter-spacing: 0;
+    margin-top: calc(10 * var(--m));
+  }
+
   .role-arrow {
-    width: calc(70 * var(--c));
-    height: calc(70 * var(--c));
-    right: calc(28 * var(--c));
-    bottom: calc(34 * var(--c));
+    width: calc(71 * var(--m));
+    height: calc(71 * var(--m));
+    right: calc(26 * var(--m));
+    bottom: calc(30 * var(--m));
   }
 }
 
