@@ -546,102 +546,6 @@ picture source { display: none; }
   *, *::before, *::after { transition: none !important; }
 }
 
-/* ==========================================================
-   Doelgroeppagina's
-
-   Bovenaan keert de gekozen poster terug: hetzelfde papier
-   en hetzelfde uitgeknipte element (directie: de kijker,
-   marketing: de hand, data: het ruitjespapier). Het element
-   ligt, net als op de kaart, tegen de rand waar het in de
-   collage is afgesneden.
-   ========================================================== */
-
-.rol-hero {
-  --bg: var(--teal);
-  --fg: var(--white);
-  --papier: url("../img/papier-directie.webp");
-
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
-  min-height: clamp(320px, 30vw, 470px);
-  background: var(--bg) var(--papier) center / cover;
-  color: var(--fg);
-  overflow: hidden;
-}
-.rol-hero--data      { --bg: var(--sage); --fg: var(--ink);   --papier: url("../img/papier-dataspecialist.webp"); }
-
-.rol-hero__tekst {
-  align-self: center;
-  padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 64px);
-}
-
-.rol-hero .back {
-  display: inline-block;
-  font-size: 17px;
-  text-decoration: none;
-  margin-bottom: clamp(20px, 3vw, 36px);
-  opacity: .8;
-}
-.rol-hero .back:hover { opacity: 1; text-decoration: underline; }
-
-.rol-hero .pill {
-  display: block;
-  width: fit-content;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1.5px solid currentColor;
-  margin-bottom: 18px;
-}
-
-.rol-hero h1 {
-  font-family: var(--serif);
-  font-variation-settings: "opsz" 72;
-  font-weight: 500;
-  font-size: clamp(34px, 4.2vw, 62px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin: 0;
-  max-width: 14em;
-  text-wrap: balance;
-}
-
-.rol-hero__beeld {
-  position: relative;
-  min-height: 240px;
-}
-.rol-hero__beeld img {
-  position: absolute;
-  height: auto;
-  view-transition-name: rol-beeld;
-}
-
-/* Data: het voorste vel met de hand, tegen de rechterrand */
-.rol-hero--data .rol-hero__beeld img {
-  right: 0;
-  top: 50%;
-  translate: 0 -50%;
-  width: auto;
-  height: 86%;
-  max-height: 400px;
-}
-
-@media (max-width: 699px) {
-  .rol-hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-  .rol-hero__tekst { padding: 24px 20px 32px; }
-  .rol-hero__beeld { min-height: 0; height: clamp(190px, 52vw, 300px); }
-
-  .rol-hero--data .rol-hero__beeld { order: -1; }
-  .rol-hero--data .rol-hero__tekst { padding-top: 8px; }
-
-  .rol-hero--data .rol-hero__beeld img { height: 92%; }
-}
-
 .subpage {
   max-width: 760px;
   margin: clamp(40px, 6vw, 72px) auto 96px;
@@ -657,8 +561,7 @@ picture source { display: none; }
 }
 
 /* ==========================================================
-   Doelgroeppagina's — header, en de koppen van marketingmanager
-   en directie,
+   Doelgroeppagina's — header en de koppen,
    volgens het ontwerp
 
    Drie ontwerpen, elk met eigen breedte (--W, in pixels van
@@ -752,6 +655,29 @@ picture source { display: none; }
   }
 }
 
+/* Kop van de dataspecialist: één collagelaag (vel, grafiek, hand) */
+.rolpagina--data {
+  --kop-h: 1499;
+  --collage-x: 0;  --collage-y: 103;  --collage-w: 887;
+  --titel-x: 72;  --titel-y: 245.6;  --titel: 122;  --titel-lh: 118;
+}
+
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
+  .rolpagina--data {
+    --kop-h: 1207;
+    --collage-x: 0;  --collage-y: 43;  --collage-w: 1086;
+    --titel-x: 77.8;  --titel-y: 195;  --titel: 106;  --titel-lh: 96.7;
+  }
+}
+
+@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
+  .rolpagina--data {
+    --kop-h: 752;
+    --collage-x: 33;  --collage-y: 71;  --collage-w: 1639;
+    --titel-x: 114.4;  --titel-y: 178;  --titel: 91;  --titel-lh: 95;
+  }
+}
+
 /* Header: logo gecentreerd, dubbele lijn, en een volle lijn
    op de rand met de kop */
 .mast {
@@ -825,6 +751,7 @@ picture source { display: none; }
 }
 .rol-kop--marketing { --kop-kleur: #FC715C; --kop-textuur: url("../img/roze-textuur.webp"); }
 .rol-kop--directie  { --kop-kleur: #01412A; --kop-textuur: url("../img/groen-textuur.webp"); }
+.rol-kop--data      { --kop-kleur: #C9D583; --kop-textuur: url("../img/salie-textuur.webp"); }
 
 /* Op groen staat de terug-link in crème */
 .rol-kop--directie .rol-kop__terug { color: var(--cream); }
