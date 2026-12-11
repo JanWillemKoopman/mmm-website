@@ -88,6 +88,9 @@ a { color: inherit; }
   .brand-icon { width: 42px; height: 32px; }
 }
 
+/* De homepage toont de header alleen op telefoons (zie onder) */
+.home-header { display: none; }
+
 /* ==========================================================
    Homepage — 1. Poster (standaard)
    ========================================================== */
@@ -339,16 +342,41 @@ picture source { display: none; }
 @media (orientation: portrait) and (max-width: 539px) {
   .home {
     --p: calc(100vw / 1024);
-    justify-content: center;
+    justify-content: flex-start;
   }
 
-  .home main { max-width: none; padding: 0; }
+  /* Logo en naam bovenaan, zoals in het mobiele ontwerp */
+  .home-header {
+    display: flex;
+    flex: none;
+    height: max(48px, calc(103 * var(--p)));
+    margin: 0 calc(39 * var(--p)) 0 calc(40 * var(--p));
+    padding-left: calc(8 * var(--p));
+  }
+  .home-header .brand {
+    font-size: max(16px, calc(32 * var(--p)));
+    gap: calc(21 * var(--p));
+  }
+  .home-header .brand-icon {
+    width: max(28px, calc(64 * var(--p)));
+    height: max(21px, calc(48 * var(--p)));
+  }
+
+  /* Inhoud gecentreerd in de ruimte onder de header */
+  .home main {
+    max-width: none;
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
   .t-desk { display: none; }
   .t-mob { display: inline; }
 
   .intro {
-    padding: max(28px, calc(72 * var(--p))) calc(38 * var(--p)) 0;
+    padding: max(20px, calc(46 * var(--p))) calc(38 * var(--p)) 0;
   }
   .intro h1 {
     font-size: calc(108 * var(--p));
