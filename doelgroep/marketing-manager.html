@@ -10,28 +10,36 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="expect" href="#rol-beeld" blocking="render">
 </head>
-<body class="rolpagina">
-  <header class="site-header">
-    <a class="brand" href="../index.html">
-      <svg class="brand-icon" viewBox="0 0 56 42" aria-hidden="true">
-        <path d="M2 30 C 30 30, 26 4, 54 4"/>
-        <path d="M2 35 C 30 35, 26 14, 54 14"/>
-        <path d="M2 39.5 C 30 39.5, 26 24.5, 54 24.5"/>
+<body class="rolpagina rolpagina--mm">
+  <header class="mast">
+    <a class="mast__merk" href="../index.html">
+      <svg class="mast__icoon" viewBox="0 0 124 85" aria-hidden="true">
+        <path d="M3.2 59.5 C 67 59.5, 54 3.2, 120.8 3.2"/>
+        <path d="M3.2 71 C 68 71, 55 24, 120.8 24"/>
+        <path d="M3.2 81.8 C 71 81.8, 52 47.5, 120.8 47.5"/>
       </svg>
-      <span>Werkt Mijn Marketing?</span>
+      <span class="mast__naam">Werkt Mijn Marketing?</span>
     </a>
   </header>
 
-  <!-- Dezelfde poster als op de homepage, opengeslagen -->
-  <section class="rol-hero rol-hero--marketing">
-    <div class="rol-hero__tekst">
-      <a class="back" href="../index.html">← Terug naar overzicht</a>
-      <span class="pill">Marketingmanager</span>
-      <h1>Hoe verdeel ik het budget en onderbouw ik mijn keuzes?</h1>
-    </div>
-    <div class="rol-hero__beeld" aria-hidden="true">
-      <img id="rol-beeld" src="../img/marketingmanager-laag.webp" alt="" width="293" height="319">
-    </div>
+  <!-- Kop volgens het ontwerp: gescheurd papier met de vraag,
+       de hand aan het mengpaneel (zelfde hand als op de kaart) -->
+  <section class="mm-kop">
+    <a class="mm-kop__terug" href="../index.html">
+      <svg viewBox="0 0 24 18" aria-hidden="true"><path d="M23 9H1.5M9 1.5 1.5 9 9 16.5"/></svg>
+      <span>Terug naar overzicht</span>
+    </a>
+    <picture>
+      <source media="(min-width: 1024px), (orientation: landscape) and (min-width: 600px)" srcset="../img/marketingmanager-kop-papier.webp" width="1030" height="579">
+      <source media="(min-width: 600px)" srcset="../img/tablet-marketingmanager-kop-papier.webp" width="904" height="766">
+      <img class="mm-kop__papier" src="../img/mobiel-marketingmanager-kop-papier.webp" alt="" width="874" height="905">
+    </picture>
+    <h1 class="mm-kop__titel">Hoe verdeel ik<br class="br-t br-m"> het<br class="br-d"> budget en<br class="br-t br-m"> onderbouw<br class="br-d br-t"> ik<br class="br-m"> mijn keuzes?</h1>
+    <picture>
+      <source media="(min-width: 1024px), (orientation: landscape) and (min-width: 600px)" srcset="../img/marketingmanager-kop-hand.webp" width="1134" height="731">
+      <source media="(min-width: 600px)" srcset="../img/tablet-marketingmanager-kop-hand.webp" width="1086" height="790">
+      <img id="rol-beeld" class="mm-kop__hand" src="../img/mobiel-marketingmanager-kop-hand.webp" alt="" width="887" height="810">
+    </picture>
   </section>
 
   <main class="subpage">
