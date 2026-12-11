@@ -3,143 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Media Mix Modeling — Kies wie je bent</title>
-  <meta name="description" content="Media mix modeling voor directie, marketing managers en data specialisten. Ontdek wat jouw marketing écht oplevert.">
+  <title>Media Mix Modeling — Wat is jouw rol?</title>
+  <meta name="description" content="Ontdek wat media mix modeling voor jou kan betekenen: voor directie, marketingmanagers en dataspecialisten.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Media Mix Modeling — home">
-        <span class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-        <span class="brand-name">Media Mix Modeling</span>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg class="brand-icon" viewBox="0 0 56 42" aria-hidden="true">
+        <path d="M2 30 C 30 30, 26 4, 54 4"/>
+        <path d="M2 35 C 30 35, 26 14, 54 14"/>
+        <path d="M2 39.5 C 30 39.5, 26 24.5, 54 24.5"/>
+      </svg>
+      <span>Media Mix Modeling</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Wat is jouw rol?</h1>
+      <p>Ontdek wat media mix modeling voor jou kan betekenen.</p>
+    </section>
+
+    <nav class="roles" aria-label="Kies je rol">
+      <a class="role role--directie" href="doelgroep/directie.html">
+        <img class="role-img" src="img/directie.webp" alt="" width="495" height="420">
+        <div class="role-text">
+          <h2>Directie</h2>
+          <p>Wat levert ons<br> marketingbudget op?</p>
+        </div>
+        <svg class="role-arrow" viewBox="0 0 62 62" aria-hidden="true">
+          <circle cx="31" cy="31" r="30"/>
+          <path d="M18 31 H46 M38 22 L47 31 L38 40"/>
+        </svg>
       </a>
-      <a class="header-link" href="mailto:info@voorbeeld.nl">Contact</a>
-    </header>
 
-    <main>
-      <section class="hero">
-        <p class="eyebrow">Media mix modeling</p>
-        <h1>Weet wat elke marketingeuro<br> <em>écht</em> oplevert.</h1>
-        <p class="lead">Eén model, drie perspectieven. Kies wie je bent en ontdek wat media mix modeling voor jou betekent.</p>
-      </section>
+      <a class="role role--marketing" href="doelgroep/marketing-manager.html">
+        <img class="role-img" src="img/marketingmanager.webp" alt="" width="491" height="420">
+        <div class="role-text">
+          <h2>Marketingmanager</h2>
+          <p>Hoe verdeel ik het budget<br> en onderbouw ik mijn keuzes?</p>
+        </div>
+        <svg class="role-arrow" viewBox="0 0 62 62" aria-hidden="true">
+          <circle cx="31" cy="31" r="30"/>
+          <path d="M18 31 H46 M38 22 L47 31 L38 40"/>
+        </svg>
+      </a>
 
-      <section class="choices" aria-label="Kies je rol">
-
-        <!-- 1. Directie -->
-        <a class="card card--directie" href="doelgroep/directie.html">
-          <div class="card-top">
-            <span class="card-index">01</span>
-            <span class="card-role">Directie</span>
-          </div>
-
-          <svg class="card-art" viewBox="0 0 240 140" aria-hidden="true">
-            <line x1="12" y1="128" x2="228" y2="128" class="axis"/>
-            <g class="bars">
-              <rect x="24"  y="98" width="26" height="30" rx="3"/>
-              <rect x="66"  y="84" width="26" height="44" rx="3"/>
-              <rect x="108" y="72" width="26" height="56" rx="3"/>
-              <rect x="150" y="52" width="26" height="76" rx="3"/>
-              <rect x="192" y="26" width="26" height="102" rx="3" class="accent-fill"/>
-            </g>
-            <polyline class="trend draw" points="37,90 79,76 121,64 163,44 205,18"/>
-            <circle cx="205" cy="18" r="5" class="accent-fill dot"/>
-            <g class="tag">
-              <rect x="128" y="4" width="58" height="22" rx="11"/>
-              <text x="157" y="19" text-anchor="middle">+ ROI</text>
-            </g>
-          </svg>
-
-          <div class="card-body">
-            <h2>Wat levert onze marketing op?</h2>
-            <p>Krijg grip op het rendement van je marketingbudget en weet of je de juiste strategie volgt.</p>
-          </div>
-          <span class="card-cta">Bekijk voor directie <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
-        <!-- 2. Marketing manager -->
-        <a class="card card--marketing" href="doelgroep/marketing-manager.html">
-          <div class="card-top">
-            <span class="card-index">02</span>
-            <span class="card-role">Marketing manager</span>
-          </div>
-
-          <svg class="card-art" viewBox="0 0 240 140" aria-hidden="true">
-            <g transform="translate(70 70) rotate(-90)">
-              <circle r="46" class="donut-track"/>
-              <circle r="46" class="donut seg1" pathLength="100" stroke-dasharray="38 62" stroke-dashoffset="0"/>
-              <circle r="46" class="donut seg2" pathLength="100" stroke-dasharray="26 74" stroke-dashoffset="-39"/>
-              <circle r="46" class="donut seg3" pathLength="100" stroke-dasharray="20 80" stroke-dashoffset="-66"/>
-              <circle r="46" class="donut seg4" pathLength="100" stroke-dasharray="13 87" stroke-dashoffset="-87"/>
-            </g>
-            <g class="legend">
-              <rect x="138" y="30"  width="10" height="10" rx="2" class="seg1-fill"/>
-              <rect x="154" y="32"  width="66" height="6"  rx="3" class="legend-line"/>
-              <rect x="138" y="54"  width="10" height="10" rx="2" class="seg2-fill"/>
-              <rect x="154" y="56"  width="50" height="6"  rx="3" class="legend-line"/>
-              <rect x="138" y="78"  width="10" height="10" rx="2" class="seg3-fill"/>
-              <rect x="154" y="80"  width="40" height="6"  rx="3" class="legend-line"/>
-              <rect x="138" y="102" width="10" height="10" rx="2" class="seg4-fill"/>
-              <rect x="154" y="104" width="28" height="6"  rx="3" class="legend-line"/>
-            </g>
-          </svg>
-
-          <div class="card-body">
-            <h2>Hoe verdeel en verantwoord ik mijn budget?</h2>
-            <p>Onderbouw je keuzes richting directie en stuur je team aan op de kanalen die écht werken.</p>
-          </div>
-          <span class="card-cta">Bekijk voor marketing <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
-        <!-- 3. Data specialist -->
-        <a class="card card--data" href="doelgroep/data-specialist.html">
-          <div class="card-top">
-            <span class="card-index">03</span>
-            <span class="card-role">Data specialist</span>
-          </div>
-
-          <svg class="card-art" viewBox="0 0 240 140" aria-hidden="true">
-            <line x1="20" y1="10"  x2="20"  y2="128" class="axis"/>
-            <line x1="20" y1="128" x2="228" y2="128" class="axis"/>
-            <g class="grid">
-              <line x1="20" y1="98" x2="228" y2="98"/>
-              <line x1="20" y1="68" x2="228" y2="68"/>
-              <line x1="20" y1="38" x2="228" y2="38"/>
-            </g>
-            <path class="curve c3 draw" d="M20 128 C 70 118, 120 100, 222 92"/>
-            <path class="curve c2 draw" d="M20 128 C 50 92, 100 70, 222 62"/>
-            <path class="curve c1 draw" d="M20 128 C 40 70, 90 34, 222 26"/>
-            <g class="points">
-              <circle cx="58"  cy="84" r="3"/>
-              <circle cx="92"  cy="58" r="3"/>
-              <circle cx="128" cy="44" r="3"/>
-              <circle cx="170" cy="34" r="3"/>
-              <circle cx="78"  cy="94" r="3"/>
-              <circle cx="140" cy="76" r="3"/>
-              <circle cx="190" cy="66" r="3"/>
-            </g>
-          </svg>
-
-          <div class="card-body">
-            <h2>Hoe bouw je een robuust model?</h2>
-            <p>Adstock, saturatie, Bayesiaanse modellen en validatie: de inhoudelijke kant van MMM.</p>
-          </div>
-          <span class="card-cta">Bekijk voor data <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <span>© <span id="year">2026</span> Media Mix Modeling</span>
-      <span class="footer-note">Data-gedreven inzicht in marketingeffectiviteit</span>
-    </footer>
-  </div>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+      <a class="role role--data" href="doelgroep/data-specialist.html">
+        <img class="role-img" src="img/dataspecialist.webp" alt="" width="494" height="420">
+        <div class="role-text">
+          <h2>Dataspecialist</h2>
+          <p>Hoe bouw en toets ik een<br> betrouwbaar model?</p>
+        </div>
+        <svg class="role-arrow" viewBox="0 0 62 62" aria-hidden="true">
+          <circle cx="31" cy="31" r="30"/>
+          <path d="M18 31 H46 M38 22 L47 31 L38 40"/>
+        </svg>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>
