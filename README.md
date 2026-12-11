@@ -1,4 +1,4 @@
-# Media Mix Modeling — website
+# Werkt Mijn Marketing? — website (werktmijnmarketing.nl)
 
 Een simpele statische website (HTML + CSS, geen build-stap).
 
