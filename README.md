@@ -9,6 +9,9 @@ Een simpele statische website (HTML + CSS, geen build-stap).
 - `js/poster.js`: tik-feedback op mobiel en de overgang van kaart naar vervolgpagina
 - `js/menu.js`: het menu op de doelgroeppagina's (knop rechtsboven, paneel dat van rechts binnenschuift), geanimeerd met Motion
 - `js/interval.js`: de intervalgrafiek op de dataspecialistpagina (getallen uit `examples/demo-workspace/` van mmm-ai, run `2026-12-06_final_alldata`)
+- `js/mmm-demo-data.js`: echte uitvoer van het demomodel (weekreeksen, bijdragen, responscurves, cross-validation), gegenereerd uit `examples/demo-workspace/` van mmm-ai
+- `js/ds-figuren.js`: de interactieve figuren, inhoudsopgave, kopieerknop en geschiktheidscheck op de dataspecialistpagina
+- `downloads/`: demodata en invultemplate (CSV en Excel) voor de dataspecialistpagina
 - `js/vendor/motion-mini.js`: Motion 15 (motion.dev, MIT), alleen `animate`, `spring` en `stagger`
 
 ## Beelden (`img/`)
