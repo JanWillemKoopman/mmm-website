@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Werkt Mijn Marketing? — Media mix modeling voor marketingmanager</title>
+  <title>Marketingbudget verdelen en onderbouwen met MMM | Werkt Mijn Marketing?</title>
+  <meta name="description" content="Hoe verdeel je je marketingbudget? Vergelijk budgetscenario’s, onderbouw je keuzes bij de directie en geef je datateam een concrete opdracht voor Marketing Mix Modeling.">
+  <link rel="canonical" href="https://werktmijnmarketing.nl/doelgroep/marketing-manager.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Caveat:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/marketing-manager.css">
   <link rel="expect" href="#rol-beeld" blocking="render">
 </head>
 <body class="rolpagina rolpagina--mm">
@@ -84,11 +87,481 @@
     </picture>
   </section>
 
-  <main class="subpage">
-    <p>Verantwoord je keuzes richting directie en stuur je team aan op de kanalen die écht werken.</p>
-    <div class="placeholder">Deze pagina wordt nog uitgewerkt met meer uitleg over media mix modeling voor de marketingmanager.</div>
+  <main class="mm" id="artikel">
+
+    <!-- Introductie direct onder de hero -->
+    <section class="mm-opening" aria-label="Introductie">
+      <p class="mm-lead">Volgend jaar krijg je hetzelfde marketingbudget. De omzetdoelstelling gaat wel omhoog. Je bureau ziet ruimte om meer te investeren in social media. Je team wil de merkcampagne behouden. En finance vraagt wat het oplevert als er juist tien procent van het budget afgaat.</p>
+      <p class="mm-nadruk">Welke keuze leg je voor aan de directie?</p>
+      <p class="mm-tekst">Met Marketing Mix Modeling (MMM) laat je onderzoeken hoe je marketinginvesteringen bijdragen aan de bedrijfsresultaten. Samen met je team vergelijk je wat verschillende budgetkeuzes naar verwachting opleveren, hoe onzeker die uitkomsten zijn en welke beslissing je nu al kunt nemen.</p>
+      <p class="mm-links">
+        <a class="mm-link mm-link--primair" href="#budget">Vergelijk drie budgetscenario’s&nbsp;<span aria-hidden="true">↓</span></a>
+        <a class="mm-link" href="#briefing">Maak een briefing voor je datateam&nbsp;<span aria-hidden="true">↓</span></a>
+      </p>
+    </section>
+
+    <!-- Inhoudsopgave: op brede schermen een balk die meeschuift, op mobiel inklapbaar -->
+    <nav class="mm-inhoud" aria-label="Hoofdstukken">
+      <details class="mm-inhoud__details">
+        <summary>Inhoud</summary>
+        <ol class="mm-inhoud__lijst">
+          <li><a href="#vraagstuk">Budgetvraag</a></li>
+          <li><a href="#mmm">Hoe MMM werkt</a></li>
+          <li><a href="#budget">Budget verdelen</a></li>
+          <li><a href="#directie">Directie</a></li>
+          <li><a href="#prioriteit">Prioriteit</a></li>
+          <li><a href="#briefing">Briefing</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <!-- 01 · De budgetvraag -->
+    <section class="mm-hoofdstuk" id="vraagstuk" aria-labelledby="vraagstuk-kop">
+      <p class="mm-rubriek"><span>01</span> De budgetvraag</p>
+      <h2 id="vraagstuk-kop">Wat had je ook zonder die campagne verkocht?</h2>
+
+      <!-- Kassa: op smalle schermen na de eerste alinea, op brede schermen rechts naast de eerste twee -->
+      <div class="mm-comp mm-comp--kassa">
+        <p class="mm-comp__a">Stel dat je rondom Black Friday twee keer zoveel uitgeeft aan advertenties. Je geeft tegelijkertijd twintig procent korting en je omzet stijgt met veertig procent.</p>
+        <img class="mm-comp__beeld" src="../img/marketing-incrementaliteit-768.webp" srcset="../img/marketing-incrementaliteit-480.webp 480w, ../img/marketing-incrementaliteit-768.webp 768w, ../img/marketing-incrementaliteit-960.webp 960w" sizes="(min-width: 1100px) 420px, (min-width: 940px) 360px, min(88vw, 360px)" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        <div class="mm-comp__b mm-tekst">
+          <p>Je campagnedashboard laat zien hoeveel verkopen aan advertenties zijn toegeschreven. Maar hoeveel klanten zouden met dezelfde korting ook hebben gekocht als je het advertentiebudget gelijk had gehouden?</p>
+          <p>Het verschil tussen die twee situaties is de extra omzet die je aan de budgetverhoging wilt kunnen toeschrijven. Dat noemen we het <button type="button" class="vd-term" aria-expanded="false" aria-controls="vd-incrementeel">incrementele effect</button>.</p>
+          <div class="vd" id="vd-incrementeel" hidden>
+            <div class="vd__binnen">
+              <p class="vd__label">Verdieping</p>
+              <h3 class="vd__kop">Hoe groot was de bijdrage van het extra budget?</h3>
+              <p>Je realiseert tijdens de actie €&nbsp;140.000 omzet. Met dezelfde korting en het oorspronkelijke advertentiebudget schat je de omzet op €&nbsp;132.000. De geschatte bijdrage van de extra advertenties bedraagt dan €&nbsp;8.000.</p>
+              <p>Heb je daarvoor €&nbsp;4.000 extra uitgegeven, dan levert die investering naar schatting €&nbsp;2 omzet per extra advertentie-euro op. Bij een contributiemarge van 40% blijft van die €&nbsp;8.000 nog €&nbsp;3.200 over om de bijkomende marketingkosten te dekken. In dit voorbeeld kom je dus €&nbsp;800 tekort.</p>
+              <p>De omzet bij het oorspronkelijke budget kun je niet rechtstreeks waarnemen. Hoe overtuigend die schatting is, hangt onder meer af van wat je weet over vergelijkbare actieweken.</p>
+              <p class="mm-onderschrift">Fictief rekenvoorbeeld. De marge is hier berekend na variabele kosten en vóór de extra advertentiekosten. Eventuele latere aankopen zijn buiten beschouwing gelaten.</p>
+              <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+            </div>
+          </div>
+          <p>Dit onderscheid speelt ook buiten actieperiodes. Een klant kan je merk leren kennen via radio, je aanbod later op social media tegenkomen en uiteindelijk via Google een aankoop doen. Voor je volgende budgetronde wil je weten wat er met de totale verkoop gebeurt als je een van die kanalen minder inzet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Hoe MMM werkt -->
+    <section class="mm-hoofdstuk" id="mmm" aria-labelledby="mmm-kop">
+      <p class="mm-rubriek"><span>02</span> Hoe MMM werkt</p>
+      <h2 id="mmm-kop">Wat vertellen twee jaar aan marketingbeslissingen je?</h2>
+      <div class="mm-tekst">
+        <p>In de afgelopen twee jaar heb je waarschijnlijk regelmatig budgetten verschoven. Een radiocampagne liep een paar weken, de uitgaven aan Google Ads wisselden per maand en tijdens de zomer stond een deel van de campagnes stil.</p>
+        <p>Een Marketing Mix Model gebruikt die verschillen om te schatten hoe de omzet, de verkoop of het aantal leads samenhangt met de inzet van elk kanaal. Je dataspecialist brengt daarvoor de marketinguitgaven en bedrijfsresultaten per week bij elkaar. Samen bepalen jullie welke andere ontwikkelingen van invloed kunnen zijn geweest.</p>
+        <p>Juist daar is jouw kennis van de markt belangrijk. Jij weet dat een vestiging drie maanden dicht was, dat een concurrent met een prijsactie kwam of dat het bestverkochte product tijdelijk uit voorraad was. Zonder die context kan het model een omzetverandering ten onrechte aan marketing toeschrijven.</p>
+      </div>
+
+      <!-- Visualisatie A: campagnekalender op ruitjespapier -->
+      <figure class="mm-kalender" aria-labelledby="kalender-titel">
+        <div class="mm-kalender__vel">
+          <p class="mm-figlabel" id="kalender-titel">Campagnekalender · twaalf weken</p>
+          <div class="mm-kal">
+            <div class="mm-kal__weken" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            </div>
+            <span class="mm-kal__week5" aria-hidden="true"></span>
+            <ul class="mm-kal__rijen">
+              <li class="mm-kal__rij"><span class="mm-kal__naam">Radiocampagne <small>week 2–5</small></span><span class="mm-kal__spoor" aria-hidden="true"><span class="mm-kal__balk mm-kal__balk--radio" style="grid-column: 2 / 6"></span></span></li>
+              <li class="mm-kal__rij"><span class="mm-kal__naam">Socialcampagne <small>week 4–9</small></span><span class="mm-kal__spoor" aria-hidden="true"><span class="mm-kal__balk mm-kal__balk--social" style="grid-column: 4 / 10"></span></span></li>
+              <li class="mm-kal__rij"><span class="mm-kal__naam">Kortingsactie <small>week 5–6</small></span><span class="mm-kal__spoor" aria-hidden="true"><span class="mm-kal__balk mm-kal__balk--korting" style="grid-column: 5 / 7"></span></span></li>
+              <li class="mm-kal__rij"><span class="mm-kal__naam">Voorraadtekort <small>week 9–10</small></span><span class="mm-kal__spoor" aria-hidden="true"><span class="mm-kal__balk mm-kal__balk--tekort" style="grid-column: 9 / 11"></span></span></li>
+            </ul>
+            <p class="mm-kal__notitie" aria-hidden="true">week 5: alles tegelijk</p>
+          </div>
+        </div>
+        <figcaption class="mm-onderschrift">Illustratieve campagnekalender. De twaalf weken laten zien waarom verschillen in timing van belang zijn.</figcaption>
+      </figure>
+
+      <div class="mm-tekst">
+        <h3 class="mm-tussenkop">Waarom steeg de verkoop in week vijf?</h3>
+        <p>In die week liepen twee campagnes én een kortingsactie. De weken waarin alleen radio of social actief was, kunnen helpen om de bijdragen beter te onderscheiden. Als je <button type="button" class="vd-term" aria-expanded="false" aria-controls="vd-tegelijk">altijd alles tegelijk</button> inzet, blijft dat lastig.</p>
+        <div class="vd" id="vd-tegelijk" hidden>
+          <div class="vd__binnen">
+            <p class="vd__label">Verdieping</p>
+            <h3 class="vd__kop">Wat als twee kanalen altijd samen worden ingezet?</h3>
+            <p>Dan kan het goed zijn dat je de bijdrage van het totale pakket beter kunt inschatten dan die van de afzonderlijke kanalen. Vraag je analist in dat geval om de kanalen ook als combinatie te beoordelen.</p>
+            <p>Wil je bij de volgende budgetronde weten welk kanaal je kunt opschalen? Spreek dan vooraf af in welke vergelijkbare regio’s je de inzet van één kanaal gecontroleerd varieert. Laat je analist eerst beoordelen of je met die opzet een relevant verschil kunt meten.</p>
+            <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+          </div>
+        </div>
+
+        <h3 class="mm-tussenkop">Wat betekent dit voor je merkcampagne?</h3>
+        <p>Een campagne kan ook verkopen beïnvloeden nadat de laatste advertentie is verschenen. Een MMM kan rekening houden met die <button type="button" class="vd-term" aria-expanded="false" aria-controls="vd-doorwerking">doorwerking</button>. Dat maakt het mogelijk om verder te kijken dan de verkoop in de campagneweek.</p>
+        <div class="vd" id="vd-doorwerking" hidden>
+          <div class="vd__binnen">
+            <p class="vd__label">Verdieping</p>
+            <h3 class="vd__kop">Hoe lang telt een campagne mee?</h3>
+            <p>Een radiospot kan iemand op een idee brengen die pas weken later een winkel bezoekt. Bij een tijdelijke aanbieding kan het grootste deel van de respons al binnen enkele dagen ontstaan.</p>
+            <p>Vraag je analist hoe de geschatte bijdrage verandert als je uitgaat van een kortere of langere doorwerking. Verandert daardoor ook het budgetadvies? Dan is het verstandig die aanname eerst nader te onderzoeken.</p>
+            <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+          </div>
+        </div>
+        <p>Voor merkopbouw over meerdere jaren blijft aanvullende informatie waardevol. Bespreek daarom met je team welke effecten je binnen de analyseperiode verwacht en welke je apart volgt met bijvoorbeeld merkonderzoek.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Budget verdelen -->
+    <section class="mm-hoofdstuk" id="budget" aria-labelledby="budget-kop">
+      <p class="mm-rubriek"><span>03</span> Budget verdelen</p>
+      <h2 id="budget-kop">Waar levert de volgende euro het meeste op?</h2>
+      <div class="mm-tekst">
+        <p>Een kanaal kan over het afgelopen jaar uitstekend hebben gepresteerd en inmiddels dicht bij <button type="button" class="vd-term" aria-expanded="false" aria-controls="vd-verzadiging">verzadiging</button> zitten. Je bereikt steeds vaker dezelfde mensen of betaalt meer om nieuwe klanten te bereiken.</p>
+        <div class="vd" id="vd-verzadiging" hidden>
+          <div class="vd__binnen">
+            <p class="vd__label">Verdieping</p>
+            <h3 class="vd__kop">Wanneer is opschalen nog aantrekkelijk?</h3>
+            <p>Vraag je analist om per kanaal te laten zien hoe het verwachte resultaat verandert bij een hoger of lager budget. Zo’n grafiek heet een responscurve. Hoe vlakker de curve rond je huidige budget, hoe kleiner de geschatte opbrengst van een extra euro.</p>
+            <p>Kijk ook hoe vaak je al op dat hogere budgetniveau hebt geadverteerd. Als je nog nooit zoveel hebt uitgegeven, steunt de schatting sterker op aannames. Een kleinere eerste stap kan dan meer informatie opleveren.</p>
+            <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+          </div>
+        </div>
+        <p>Stel dat je €&nbsp;10.000 investeert en daarmee naar schatting €&nbsp;50.000 extra omzet realiseert. Gemiddeld levert een euro dan vijf euro omzet op. Verhoog je het budget naar €&nbsp;11.000 en stijgt de geschatte omzetbijdrage naar €&nbsp;52.000, dan levert die laatste €&nbsp;1.000 nog maar twee euro omzet per euro op.</p>
+        <p>Voor je volgende budgetbeslissing wil je dus weten wat de extra investering oplevert. En als je het geld uit een ander kanaal haalt, wil je ook weten wat je daar verliest.</p>
+
+        <h3 class="mm-tussenkop">Wat gebeurt er met een jaarbudget van €&nbsp;1 miljoen?</h3>
+        <p>Je kunt het huidige budget aanhouden, een deel verschuiven of €&nbsp;100.000 besparen. Wat betekenen die keuzes voor de omzet en voor het bedrag dat overblijft nadat je de marketingkosten hebt betaald?</p>
+      </div>
+
+      <!-- Visualisatie B: het mengpaneel met drie scenario's en de marge -->
+      <figure class="mm-paneel" id="scenario" aria-labelledby="paneel-titel">
+        <p class="mm-paneel__label" id="paneel-titel">Fictief rekenvoorbeeld · één jaar</p>
+
+        <div class="mm-console">
+          <fieldset class="mm-keuze">
+            <legend class="mm-console__kop">Kies een scenario</legend>
+            <div class="mm-keuze__rij">
+              <label class="mm-fader mm-fader--geel">
+                <input type="radio" name="scenario" value="huidig">
+                <span class="mm-fader__gleuf" aria-hidden="true"><span class="mm-fader__kap"></span></span>
+                <span class="mm-fader__naam">Huidig plan</span>
+              </label>
+              <label class="mm-fader mm-fader--oranje">
+                <input type="radio" name="scenario" value="verschuiven" checked>
+                <span class="mm-fader__gleuf" aria-hidden="true"><span class="mm-fader__kap"></span></span>
+                <span class="mm-fader__naam">Budget verschuiven</span>
+              </label>
+              <label class="mm-fader mm-fader--koraal">
+                <input type="radio" name="scenario" value="besparen">
+                <span class="mm-fader__gleuf" aria-hidden="true"><span class="mm-fader__kap"></span></span>
+                <span class="mm-fader__naam">10% besparen</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="mm-marge">
+            <div class="mm-marge__kop">
+              <label class="mm-console__kop" for="marge">Contributiemarge vóór mediakosten</label>
+              <output class="mm-marge__uit" id="marge-uit" for="marge">40%</output>
+            </div>
+            <input class="mm-marge__schuif" type="range" id="marge" min="20" max="70" step="1" value="40" aria-valuetext="40 procent">
+            <div class="mm-marge__schaal" aria-hidden="true"><span>20%</span><span>45%</span><span>70%</span></div>
+          </div>
+        </div>
+
+        <div class="mm-uitkomst">
+          <div class="mm-uitkomst__tekst" id="scenario-uitleg">
+            <h3 class="mm-uitkomst__naam" id="scenario-naam">Budget verschuiven</h3>
+            <p id="scenario-tekst">Je verplaatst €&nbsp;50.000 van betaald zoeken naar social media. In dit voorbeeld levert die verschuiving per saldo €&nbsp;120.000 extra omzet op. Bij een marge van 40% stijgt de bijdrage na mediakosten met €&nbsp;48.000.</p>
+          </div>
+
+          <dl class="mm-tegels">
+            <div class="mm-tegel">
+              <dt>Omzet t.o.v. huidig plan</dt>
+              <dd class="mm-tegel__getal" id="t-omzet">+€&nbsp;120.000</dd>
+              <dd class="mm-tegel__sub" id="t-omzet-sub">€&nbsp;8.120.000 tegen €&nbsp;8.000.000</dd>
+            </div>
+            <div class="mm-tegel">
+              <dt>Mediakosten t.o.v. huidig plan</dt>
+              <dd class="mm-tegel__getal" id="t-media">€&nbsp;0</dd>
+              <dd class="mm-tegel__sub" id="t-media-sub">€&nbsp;1.000.000 tegen €&nbsp;1.000.000</dd>
+            </div>
+            <div class="mm-tegel mm-tegel--nadruk">
+              <dt>Bijdrage na mediakosten t.o.v. huidig plan</dt>
+              <dd class="mm-tegel__getal" id="t-bijdrage">+€&nbsp;48.000</dd>
+              <dd class="mm-tegel__sub" id="t-bijdrage-sub">bij 40% contributiemarge</dd>
+            </div>
+          </dl>
+
+          <div class="mm-kanalen">
+            <p class="mm-kanalen__kop">Mediabudget per kanaal <span>gevuld: gekozen scenario · omlijnd: huidig plan</span></p>
+            <ul class="mm-kanalen__lijst" id="kanalen">
+              <li class="mm-kanaal" data-kanaal="zoeken"><span class="mm-kanaal__naam">Betaald zoeken</span><span class="mm-kanaal__spoor" aria-hidden="true"><span class="mm-kanaal__huidig"></span><span class="mm-kanaal__vul"></span><span class="mm-kanaal__verschil"></span></span><span class="mm-kanaal__bedrag">€&nbsp;350.000</span><span class="mm-kanaal__delta">−€&nbsp;50.000</span></li>
+              <li class="mm-kanaal" data-kanaal="social"><span class="mm-kanaal__naam">Social media</span><span class="mm-kanaal__spoor" aria-hidden="true"><span class="mm-kanaal__huidig"></span><span class="mm-kanaal__vul"></span><span class="mm-kanaal__verschil"></span></span><span class="mm-kanaal__bedrag">€&nbsp;300.000</span><span class="mm-kanaal__delta">+€&nbsp;50.000</span></li>
+              <li class="mm-kanaal" data-kanaal="radio"><span class="mm-kanaal__naam">Radio</span><span class="mm-kanaal__spoor" aria-hidden="true"><span class="mm-kanaal__huidig"></span><span class="mm-kanaal__vul"></span><span class="mm-kanaal__verschil"></span></span><span class="mm-kanaal__bedrag">€&nbsp;200.000</span><span class="mm-kanaal__delta">gelijk</span></li>
+              <li class="mm-kanaal" data-kanaal="video"><span class="mm-kanaal__naam">Online video</span><span class="mm-kanaal__spoor" aria-hidden="true"><span class="mm-kanaal__huidig"></span><span class="mm-kanaal__vul"></span><span class="mm-kanaal__verschil"></span></span><span class="mm-kanaal__bedrag">€&nbsp;150.000</span><span class="mm-kanaal__delta">gelijk</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="verborgen-tekst" id="paneel-melding" aria-live="polite"></p>
+
+        <details class="mm-bedragen">
+          <summary>Bekijk de bedragen per kanaal</summary>
+          <div class="mm-tabelhouder">
+            <table class="mm-tabel">
+              <caption>Fictief rekenvoorbeeld · één jaar. De omzetbedragen zijn illustratieve invoer, geen modelberekening.</caption>
+              <thead>
+                <tr><th scope="col">Scenario</th><th scope="col">Huidig plan</th><th scope="col">Budget verschuiven</th><th scope="col">10% besparen</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Betaald zoeken</th><td>€&nbsp;400.000</td><td>€&nbsp;350.000</td><td>€&nbsp;360.000</td></tr>
+                <tr><th scope="row">Social media</th><td>€&nbsp;250.000</td><td>€&nbsp;300.000</td><td>€&nbsp;225.000</td></tr>
+                <tr><th scope="row">Radio</th><td>€&nbsp;200.000</td><td>€&nbsp;200.000</td><td>€&nbsp;180.000</td></tr>
+                <tr><th scope="row">Online video</th><td>€&nbsp;150.000</td><td>€&nbsp;150.000</td><td>€&nbsp;135.000</td></tr>
+                <tr class="mm-tabel__totaal"><th scope="row">Totaal mediabudget</th><td>€&nbsp;1.000.000</td><td>€&nbsp;1.000.000</td><td>€&nbsp;900.000</td></tr>
+                <tr class="mm-tabel__totaal"><th scope="row">Geschatte totale omzet</th><td>€&nbsp;8.000.000</td><td>€&nbsp;8.120.000</td><td>€&nbsp;7.800.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <figcaption class="mm-onderschrift">De omzetverwachtingen in dit voorbeeld zijn fictief. De berekening gebruikt één marge voor alle verkopen en houdt overige kosten gelijk. Voor een eigen budgetadvies bepaal je samen met finance welke marge en kosten relevant zijn.</figcaption>
+      </figure>
+
+      <div class="mm-tekst">
+        <h3 class="mm-tussenkop">Hoeveel omzet mag een besparing kosten?</h3>
+        <p id="omslag-tekst">Bij een marge van <span data-omslag="marge">40%</span> ligt het <button type="button" class="vd-term" aria-expanded="false" aria-controls="vd-leads">omslagpunt</button> voor een besparing van €&nbsp;100.000 bij <span data-omslag="grens">€&nbsp;250.000</span> omzetverlies. Daarboven kost de bezuiniging meer aan gemiste bijdrage dan je op media bespaart.</p>
+        <div class="vd" id="vd-leads" hidden>
+          <div class="vd__binnen">
+            <p class="vd__label">Verdieping</p>
+            <h3 class="vd__kop">Wat als je op leads stuurt?</h3>
+            <p>Vraag dan hoeveel extra gekwalificeerde leads je verwacht en welk deel daarvan uiteindelijk klant wordt. Gebruik waar mogelijk de cijfers uit je CRM.</p>
+            <p>Als één op de vijf gekwalificeerde leads klant wordt en een nieuwe klant gemiddeld €&nbsp;600 bijdraagt vóór marketingkosten, is de verwachte bijdrage per gekwalificeerde lead €&nbsp;120. Controleer of dat ook geldt voor de aanvullende leads die je met een hoger budget verwacht te werven.</p>
+            <p class="mm-onderschrift">Fictief rekenvoorbeeld. Houd rekening met verschillen in leadkwaliteit, verkoopkosten en de tijd tussen aanvraag en aankoop.</p>
+            <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+          </div>
+        </div>
+        <p>Zo kun je finance gericht vragen hoeveel omzetverlies aanvaardbaar is. Je kunt je analist vervolgens laten onderzoeken hoe waarschijnlijk het is dat de omzetdaling onder die grens blijft.</p>
+      </div>
+    </section>
+
+    <!-- 04 · Directie -->
+    <section class="mm-hoofdstuk" id="directie" aria-labelledby="directie-kop">
+      <p class="mm-rubriek"><span>04</span> Directie</p>
+      <h2 id="directie-kop">Hoe leg je de keuze uit aan de directie?</h2>
+
+      <!-- Rapport: op smalle schermen tussen de twee alinea's, op brede schermen rechts, met de onderkant vlak boven de notitie -->
+      <div class="mm-comp mm-comp--rapport">
+        <p class="mm-comp__a">Een goed budgetvoorstel maakt duidelijk wat je wilt veranderen, wat je daarvan verwacht en bij welke uitkomst je de keuze zou herzien. Neem ook het alternatief mee dat de directie waarschijnlijk op tafel legt.</p>
+        <img class="mm-comp__beeld" src="../img/marketing-budgetverantwoording-480.webp" srcset="../img/marketing-budgetverantwoording-480.webp 480w, ../img/marketing-budgetverantwoording-768.webp 768w, ../img/marketing-budgetverantwoording-960.webp 960w" sizes="(min-width: 1100px) 330px, (min-width: 800px) 290px, min(70vw, 280px)" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        <p class="mm-comp__b">Voor het jaarbudget uit het voorbeeld zou je dat als volgt kunnen verwoorden.</p>
+      </div>
+
+      <!-- Directienotitie: los vel, kopieerbaar. Vast voorbeeld bij 40%. -->
+      <div class="mm-notitie">
+        <div class="mm-notitie__vel" id="notitie">
+          <p class="mm-notitie__titel">Voorstel voor de volgende budgetronde</p>
+          <p class="mm-notitie__label">Rekenvoorbeeld bij 40% contributiemarge</p>
+          <p>Ik stel voor het mediabudget van €&nbsp;1 miljoen te behouden en €&nbsp;50.000 van betaald zoeken naar social media te verschuiven.</p>
+          <p>De geraamde extra omzet bedraagt €&nbsp;120.000 op jaarbasis. Bij een contributiemarge van 40% komt dat neer op €&nbsp;48.000 extra bijdrage na mediakosten. Een besparing van tien procent levert in dezelfde vergelijking €&nbsp;20.000 extra bijdrage op, bij een verwachte omzetdaling van €&nbsp;200.000.</p>
+          <p>De grootste onzekerheid is hoeveel verkopen we mislopen als we minder investeren in betaald zoeken. Daarom wil ik de verschuiving eerst op beperkte schaal toetsen. Vooraf spreken we met finance en het datateam af hoeveel omzetverlies we kunnen accepteren, hoe we het effect meten en wanneer we over de resterende investering beslissen.</p>
+          <p class="mm-notitie__aannames">Fictief rekenvoorbeeld. Aannames: één contributiemarge van 40% voor alle verkopen, overige kosten gelijk.</p>
+        </div>
+        <div class="mm-kopieer">
+          <button type="button" class="mm-kopieer__knop mm-kopieer__knop--rustig" data-kopieer="notitie">Kopieer dit voorbeeld</button>
+          <p class="mm-kopieer__melding" role="status"></p>
+          <div class="mm-kopieer__handmatig" hidden>
+            <label>Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.
+              <textarea readonly rows="10"></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-tekst">
+        <h3 class="mm-tussenkop">Welke vragen stel je voordat je akkoord gaat?</h3>
+        <ol class="mm-vragen">
+          <li><strong>Wat verwachten we als we niets veranderen?</strong> Vergelijk het voorstel met het huidige plan onder dezelfde marktomstandigheden.</li>
+          <li><strong>Hoe groot is het risico dat de keuze tegenvalt?</strong> Vraag naast de centrale schatting om een plausibele bandbreedte en de financiële gevolgen van de onderkant daarvan.</li>
+          <li><strong>Welke aanname kan het advies laten kantelen?</strong> Onderzoek bijvoorbeeld wat er gebeurt als het effect van een merkcampagne langer aanhoudt of de marge lager uitvalt.</li>
+          <li><strong>Kunnen we dit ook uitvoeren?</strong> Controleer mediacontracten, de beschikbare voorraad, creatieve capaciteit en de ruimte bij sales om extra leads op te volgen.</li>
+        </ol>
+      </div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-modellen"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Waarom kan een model de omzet goed voorspellen en toch een ander budget adviseren?</span></button></div>
+      <div class="vd" id="vd-modellen" hidden>
+        <div class="vd__binnen">
+          <p class="vd__label">Voorbeeld uit de synthetische demo</p>
+          <p>In de demonstratie van mmm-ai zijn twee modellen vergeleken op dezelfde gegevens. Beide konden de omzet in dertien testweken goed voorspellen. Toch schatte het ene model dat social media €&nbsp;3,47 per geïnvesteerde euro opleverde en het andere €&nbsp;3,91.</p>
+          <p>Dat verschil geeft aanleiding om door te vragen. Adviseren beide modellen dezelfde budgetverschuiving? En als het advies verandert, met welk experiment kunnen we de onzekerheid verkleinen?</p>
+          <p class="mm-onderschrift">Synthetische demo van mmm-ai. PyMC-Marketing en Google Meridian, 91 trainingsweken en 13 testweken. <a href="data-specialist.html#validatie">Bekijk de modelvergelijking op de pagina voor dataspecialisten</a>.</p>
+          <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Prioriteit -->
+    <section class="mm-hoofdstuk" id="prioriteit" aria-labelledby="prioriteit-kop">
+      <p class="mm-rubriek"><span>05</span> Prioriteit</p>
+      <h2 id="prioriteit-kop">Wanneer verdient MMM een plek op de planning?</h2>
+
+      <!-- Loep: op smalle schermen na de tweede alinea, op brede schermen links naast beide alinea's -->
+      <div class="mm-comp mm-comp--loep">
+        <p class="mm-comp__a">Een goed moment om te beginnen is vóór de budgetten zijn vastgelegd. Dan kun je de uitkomsten nog gebruiken bij de jaarplanning, de onderhandelingen met je bureau of de verdeling van het beschikbare mediabudget.</p>
+        <p class="mm-comp__b">Hoeveel prioriteit de analyse verdient, hangt vooral af van de beslissing die voorligt. Als je volgend jaar enkele tonnen kunt verschuiven tussen kanalen en je huidige rapportages weinig houvast bieden, kan zelfs een bescheiden verbetering van de verdeling waardevol zijn.</p>
+        <img class="mm-comp__beeld" src="../img/marketing-mmm-prioriteit-768.webp" srcset="../img/marketing-mmm-prioriteit-480.webp 480w, ../img/marketing-mmm-prioriteit-768.webp 768w, ../img/marketing-mmm-prioriteit-960.webp 960w" sizes="(min-width: 1100px) 380px, (min-width: 900px) 330px, min(80vw, 320px)" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <div class="mm-adviezen">
+        <div class="mm-advies">
+          <h3>Laat een eerste analyse voorbereiden</h3>
+          <p>Je hebt een concrete budgetkeuze, meerdere kanalen en voldoende ruimte om het voorstel ook uit te voeren. Je team beschikt bij voorkeur over twee jaar consistente weekdata met marketinguitgaven en bedrijfsresultaten. Vraag je dataspecialist eerst vast te stellen welke kanalen afzonderlijk te beoordelen zijn.</p>
+        </div>
+        <div class="mm-advies">
+          <h3>Geef de datavoorbereiding voorrang</h3>
+          <p>De uitgaven van het bureau sluiten niet aan op de administratie, belangrijke promoties zijn nergens vastgelegd of de definitie van een lead is tussentijds veranderd. Laat je team eerst uitzoeken welke gegevens vergelijkbaar zijn en welke conclusies je daarmee kunt trekken.</p>
+        </div>
+        <div class="mm-advies">
+          <h3>Kies eerst voor een gericht experiment</h3>
+          <p>Je belangrijkste vraag gaat over één concrete wijziging die je gecontroleerd kunt testen. Denk aan het tijdelijk verlagen van advertenties op je eigen merknaam in een aantal vergelijkbare regio’s. Een goed opgezet experiment kan dan sneller antwoord geven op die specifieke vraag.</p>
+        </div>
+      </div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-rollen"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Wat vraag je van marketing, finance en het datateam?</span></button></div>
+      <div class="vd" id="vd-rollen" hidden>
+        <div class="vd__binnen">
+          <p class="vd__label">Verdieping</p>
+          <p>Marketing en het bureau verzamelen de mediaplannen, uitgaven per kanaal en campagnekalender. Ze leggen vast welke keuzes zijn gemaakt en waarom de inzet in bepaalde weken veranderde.</p>
+          <p>Finance controleert de totale uitgaven, de omzetdefinitie en de relevante marges. Samen bepalen jullie bij welke uitkomst een budgetwijziging financieel aantrekkelijk is.</p>
+          <p>Het datateam of de analysepartner beoordeelt de gegevens, schat en valideert het model en rekent de afgesproken scenario’s door. Het team geeft aan welke conclusies voldoende onderbouwd zijn en waar aanvullend onderzoek nodig is.</p>
+          <p>Jij als marketingmanager bepaalt welke beslissing prioriteit heeft, organiseert de benodigde tijd en spreekt af wie op basis van de uitkomsten mag bijsturen.</p>
+          <button type="button" class="vd__sluit" aria-label="Verdieping sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+        </div>
+      </div>
+
+      <div class="mm-tekst">
+        <h3 class="mm-tussenkop">Wat levert <span class="mm-nw">mmm-ai</span> je team hierbij op?</h3>
+        <p>Met mmm-ai kan je dataspecialist de analyse stap voor stap uitvoeren, van de eerste controle van de gegevens tot de vergelijking van budgetscenario’s. Bij de belangrijkste keuzes kan je team de aannames en tussenresultaten met jou bespreken.</p>
+        <p>Vraag bijvoorbeeld al vóór de modellering welke kanalen afzonderlijk te beoordelen zijn. Dan weet je op tijd of de analyse antwoord kan geven op de vraag waarmee je naar de directie moet.</p>
+        <p><a class="mm-pijllink" href="data-specialist.html">Zo werkt de analyse voor je dataspecialist&nbsp;<span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <!-- 06 · Briefing -->
+    <section class="mm-hoofdstuk" id="briefing" aria-labelledby="briefing-kop">
+      <span id="beginnen" class="mm-alias" aria-hidden="true"></span>
+      <p class="mm-rubriek"><span>06</span> Briefing</p>
+      <h2 id="briefing-kop">Welke vraag geef je je datateam mee?</h2>
+      <div class="mm-tekst">
+        <p>Begin met de beslissing die je binnenkort moet nemen. Leg vast wat er mag veranderen, wat er vaststaat en wanneer je het advies nodig hebt. Met de briefing hieronder geef je je dataspecialist of bureau een concreet vertrekpunt.</p>
+      </div>
+
+      <div class="mm-briefing">
+        <!-- Invulvelden op gelinieerd papier; er wordt niets verstuurd of opgeslagen -->
+        <div class="mm-briefing__vel" id="briefing-velden" role="group" aria-labelledby="briefing-titel">
+          <p class="mm-briefing__titel" id="briefing-titel">Briefing voor een marketingmixanalyse</p>
+          <div class="mm-veld">
+            <label for="br-periode">Periode</label>
+            <input type="text" id="br-periode" autocomplete="off" value="Volgend boekjaar" data-voorbeeld="Volgend boekjaar">
+          </div>
+          <div class="mm-veld">
+            <label for="br-moment">Beslismoment</label>
+            <input type="text" id="br-moment" autocomplete="off" value="Vóór de volgende directievergadering" data-voorbeeld="Vóór de volgende directievergadering">
+          </div>
+          <div class="mm-veld">
+            <label for="br-budget">Huidig mediabudget</label>
+            <input type="text" id="br-budget" autocomplete="off" value="€ 1.000.000" data-voorbeeld="€ 1.000.000">
+          </div>
+          <div class="mm-veld">
+            <label for="br-doel">Belangrijkste doel</label>
+            <input type="text" id="br-doel" autocomplete="off" value="De bijdrage na mediakosten verhogen" data-voorbeeld="De bijdrage na mediakosten verhogen">
+          </div>
+          <div class="mm-veld">
+            <label for="br-keuzes">Te vergelijken keuzes</label>
+            <textarea id="br-keuzes" autocomplete="off" rows="3" data-voorbeeld="Het huidige plan, € 50.000 verschuiven van betaald zoeken naar social media en 10% besparen op alle kanalen">Het huidige plan, € 50.000 verschuiven van betaald zoeken naar social media en 10% besparen op alle kanalen</textarea>
+          </div>
+          <div class="mm-veld">
+            <label for="br-randvoorwaarden">Randvoorwaarden</label>
+            <textarea id="br-randvoorwaarden" autocomplete="off" rows="3" data-voorbeeld="Bij een herverdeling blijven de afspraken voor radio en online video staan. Laat zien of een besparing op alle kanalen contractueel haalbaar is.">Bij een herverdeling blijven de afspraken voor radio en online video staan. Laat zien of een besparing op alle kanalen contractueel haalbaar is.</textarea>
+          </div>
+          <p class="mm-briefing__acties">
+            <button type="button" class="mm-tekstknop" data-briefing="voorbeeld">Voorbeeld invullen</button>
+            <button type="button" class="mm-tekstknop" data-briefing="wissen">Velden wissen</button>
+          </p>
+        </div>
+
+        <!-- De opdracht zelf: altijd leesbaar, ook zonder invullen -->
+        <div class="mm-opdracht">
+          <div class="mm-opdracht__vel" id="opdracht">
+            <p class="mm-opdracht__titel">Opdracht aan het datateam</p>
+            <p>Voor de komende budgetronde wil ik weten welke verdeling van onze marketinginvesteringen het beste aansluit bij onze doelstelling.</p>
+            <dl class="mm-opdracht__velden">
+              <div><dt>Periode</dt><dd data-veld="br-periode">Volgend boekjaar</dd></div>
+              <div><dt>Advies nodig</dt><dd data-veld="br-moment">Vóór de volgende directievergadering</dd></div>
+              <div><dt>Huidig mediabudget</dt><dd data-veld="br-budget">€&nbsp;1.000.000</dd></div>
+              <div><dt>Doelstelling</dt><dd data-veld="br-doel">De bijdrage na mediakosten verhogen</dd></div>
+              <div><dt>Te vergelijken keuzes</dt><dd data-veld="br-keuzes">Het huidige plan, €&nbsp;50.000 verschuiven van betaald zoeken naar social media en 10% besparen op alle kanalen</dd></div>
+              <div><dt>Randvoorwaarden</dt><dd data-veld="br-randvoorwaarden">Bij een herverdeling blijven de afspraken voor radio en online video staan. Laat zien of een besparing op alle kanalen contractueel haalbaar is.</dd></div>
+            </dl>
+            <p>Willen jullie eerst beoordelen of de beschikbare data voldoende zijn om deze keuzes te vergelijken? Laat weten welke aanvullende informatie jullie van marketing, finance en ons bureau nodig hebben.</p>
+            <p>Ik ontvang graag per scenario de verwachte verandering in het bedrijfsresultaat ten opzichte van het huidige plan, met een bandbreedte en de belangrijkste aannames. Maak duidelijk wat we naar verwachting winnen én verliezen als we budget tussen kanalen verschuiven.</p>
+            <p>Sluit af met een advies over welke wijziging we kunnen doorvoeren, welke we eerst moeten testen en bij welke uitkomst we de beslissing zouden herzien.</p>
+          </div>
+          <div class="mm-kopieer">
+            <button type="button" class="mm-kopieer__knop" data-kopieer="opdracht">Kopieer de briefing</button>
+            <p class="mm-kopieer__melding" role="status"></p>
+            <div class="mm-kopieer__handmatig" hidden>
+              <label>Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.
+                <textarea readonly rows="14"></textarea>
+              </label>
+            </div>
+          </div>
+          <p><a class="mm-pijllink" href="data-specialist.html#beginnen">Bekijk hoe je dataspecialist kan starten&nbsp;<span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Veelgestelde vragen: alleen de vragen, antwoorden gesloten -->
+    <section class="mm-hoofdstuk mm-faq" id="vragen" aria-labelledby="vragen-kop">
+      <h2 id="vragen-kop">Veelgestelde vragen</h2>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-v1"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Moet ik zelf met het model kunnen werken?</span></button></div>
+      <div class="vd" id="vd-v1" hidden><div class="vd__binnen">
+        <p>Je moet kunnen beoordelen of de onderzoeksvraag, aannames en voorgestelde budgetwijziging passen bij je organisatie. Je dataspecialist of analysepartner verzorgt de technische uitvoering. Laat je team uitleggen welke keuzes het advies het sterkst beïnvloeden.</p>
+        <button type="button" class="vd__sluit" aria-label="Antwoord sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </div></div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-v2"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Kan ik MMM gebruiken als ik vooral offline verkoop?</span></button></div>
+      <div class="vd" id="vd-v2" hidden><div class="vd__binnen">
+        <p>Ja, mits je de verkoop per periode betrouwbaar kunt meten. Je kunt bijvoorbeeld de totale winkelomzet per week gebruiken en zowel online campagnes als radio en buitenreclame meenemen. Het model heeft daarvoor geen koppeling nodig tussen een individuele advertentieklik en een kassabon.</p>
+        <button type="button" class="vd__sluit" aria-label="Antwoord sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </div></div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-v3"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Kan ik ook onderzoeken wat er gebeurt als we helemaal stoppen met een kanaal?</span></button></div>
+      <div class="vd" id="vd-v3" hidden><div class="vd__binnen">
+        <p>Je kunt zo’n scenario laten doorrekenen. Vraag er meteen bij hoe vaak het kanaal in de historische data daadwerkelijk uit stond. Als je altijd hebt geadverteerd, is volledig stoppen een grote stap buiten de beschikbare ervaring. Een gecontroleerde afbouw kan dan informatiever zijn.</p>
+        <button type="button" class="vd__sluit" aria-label="Antwoord sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </div></div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-v4"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Hoe vaak moet ik de analyse laten bijwerken?</span></button></div>
+      <div class="vd" id="vd-v4" hidden><div class="vd__binnen">
+        <p>Koppel de analyse aan je beslismomenten. Een update voor de jaarplanning kan voldoende zijn wanneer de markt en de mediamix stabiel zijn. Bij grote wijzigingen in prijzen, assortiment of kanaalinzet is het verstandig eerder te beoordelen of het bestaande advies nog bruikbaar is.</p>
+        <button type="button" class="vd__sluit" aria-label="Antwoord sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </div></div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-v5"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Hoe combineer ik MMM met de rapportages van mijn bureau?</span></button></div>
+      <div class="vd" id="vd-v5" hidden><div class="vd__binnen">
+        <p>Gebruik de bureaugegevens om campagnes te volgen en binnen een kanaal bij te sturen. Gebruik MMM om de verdeling tussen kanalen en de bijdrage aan het bedrijfsresultaat te onderzoeken. Als de conclusies uiteenlopen, vergelijk dan eerst de gebruikte omzetdefinities, perioden en aannames over welke verkopen ook zonder de campagne zouden hebben plaatsgevonden.</p>
+        <button type="button" class="vd__sluit" aria-label="Antwoord sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </div></div>
+
+      <div class="vd-vraag"><button type="button" class="vd-vraag__knop" aria-expanded="false" aria-controls="vd-v6"><span class="vd-plus" aria-hidden="true"></span><span class="vd-vraag__tekst">Hoeveel kost een MMM-analyse?</span></button></div>
+      <div class="vd" id="vd-v6" hidden><div class="vd__binnen">
+        <p>De software van mmm-ai is open source. Voor de beschreven werkwijze heeft je dataspecialist toegang tot Claude Code nodig. Daarnaast vraagt de analyse tijd van marketing, finance en het datateam. Bij grotere modellen kunnen extra rekenkosten ontstaan. Vraag vooraf om een inschatting van de datavoorbereiding, de analyse en het onderhoud, zodat je die kosten kunt afwegen tegen de beslissing die voorligt.</p>
+        <button type="button" class="vd__sluit" aria-label="Antwoord sluiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </div></div>
+    </section>
+
+    <!-- Afsluiting -->
+    <section class="mm-slot" aria-labelledby="slot-kop">
+      <p class="mm-slot__vraag" id="slot-kop">Welke budgetkeuze wil je bij de volgende directievergadering kunnen onderbouwen?</p>
+      <p><a class="mm-pijllink" href="#briefing">Maak je briefing&nbsp;<span aria-hidden="true">↑</span></a></p>
+    </section>
   </main>
   <script src="../js/vendor/motion-mini.js" defer></script>
   <script src="../js/menu.js" defer></script>
+  <script src="../js/marketing-manager.js" defer></script>
 </body>
 </html>
