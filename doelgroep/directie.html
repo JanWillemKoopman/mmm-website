@@ -8,35 +8,81 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="expect" href="#rol-beeld" blocking="render">
 </head>
-<body class="rolpagina">
-  <header class="site-header">
-    <a class="brand" href="../index.html">
-      <svg class="brand-icon" viewBox="0 0 56 42" aria-hidden="true">
-        <path d="M2 30 C 30 30, 26 4, 54 4"/>
-        <path d="M2 35 C 30 35, 26 14, 54 14"/>
-        <path d="M2 39.5 C 30 39.5, 26 24.5, 54 24.5"/>
-      </svg>
-      <span>Werkt Mijn Marketing?</span>
+<body class="rolpagina rolpagina--directie">
+  <header class="mast">
+    <a class="mast__merk" href="../index.html">
+      <span class="mast__naam">Werkt Mijn Marketing?</span>
     </a>
+    <button class="mast__menu" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+      <span class="mast__lijnen" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="verborgen">Menu</span>
+    </button>
   </header>
 
-  <!-- Dezelfde poster als op de homepage, opengeslagen -->
-  <section class="rol-hero rol-hero--directie">
-    <div class="rol-hero__tekst">
-      <a class="back" href="../index.html">← Terug naar overzicht</a>
-      <span class="pill">Directie</span>
-      <h1>Wat levert ons marketingbudget op?</h1>
+  <!-- Menu: paneel dat van rechts binnenschuift -->
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__waas" aria-hidden="true"></div>
+    <div class="menu__paneel">
+      <div class="menu__kop">
+        <a class="menu__merk" href="../index.html">Werkt Mijn Marketing?</a>
+        <button class="menu__sluit" type="button" aria-label="Menu sluiten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <nav class="menu__nav" aria-label="Hoofdmenu">
+        <p class="menu__label">Voor wie</p>
+        <ol class="menu__lijst">
+          <li>
+            <a class="menu__item" href="directie.html" aria-current="page" style="--kleur: #01412A">
+              <span class="menu__nr">01</span>
+              <span class="menu__naam">Directie</span>
+              <span class="menu__vraag">Wat levert ons marketingbudget op?</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu__item" href="marketing-manager.html" style="--kleur: #FC715C">
+              <span class="menu__nr">02</span>
+              <span class="menu__naam">Marketingmanager</span>
+              <span class="menu__vraag">Hoe verdeel ik het budget en onderbouw ik mijn keuzes?</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu__item" href="data-specialist.html" style="--kleur: #C9D583">
+              <span class="menu__nr">03</span>
+              <span class="menu__naam">Dataspecialist</span>
+              <span class="menu__vraag">Hoe bouw en toets ik een betrouwbaar model?</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+      <a class="menu__overzicht" href="../index.html">
+        <span>Naar het overzicht</span>
+        <svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 9h21.5M15 1.5 22.5 9 15 16.5"/></svg>
+      </a>
     </div>
-    <div class="rol-hero__beeld" aria-hidden="true">
-      <img id="rol-beeld" src="../img/directie-laag.webp" alt="" width="454" height="391">
-    </div>
+  </dialog>
+
+  <!-- Kop volgens het ontwerp: gescheurd papier met de vraag,
+       de weegschaal voor een gele cirkel -->
+  <section class="rol-kop rol-kop--directie">
+    <a class="rol-kop__terug" href="../index.html" aria-label="Terug naar overzicht">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke-width="1.8"/><path d="M25 18H11.5M16.5 13 11.5 18l5 5" stroke-width="1.9"/></svg>
+      <span>Terug</span>
+    </a>
+    <picture>
+      <source media="(min-width: 1024px), (orientation: landscape) and (min-width: 600px)" srcset="../img/directie-kop.webp" width="1656" height="736">
+      <source media="(min-width: 600px)" srcset="../img/tablet-directie-kop.webp" width="1086" height="1146">
+      <img class="rol-kop__collage" src="../img/mobiel-directie-kop.webp" alt="" width="887" height="1319">
+    </picture>
+    <h1 class="rol-kop__titel">Wat levert ons<br class="br-d br-t br-m"> marketingbudget<br class="br-d br-t br-m"> op?</h1>
   </section>
 
   <main class="subpage">
     <p>Krijg grip op het rendement van je marketing en weet of je de juiste strategie volgt.</p>
     <div class="placeholder">Deze pagina wordt nog uitgewerkt met meer uitleg over media mix modeling voor de directie.</div>
   </main>
+  <script src="../js/vendor/motion-mini.js" defer></script>
+  <script src="../js/menu.js" defer></script>
 </body>
 </html>
