@@ -850,6 +850,8 @@ picture source { display: none; }
 /* De knop staat op de hoogte van de naam en lijnt rechts uit met de lijn */
 .mast__menu {
   font: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   position: absolute;
   right: calc(var(--regel-x) * var(--e));
   top: 1.1em;
@@ -896,13 +898,21 @@ html.menu-open { overflow: hidden; }
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgb(21 18 15 / 0);
+  background: none;
   color: var(--ink);
-  overflow: hidden;
-  transition: background-color .45s ease;
+  /* clip i.p.v. hidden: de dialog mag nooit scrollen, ook niet als de
+     focus erin komt terwijl het paneel nog buiten beeld staat */
+  overflow: clip;
 }
 .menu::backdrop { background: transparent; }
-.menu.is-open { background: rgb(21 18 15 / .45); }
+
+/* Donkere waas over de pagina; Motion laat hem invloeien */
+.menu__waas {
+  position: absolute;
+  inset: 0;
+  background: rgb(21 18 15 / .45);
+  opacity: 0;
+}
 
 .menu__paneel {
   --rand: clamp(24px, 6vw, 56px);
@@ -916,15 +926,12 @@ html.menu-open { overflow: hidden; }
   flex-direction: column;
   padding: 0 var(--rand) var(--rand);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--cream);
   box-shadow: -24px 0 60px rgb(21 18 15 / .18);
+  /* beginstand; Motion schuift hem naar binnen */
   transform: translateX(100%);
-  transition: transform .6s cubic-bezier(.16, 1, .3, 1);
-}
-.menu.is-open .menu__paneel { transform: none; }
-.menu.is-dicht .menu__paneel {
-  transition-duration: .4s;
-  transition-timing-function: cubic-bezier(.7, 0, .84, 0);
 }
 
 .menu__kop {
@@ -945,6 +952,8 @@ html.menu-open { overflow: hidden; }
 }
 .menu__sluit {
   font: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   display: grid;
   place-items: center;
   width: 44px;
@@ -967,9 +976,10 @@ html.menu-open { overflow: hidden; }
   stroke-linecap: round;
   transform: rotate(-90deg) scale(.6);
   opacity: 0;
-  transition: transform .5s cubic-bezier(.16, 1, .3, 1) .2s, opacity .3s ease .2s;
 }
-.menu.is-open .menu__sluit svg { transform: none; opacity: 1; }
+.menu__paneel:focus { outline: none; }
+.menu__sluit:focus { outline: none; }
+.menu__sluit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .menu__sluit:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 
 .menu__nav { flex: 1; padding-top: clamp(28px, 6vw, 56px); }
@@ -1069,30 +1079,15 @@ html.menu-open { overflow: hidden; }
 .menu__overzicht:focus { outline: none; }
 .menu__overzicht:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* De inhoud komt na het paneel één voor één omhoog */
+/* Beginstand van de inhoud; Motion laat die één voor één omhoogkomen */
 .menu__label,
 .menu__lijst li,
 .menu__overzicht {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity .5s ease, transform .7s cubic-bezier(.16, 1, .3, 1);
-}
-.menu.is-open .menu__label,
-.menu.is-open .menu__lijst li,
-.menu.is-open .menu__overzicht {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(.18s + var(--i) * .07s);
-}
-.menu.is-dicht .menu__label,
-.menu.is-dicht .menu__lijst li,
-.menu.is-dicht .menu__overzicht {
-  transition-duration: .2s;
-  transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu,
   .menu *,
   .mast__lijnen i { transition: none !important; }
 }
