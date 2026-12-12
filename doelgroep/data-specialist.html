@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Werkt Mijn Marketing? — Media mix modeling voor dataspecialist</title>
+  <title>Werkt Mijn Marketing? — Bouw zelf een media mix model met mmm-ai</title>
+  <meta name="description" content="mmm-ai is een open-source werkomgeving waarmee dataspecialisten zelf een Bayesiaans media mix model bouwen en toetsen, in Claude Code op het web, met PyMC en pymc-marketing.">
+  <meta name="theme-color" content="#BCCA88">
+  <link rel="canonical" href="https://werktmijnmarketing.nl/doelgroep/data-specialist.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="expect" href="#rol-beeld" blocking="render">
+  <script src="../js/interval.js" defer></script>
 </head>
 <body class="rolpagina">
   <header class="site-header">
@@ -28,15 +32,327 @@
       <a class="back" href="../index.html">← Terug naar overzicht</a>
       <span class="pill">Dataspecialist</span>
       <h1>Hoe bouw en toets ik een betrouwbaar model?</h1>
+      <p class="rol-hero__lead">Met <strong>mmm-ai</strong> bouw je zelf een media mix model voor je klant of je eigen bedrijf. Open de repository in Claude Code op het web: Claude rekent, controleert en legt elke keuze uit. Jij beslist bij elke stap.</p>
+      <div class="ds-knoppen">
+        <a class="ds-knop" href="https://github.com/JanWillemKoopman/mmm/tree/main">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          Bekijk mmm-ai op GitHub
+        </a>
+        <a class="ds-knop ds-knop--rand" href="#beginnen">Zo begin je</a>
+      </div>
     </div>
     <div class="rol-hero__beeld" aria-hidden="true">
       <img id="rol-beeld" src="../img/dataspecialist-laag.webp" alt="" width="383" height="338">
     </div>
   </section>
 
-  <main class="subpage">
-    <p>Adstock, saturatie, Bayesiaanse modellen en validatie: de inhoudelijke kant van MMM.</p>
-    <div class="placeholder">Deze pagina wordt nog uitgewerkt met meer uitleg over media mix modeling voor de dataspecialist.</div>
+  <main class="ds">
+
+    <!-- In het kort -->
+    <section class="ds-sectie ds-kort" aria-labelledby="kort-kop">
+      <h2 id="kort-kop" class="visually-hidden">mmm-ai in het kort</h2>
+      <ul class="ds-cijfers">
+        <li>
+          <span class="ds-cijfer">15</span>
+          <span>stappen, met na elke stap een <em>poort</em>: Claude stopt en gaat pas verder na jouw akkoord</span>
+        </li>
+        <li>
+          <span class="ds-cijfer">3 van 3</span>
+          <span>bekende rendementen in de demodata teruggevonden, zonder dat het model ze vooraf kende</span>
+        </li>
+        <li>
+          <span class="ds-cijfer">609</span>
+          <span>automatische tests, op vaste versies van PyMC en pymc-marketing</span>
+        </li>
+        <li>
+          <span class="ds-cijfer">0</span>
+          <span>installaties op je eigen computer: alles draait in een sessie van Claude Code op het web</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Waarom -->
+    <section class="ds-sectie ds-twee" aria-labelledby="waarom-kop">
+      <div class="ds-tekst">
+        <span class="ds-label">Waarom</span>
+        <h2 id="waarom-kop">De vraag naar MMM groeit. De drempel is de statistiek.</h2>
+        <p>Cookiebanners, privacyregels en browsers die tracking blokkeren maken klik-attributie (zoals <em>last-click</em>) steeds onvollediger. Een <strong>media mix model</strong> heeft die gegevens niet nodig. Het verklaart je KPI per week uit de bestedingen per kanaal, gecorrigeerd voor seizoen, prijs en andere invloeden. Zonder cookies en zonder persoonsgegevens.</p>
+        <p>Google (Meridian) en Meta (Robyn) hebben er inmiddels eigen open-source frameworks voor. Maar een betrouwbaar MMM bouwen vraagt kennis van Bayesiaanse statistiek, en die hebben de meeste analisten niet. mmm-ai haalt die drempel weg: jij kent de data en de klant, Claude brengt de methode mee.</p>
+      </div>
+      <div class="ds-rollen">
+        <div class="ds-rol">
+          <h3>Dit breng jij in</h3>
+          <ul>
+            <li>De data: exports van mediabestedingen en de KPI, en de SQL-kennis om ze op te halen</li>
+            <li>Kennis van de klant en de markt: acties, prijswijzigingen, seizoenen</li>
+            <li>De beslissing die het model moet onderbouwen, en wanneer die valt</li>
+          </ul>
+        </div>
+        <div class="ds-rol ds-rol--ai">
+          <h3>Dit brengt mmm-ai in</h3>
+          <ul>
+            <li>De methode: naweeffect, verzadiging, startaannames per kanaaltype</li>
+            <li>Het rekenwerk en alle controles, in een vaste volgorde</li>
+            <li>Uitleg in gewone taal, en rapporten voor elke doelgroep</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hoe het werkt -->
+    <section class="ds-sectie" aria-labelledby="werkwijze-kop">
+      <span class="ds-label">Zo werkt het</span>
+      <h2 id="werkwijze-kop">15 stappen in 5 delen. Na elke stap beslis jij.</h2>
+      <p class="ds-intro">Je typt één commando, <code>/mmm-starten</code>, en Claude neemt je stap voor stap mee. Bij elke <strong>poort</strong> legt Claude uit wat er is gebeurd en wat er nu nodig is. Zo wordt er nooit een model geschat op data die niet is gecontroleerd, en worden keuzes die jouw kennis vragen nooit stilzwijgend gemaakt.</p>
+
+      <ol class="ds-delen">
+        <li>
+          <span class="ds-deel-nr">Stap 0–2</span>
+          <h3>Voorbereiden</h3>
+          <p>Het doel bepalen, je exports bekijken en afspreken wat we meten: de KPI, de kanalen en hun rol.</p>
+        </li>
+        <li>
+          <span class="ds-deel-nr">Stap 3–4</span>
+          <h3>Data op orde</h3>
+          <p>Eén nette tabel per week, met een logboek van elke bewerking. Daarna een audit op gaten, trendbreuken en kanalen die steeds tegelijk aan en uit gaan.</p>
+        </li>
+        <li>
+          <span class="ds-deel-nr">Stap 5–8</span>
+          <h3>Model bouwen</h3>
+          <p>Kiezen wat er naast marketing meetelt, verwachtingen vooraf vastleggen en het model laten rekenen.</p>
+        </li>
+        <li>
+          <span class="ds-deel-nr">Stap 9–11</span>
+          <h3>Controleren</h3>
+          <p>Klopt het rekenwerk? Voorspelt het model weken die het niet kende? Daarna een paar varianten proberen en de beste kiezen.</p>
+        </li>
+        <li>
+          <span class="ds-deel-nr">Stap 12–14</span>
+          <h3>Resultaten</h3>
+          <p>Wat levert elk kanaal op, wat gebeurt er als je budget verschuift, welke proef maakt het model sterker, en een rapport.</p>
+        </li>
+      </ol>
+
+      <div class="ds-gesprek">
+        <div class="ds-gesprek__uitleg">
+          <h3>Zo klinkt Claude in mmm-ai</h3>
+          <p>Eerst de conclusie, dan pas het bewijs. Vaktermen worden uitgelegd, afkortingen nooit kaal gebruikt. Bovenaan elk bericht zie je in welke stap je zit, onderaan wat de volgende stap is.</p>
+          <p>Je voortgang wordt per klant bewaard. Verandert de invoer van een afgeronde stap, dan markeert Claude die stap als verouderd.</p>
+        </div>
+        <figure class="ds-bericht">
+          <p class="ds-bericht__kop">Stap 9 van 14 – Het rekenwerk controleren</p>
+          <p>Ik heb gecontroleerd of het rekenwerk goed is gegaan. Dat is zo: alle controles zijn in orde, dus we kunnen de uitkomsten vertrouwen.</p>
+          <p>Je hoeft hier niets te doen.</p>
+          <p><strong>Volgende stap:</strong> 10 – De voorspelling testen. Daar kijken we of het model weken goed voorspelt die het niet kende. Zal ik beginnen?</p>
+          <figcaption>Voorbeeldbericht uit de werkafspraken van mmm-ai</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bewijs -->
+    <section class="ds-sectie" aria-labelledby="bewijs-kop">
+      <span class="ds-label">Getoetst</span>
+      <h2 id="bewijs-kop">Getest op data waarvan het antwoord al bekend is</h2>
+      <p class="ds-intro">Hoe weet je of een model klopt? Door het los te laten op data waarvan je de uitkomst al kent. De repository bevat demodata van PyMC Labs: 104 weken synthetische data met drie kanalen en een bekend rendement per kanaal. Het model kreeg die waarden niet mee. Het moest ze zelf terugvinden.</p>
+
+      <div class="ds-bewijs">
+        <figure class="ds-grafiek">
+          <figcaption>
+            <strong>ROAS per kanaal</strong> (opbrengst per uitgegeven euro): wat het model vond tegenover de werkelijke waarde
+          </figcaption>
+          <div class="ds-legenda" aria-hidden="true">
+            <span><i class="sw sw--interval"></i>90%-interval van het model</span>
+            <span><i class="sw sw--punt"></i>gemiddelde van het model</span>
+            <span><i class="sw sw--echt"></i>werkelijke ROAS</span>
+          </div>
+          <div id="interval-grafiek" class="ds-grafiek__vlak"
+               role="img"
+               aria-label="Intervalgrafiek. Paid search: model 2,00 met 90%-interval 1,74 tot 2,33, werkelijk 2,0. Social: model 3,46 met interval 3,34 tot 3,59, werkelijk 3,5. E-mail: model 7,54 met interval 5,23 tot 10,63, werkelijk 6,0."></div>
+          <table class="ds-tabel">
+            <thead>
+              <tr><th scope="col">Kanaal</th><th scope="col">Werkelijk</th><th scope="col">Model</th><th scope="col">90%-interval</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Paid search</th><td>2,0</td><td>2,00</td><td>1,74 – 2,33</td></tr>
+              <tr><th scope="row">Social</th><td>3,5</td><td>3,46</td><td>3,34 – 3,59</td></tr>
+              <tr><th scope="row">E-mail</th><td>6,0</td><td>7,54</td><td>5,23 – 10,63</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="ds-bewijs__tekst">
+          <p class="ds-conclusie">Alle drie de werkelijke waarden vallen binnen het 90%-interval.</p>
+          <p>Een <strong>90%-interval</strong> betekent: het model is 90% zeker dat de echte waarde daartussen ligt. Voor paid search en social is dat interval smal. Daar kun je op sturen.</p>
+          <p>Voor e-mail is het breed: ergens tussen € 5,23 en € 10,63 per euro. Het model zegt daarmee eerlijk dat het dit kanaal minder precies kan meten. E-mail heeft het kleinste budget, dus er zit minder informatie over in de data. Dat is precies het soort onzekerheid dat een klassieke regressie met één getal verbergt.</p>
+        </div>
+      </div>
+
+      <ul class="ds-checks">
+        <li>
+          <h3>Het rekenwerk is goed gegaan</h3>
+          <p>De 4 losse rekenrondes komen op hetzelfde uit (<em>R-hat</em> hoogstens 1,002; norm 1,01) en het rekenwerk ontspoorde nergens (0 <em>divergenties</em>).</p>
+        </li>
+        <li>
+          <h3>Het voorspelt weken die het niet kende</h3>
+          <p>Met <em>time-slice cross-validation</em> traint het model drie keer op de historie en voorspelt het telkens de 13 weken erna. De gemiddelde afwijking was 1,4%, en de ROAS bleef stabiel over de drie rondes.</p>
+        </li>
+        <li>
+          <h3>Een tweede mening van Google Meridian</h3>
+          <p>Hetzelfde model is ook met Meridian geschat. De twee zijn het eens over paid search en e-mail, en oneens over social. Waar modellen het oneens zijn, raadt mmm-ai eerst een proef aan voordat je budget verschuift.</p>
+        </li>
+      </ul>
+      <p class="ds-bron">Bron: de voorbeelduitvoer in <a href="https://github.com/JanWillemKoopman/mmm/tree/main/examples/demo-workspace"><code>examples/demo-workspace/</code></a> (run van 6 december 2026). Eindmodel op alle 104 weken, 4 rekenrondes van 2.000 trekkingen. Uitleg van alle termen: <a href="https://github.com/JanWillemKoopman/mmm/blob/main/docs/begrippen.md"><code>docs/begrippen.md</code></a>.</p>
+    </section>
+
+    <!-- Wat je krijgt -->
+    <section class="ds-sectie" aria-labelledby="oplevering-kop">
+      <span class="ds-label">Wat je oplevert</span>
+      <h2 id="oplevering-kop">Van weekdata naar een onderbouwd budgetadvies</h2>
+      <ul class="ds-oplevering">
+        <li>
+          <h3>Rendement per kanaal</h3>
+          <p>ROAS (opbrengst per euro) of CPA (kosten per lead of verkoop), altijd met interval.</p>
+        </li>
+        <li>
+          <h3>De basisomzet</h3>
+          <p>Het deel van je resultaat dat er ook zonder marketing was geweest.</p>
+        </li>
+        <li>
+          <h3>Responscurves</h3>
+          <p>Waar een extra euro nog loont en waar een kanaal verzadigd raakt.</p>
+        </li>
+        <li>
+          <h3>Budgetscenario's</h3>
+          <p>Hetzelfde budget herverdeeld in kleine en grotere stappen, van ±10% tot tussen 0 en 2 keer de huidige besteding, met de onzekerheid erbij.</p>
+        </li>
+        <li>
+          <h3>Een testplan</h3>
+          <p>Proeven voor de kanalen waarover het model onzeker blijft, met vooraf berekend of de proef groot genoeg is.</p>
+        </li>
+        <li>
+          <h3>Rapporten en presentaties</h3>
+          <p>Voor de CMO, de CFO, het marketingteam en collega's in data science, met sprekersnotities en te verwachten bezwaren.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Onder de motorkap -->
+    <section class="ds-sectie ds-motor" aria-labelledby="motor-kop">
+      <span class="ds-label">Onder de motorkap</span>
+      <h2 id="motor-kop">Voor wie wil weten hoe het werkt</h2>
+      <p class="ds-intro">Je hebt dit niet nodig om te beginnen. Maar je wilt wel kunnen uitleggen waarom je het model vertrouwt.</p>
+      <dl class="ds-specs">
+        <div>
+          <dt>Model</dt>
+          <dd>Een Bayesiaans regressiemodel in <a href="https://www.pymc-marketing.io/">pymc-marketing</a> 1.5.0 op PyMC 6.4.0. <em>Adstock</em> (het naweeffect van reclame) met een geometrisch verval, <em>saturation</em> (verzadiging) met een logistische curve, seizoen via Fourier-termen, plus controlevariabelen.</dd>
+        </div>
+        <div>
+          <dt>Startaannames</dt>
+          <dd><em>Priors</em> per kanaaltype uit een catalogus, getoetst met een <em>prior predictive check</em> (zijn de gesimuleerde uitkomsten mogelijk?). Daarna controleert mmm-ai of de data echt iets hebben toegevoegd aan die aannames.</dd>
+        </div>
+        <div>
+          <dt>Schatting</dt>
+          <dd>MCMC-sampling met 4 rekenrondes van 2.000 trekkingen en een vaste random seed, zodat elke run reproduceerbaar is.</dd>
+        </div>
+        <div>
+          <dt>Controles</dt>
+          <dd>Normen: 0 divergenties, R-hat hoogstens 1,01 en een <em>effective sample size</em> van minstens 400. Plus controles op de basisomzet en op de geloofwaardigheid van de verdeling over kanalen.</dd>
+        </div>
+        <div>
+          <dt>Validatie</dt>
+          <dd>Het eindmodel gebruikt alle data; de voorspelkracht toets je met time-slice cross-validation. Optioneel hetzelfde model in Google Meridian, op dezelfde trainingsperiode en testweken.</dd>
+        </div>
+        <div>
+          <dt>Specialisten</dt>
+          <dd>Claude is de projectleider en schakelt agents in voor afgebakend werk: databouwer, modelbouwer, controleur, verbeteraar, testontwerper, rapporteur en onderzoeker. Drie onafhankelijke reviewers lezen alleen mee. De PyMC-kennis en de bewakers tegen foutieve PyMC-code komen van PyMC Labs, de makers van pymc-marketing.</dd>
+        </div>
+        <div>
+          <dt>Rekenkracht</dt>
+          <dd>Vóór elke fit schat mmm-ai of de sessie genoeg tijd, geheugen en schijfruimte heeft. Meestal is dat zo. Alleen bij zware modellen adviseert Claude <a href="https://modal.com/">Modal</a>, en nooit zonder jouw akkoord.</dd>
+        </div>
+        <div>
+          <dt>Opslag</dt>
+          <dd>Eén project per klant. Bewaren of delen met collega's kan optioneel via je eigen <a href="https://supabase.com/">Supabase</a>-project: alleen samenvattingen, nooit ruwe data.</dd>
+        </div>
+        <div>
+          <dt>Kwaliteit</dt>
+          <dd>609 automatische tests, waarvan de snelle bij elke wijziging draaien via GitHub Actions. Alle versies liggen vast in <code>requirements-lock.txt</code>.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Beginnen -->
+    <section class="ds-sectie ds-twee ds-start" id="beginnen" aria-labelledby="beginnen-kop">
+      <div class="ds-tekst">
+        <span class="ds-label">Zo begin je</span>
+        <h2 id="beginnen-kop">In vier stappen aan de slag</h2>
+        <h3 class="ds-subkop">Wat je nodig hebt</h3>
+        <ul class="ds-nodig">
+          <li>Een Claude-abonnement met toegang tot Claude Code op het web</li>
+          <li>Een GitHub-account</li>
+          <li>Weekdata als CSV of Excel: minimaal de bestedingen per kanaal en de KPI (omzet, sales of leads). Twee jaar is wenselijk, één jaar is de ondergrens.</li>
+        </ul>
+        <p class="ds-klein">Een eigen Python-installatie of server is niet nodig.</p>
+      </div>
+      <ol class="ds-stappen">
+        <li>
+          <h3>Kopieer de repository</h3>
+          <p>Fork <a href="https://github.com/JanWillemKoopman/mmm/tree/main">mmm-ai</a> naar je eigen GitHub-account.</p>
+        </li>
+        <li>
+          <h3>Open Claude Code</h3>
+          <p>Ga naar <a href="https://claude.ai/code">claude.ai/code</a>, koppel GitHub en start een sessie met je kopie.</p>
+        </li>
+        <li>
+          <h3>Typ <code>/mmm-starten</code></h3>
+          <p>Claude installeert de rekenomgeving op vaste versies (een paar minuten) en vraagt of je Supabase wilt gebruiken.</p>
+        </li>
+        <li>
+          <h3>Begin met de proefrit</h3>
+          <p>Draai eerst de demodata en kijk of je de bekende waarden terugvindt. Daarna je eigen data.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Vragen -->
+    <section class="ds-sectie ds-vragen" aria-labelledby="vragen-kop">
+      <span class="ds-label">Vragen</span>
+      <h2 id="vragen-kop">Veelgestelde vragen</h2>
+      <details>
+        <summary>Moet ik verstand hebben van statistiek?</summary>
+        <p>Nee. mmm-ai is gemaakt voor analisten die goed zijn met data, SQL en dashboards, maar nog geen ervaring hebben met media mix modeling. Claude legt elke term uit op het moment dat je hem tegenkomt, en de repository bevat een begrippenlijst in gewone taal.</p>
+      </details>
+      <details>
+        <summary>Waar blijft de data van mijn klant?</summary>
+        <p>Klantdata komt nooit in git: de mappen waarin je projecten staan, worden door git genegeerd. Je werkt in een tijdelijke cloudsessie van Claude Code. Wil je projecten bewaren, dan kan dat in je eigen Supabase-project. Daar gaan alleen samenvattingen naartoe, zoals de afspraken, de controles en de uitkomsten per kanaal. Ruwe data en modelbestanden niet.</p>
+      </details>
+      <details>
+        <summary>Wat kost het?</summary>
+        <p>mmm-ai zelf is gratis en open source (MIT-licentie). Je hebt wel een Claude-abonnement nodig. Alleen bij zware modellen kan Modal nodig zijn, dat per minuut rekent. Claude stelt dat alleen voor als het echt nodig is, noemt lichtere alternatieven en start het nooit zonder je akkoord.</p>
+      </details>
+      <details>
+        <summary>Hoe lang duurt het?</summary>
+        <p>Het rekenen zelf gaat snel: het eindmodel op de demodata was in een cloudsessie in ongeveer drie minuten klaar. De meeste tijd zit in de data: exports verzamelen, campagnes aan kanalen koppelen en de bestedingen laten aansluiten op de boekhouding.</p>
+      </details>
+      <details>
+        <summary>Werkt het ook voor leads in plaats van omzet?</summary>
+        <p>Ja. Is je KPI geen bedrag maar een aantal, zoals leads of aanvragen, dan rapporteert mmm-ai de kosten per lead (CPA) in plaats van de ROAS.</p>
+      </details>
+      <details>
+        <summary>Kan ik ook Meridian of Robyn gebruiken?</summary>
+        <p>Standaard werkt mmm-ai met pymc-marketing. Ter vergelijking kun je hetzelfde model ook met Google Meridian schatten, op dezelfde data en testperiode. Voor Meta Robyn bevat de repository naslag, maar Robyn draait er niet in.</p>
+      </details>
+    </section>
+
+    <!-- Afsluiter -->
+    <section class="ds-cta" aria-labelledby="cta-kop">
+      <h2 id="cta-kop">Bouw je eerste model vandaag, met de demodata.</h2>
+      <p>Met de proefrit zie je in één sessie hoe het werkt, nog voordat je data bij je klant opvraagt.</p>
+      <a class="ds-knop" href="https://github.com/JanWillemKoopman/mmm/tree/main">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Naar mmm-ai op GitHub
+      </a>
+    </section>
   </main>
 </body>
 </html>

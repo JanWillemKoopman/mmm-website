@@ -3,9 +3,11 @@
 Een simpele statische website (HTML + CSS, geen build-stap).
 
 - `index.html`: de landingspagina waar de bezoeker kiest: Directie, Marketing manager of Data specialist
-- `doelgroep/`: één pagina per doelgroep (nog in te vullen); bovenaan keert de gekozen poster terug
+- `doelgroep/`: één pagina per doelgroep; bovenaan keert de gekozen poster terug
+  - `data-specialist.html`: promotie van de open-source repository mmm-ai (github.com/JanWillemKoopman/mmm, branch `main`); directie en marketingmanager zijn nog in te vullen
 - `css/style.css`: alle opmaak, kleuren staan bovenaan als variabelen
 - `js/poster.js`: tik-feedback op mobiel en de overgang van kaart naar vervolgpagina
+- `js/interval.js`: de intervalgrafiek op de dataspecialistpagina (getallen uit `examples/demo-workspace/` van mmm-ai, run `2026-12-06_final_alldata`)
 
 ## Beelden (`img/`)
 
