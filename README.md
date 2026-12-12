@@ -6,7 +6,8 @@ Een simpele statische website (HTML + CSS, geen build-stap).
 - `doelgroep/`: één pagina per doelgroep (nog in te vullen); bovenaan een kop met de vraag van die rol
 - `css/style.css`: alle opmaak, kleuren staan bovenaan als variabelen
 - `js/poster.js`: tik-feedback op mobiel en de overgang van kaart naar vervolgpagina
-- `js/menu.js`: het menu op de doelgroeppagina's (knop rechtsboven, paneel dat van rechts binnenschuift)
+- `js/menu.js`: het menu op de doelgroeppagina's (knop rechtsboven, paneel dat van rechts binnenschuift), geanimeerd met Motion
+- `js/vendor/motion-mini.js`: Motion 15 (motion.dev, MIT), alleen `animate`, `spring` en `stagger`
 
 ## Beelden (`img/`)
 
