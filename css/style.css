@@ -583,26 +583,23 @@ picture source { display: none; }
 
   /* mobiel */
   --W: 887;
-  --mast-h: 273;  --icoon-y: 22;  --icoon-w: 123;  --naam-y: 17.7;  --naam: 72.7;
-  --regel-y: 242.5;  --regel-h: 10;  --regel-x: 22;
-  --terug-x: 61;  --terug-y: 45.2;  --terug: 45.1;
+  --naam: 60;  --regel-x: 26;
+  --terug-x: 54;  --terug-y: 46;  --terug: 48;
 }
 
 @media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
   .rolpagina {
     --W: 1086;
-    --mast-h: 239;  --icoon-y: 20;  --icoon-w: 109;  --naam-y: 14.3;  --naam: 63.9;
-    --regel-y: 210;  --regel-h: 9;  --regel-x: 29;
-    --terug-x: 53;  --terug-y: 38.5;  --terug: 36.4;
+    --naam: 52.7;  --regel-x: 29;
+    --terug-x: 53;  --terug-y: 37.5;  --terug: 39;
   }
 }
 
 @media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
   .rolpagina {
     --W: 1672;
-    --mast-h: 187;  --icoon-y: 19;  --icoon-w: 78;  --naam-y: 10;  --naam: 49.9;
-    --regel-y: 160;  --regel-h: 8;  --regel-x: 39;
-    --terug-x: 73;  --terug-y: 33.4;  --terug: 31;
+    --naam: 41.2;  --regel-x: 39;
+    --terug-x: 73;  --terug-y: 32.5;  --terug: 33.5;
   }
 }
 
@@ -678,14 +675,12 @@ picture source { display: none; }
   }
 }
 
-/* Header: logo gecentreerd, dubbele lijn, en een volle lijn
-   op de rand met de kop */
+/* Header: de naam gecentreerd in een lichte serif, met één dunne lijn
+   eronder. Maten in em van de naam, zodat alles meeschaalt. */
 .mast {
-  --lijn: max(1px, calc(2 * var(--e)));
-
   position: relative;
-  height: calc(var(--mast-h) * var(--e) + var(--lijn));
-  border-bottom: var(--lijn) solid var(--ink);
+  height: 3.27em;
+  font-size: calc(var(--naam) * var(--e));
   text-align: center;
 }
 
@@ -694,44 +689,27 @@ picture source { display: none; }
   position: absolute;
   left: calc(var(--regel-x) * var(--e));
   right: calc(var(--regel-x) * var(--e));
-  top: calc(var(--regel-y) * var(--e));
-  height: calc(var(--regel-h) * var(--e));
-  border-top: var(--lijn) solid var(--ink);
-  border-bottom: var(--lijn) solid var(--ink);
+  top: 2.8em;
+  border-top: max(1px, calc(1.5 * var(--e))) solid color-mix(in srgb, var(--ink) 30%, transparent);
   pointer-events: none;
 }
 
 .mast__merk {
   display: inline-block;
-  padding-top: calc(var(--icoon-y) * var(--e));
+  padding-top: 0.6em;
   color: var(--ink);
   text-decoration: none;
 }
 
-.mast__icoon {
-  display: block;
-  width: calc(var(--icoon-w) * var(--e));
-  height: auto;
-  aspect-ratio: 124 / 85;
-  margin: 0 auto;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 6.2;
-  stroke-linecap: round;
-}
-
 .mast__naam {
   display: block;
-  margin-top: calc(var(--naam-y) * var(--e));
   font-family: var(--serif);
-  font-weight: 700;
-  font-variation-settings: "opsz" 72;
+  font-weight: 460;
+  font-variation-settings: "opsz" 36;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "dlig" 0, "locl" 0;
-  font-size: calc(var(--naam) * var(--e));
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
@@ -790,30 +768,37 @@ picture source { display: none; }
   left: calc(var(--terug-x) * var(--e));
   top: calc(var(--terug-y) * var(--e));
   display: flex;
-  align-items: flex-start;
-  gap: 0.35em;
+  align-items: center;
+  gap: 0.68em;
   font-size: calc(var(--terug) * var(--e));
   line-height: 1;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
+/* Pijl in een dunne cirkel */
 .rol-kop__terug svg {
   flex: none;
-  width: 0.72em;
-  height: 0.56em;
-  margin-top: 0.25em;
+  width: 1.33em;
+  height: 1.33em;
   overflow: visible;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rol-kop__terug:hover span { text-decoration: underline; text-underline-offset: 0.15em; }
+.rol-kop__terug span {
+  padding-bottom: 0.14em;
+  border-bottom: max(1px, 0.075em) solid currentColor;
+  transition: border-color .2s ease;
+}
+.rol-kop__terug svg circle { transition: fill .2s ease; }
+.rol-kop__terug:hover span { border-bottom-color: transparent; }
+.rol-kop__terug:hover svg circle { fill: color-mix(in srgb, currentColor 12%, transparent); }
 .rol-kop__terug:focus { outline: none; }
 .rol-kop__terug:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline-offset: 6px;
 }
 
 .rol-kop__titel {
