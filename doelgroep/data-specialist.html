@@ -66,19 +66,22 @@
     </div>
   </dialog>
 
-  <!-- Kop volgens het ontwerp: gescheurd papier met de vraag,
-       de hand met het grafiekvel -->
-  <section class="rol-kop rol-kop--data">
-    <a class="rol-kop__terug" href="../index.html" aria-label="Terug naar overzicht">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke-width="1.8"/><path d="M25 18H11.5M16.5 13 11.5 18l5 5" stroke-width="1.9"/></svg>
-      <span>Terug</span>
-    </a>
-    <picture>
-      <source media="(min-width: 1024px), (orientation: landscape) and (min-width: 600px)" srcset="../img/dataspecialist-kop.webp" width="1639" height="681">
-      <source media="(min-width: 600px)" srcset="../img/tablet-dataspecialist-kop.webp" width="1086" height="1164">
-      <img class="rol-kop__collage" src="../img/mobiel-dataspecialist-kop.webp" alt="" width="887" height="1396">
-    </picture>
-    <h1 class="rol-kop__titel rol-kop__titel--mmm">Hoe bouw en<br class="br-t br-m"> valideer<br class="br-d"> ik een<br class="br-t br-m"> Marketing<br class="br-d br-t br-m"> Mix Model?</h1>
+  <!-- Kop: 'Terug', de vraag van deze rol met een korte introductie,
+       en één vrijstaande collage (hand met grafiekpapier op een gescheurde strook limoengroen papier) -->
+  <section class="kop kop--data" aria-labelledby="kop-titel">
+    <div class="kop__binnen">
+      <a class="kop__terug" href="../index.html" aria-label="Terug naar het overzicht">
+        <svg viewBox="0 0 19 14" aria-hidden="true"><path d="M18 7H1.5M7.5 1 1.5 7l6 6"/></svg>
+        <span>Terug</span>
+      </a>
+      <div class="kop__tekst">
+        <h1 class="kop__titel" id="kop-titel">Hoe bouw ik een betrouwbaar model?</h1>
+        <p class="kop__intro">Van weekdata tot validatie van je marketingmixmodel.</p>
+      </div>
+      <div class="kop__beeld" aria-hidden="true">
+        <img id="rol-beeld" src="../img/kop-dataspecialist-647.webp" srcset="../img/kop-dataspecialist-647.webp 647w, ../img/kop-dataspecialist.webp 1294w" sizes="(min-width: 760px) min(42vw, 540px), 91vw" alt="" width="647" height="356">
+      </div>
+    </div>
   </section>
   <main class="ds">
 

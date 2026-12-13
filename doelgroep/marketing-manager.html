@@ -67,24 +67,22 @@
     </div>
   </dialog>
 
-  <!-- Kop volgens het ontwerp: gescheurd papier met de vraag,
-       de hand aan het mengpaneel (zelfde hand als op de kaart) -->
-  <section class="rol-kop rol-kop--marketing">
-    <a class="rol-kop__terug" href="../index.html" aria-label="Terug naar overzicht">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke-width="1.8"/><path d="M25 18H11.5M16.5 13 11.5 18l5 5" stroke-width="1.9"/></svg>
-      <span>Terug</span>
-    </a>
-    <picture>
-      <source media="(min-width: 1024px), (orientation: landscape) and (min-width: 600px)" srcset="../img/marketingmanager-kop-papier.webp" width="1030" height="579">
-      <source media="(min-width: 600px)" srcset="../img/tablet-marketingmanager-kop-papier.webp" width="904" height="766">
-      <img class="rol-kop__papier" src="../img/mobiel-marketingmanager-kop-papier.webp" alt="" width="874" height="905">
-    </picture>
-    <h1 class="rol-kop__titel">Hoe verdeel ik<br class="br-t br-m"> het<br class="br-d"> budget en<br class="br-t br-m"> onderbouw<br class="br-d br-t"> ik<br class="br-m"> mijn keuzes?</h1>
-    <picture>
-      <source media="(min-width: 1024px), (orientation: landscape) and (min-width: 600px)" srcset="../img/marketingmanager-kop-hand.webp" width="1134" height="731">
-      <source media="(min-width: 600px)" srcset="../img/tablet-marketingmanager-kop-hand.webp" width="1086" height="790">
-      <img id="rol-beeld" class="rol-kop__hand" src="../img/mobiel-marketingmanager-kop-hand.webp" alt="" width="887" height="810">
-    </picture>
+  <!-- Kop: 'Terug', de vraag van deze rol met een korte introductie,
+       en één vrijstaande collage (hand aan een mengpaneel op een gescheurde strook koraalrood papier) -->
+  <section class="kop kop--marketing" aria-labelledby="kop-titel">
+    <div class="kop__binnen">
+      <a class="kop__terug" href="../index.html" aria-label="Terug naar het overzicht">
+        <svg viewBox="0 0 19 14" aria-hidden="true"><path d="M18 7H1.5M7.5 1 1.5 7l6 6"/></svg>
+        <span>Terug</span>
+      </a>
+      <div class="kop__tekst">
+        <h1 class="kop__titel" id="kop-titel">Waar zet ik mijn budget in?</h1>
+        <p class="kop__intro">Vergelijk wat een andere verdeling oplevert en onderbouw je keuze.</p>
+      </div>
+      <div class="kop__beeld" aria-hidden="true">
+        <img id="rol-beeld" src="../img/kop-marketingmanager-746.webp" srcset="../img/kop-marketingmanager-746.webp 746w, ../img/kop-marketingmanager.webp 1492w" sizes="(min-width: 760px) min(42vw, 540px), 91vw" alt="" width="746" height="451">
+      </div>
+    </div>
   </section>
 
   <main class="mm" id="artikel">

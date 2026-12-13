@@ -861,7 +861,7 @@ html:has(> .rapportpagina) { background: var(--cream); }
   align-items: center;
   gap: clamp(24px, 5vw, 80px);
   /* zelfde marges als de lijn onder de header */
-  margin: 0 calc(var(--regel-x, 30) * var(--e, 1px));
+  margin: 0 var(--kop-rand, 30px);
   padding: clamp(32px, 6vw, 96px) 0 clamp(48px, 7vw, 112px);
   border-bottom: 1px solid var(--ink);
 }
@@ -921,142 +921,60 @@ html:has(> .rapportpagina) { background: var(--cream); }
 }
 
 /* ==========================================================
-   Doelgroeppagina's — header en de koppen,
-   volgens het ontwerp
+   Doelgroeppagina's — merkbalk en kop
 
-   Drie ontwerpen, elk met eigen breedte (--W, in pixels van
-   het ontwerp); alles schaalt mee met de paginabreedte:
-   1 ontwerppixel = --e.
-   - mobiel (staand, < 600px):      887 breed, kop 1498 hoog
-   - tablet (staand, 600–1023px):  1086 breed, kop 1207 hoog
-   - desktop (≥ 1024px of liggend): 1672 breed, kop  752 hoog
-   Lagen van de kop: roze papier (tegel), het gescheurde vel
-   (zonder tekst), de vraag als echte tekst, en daarboven de
-   hand aan het mengpaneel.
+   Eén gedeelde opmaak voor de drie doelgroeppagina's (en de
+   pagina Voorbeeldrapportages): een compacte merkbalk met het
+   woordmerk gecentreerd, daaronder 'Terug', de vraag als titel
+   met een korte introductie, en één vrijstaande collage met de
+   kleur van de rol. De kop staat op hetzelfde crème papier als
+   het artikel en sluit af met een fijne lijn.
+   Telefoon: alles onder elkaar. Zodra de kop breed genoeg is
+   (container ≥ 640px): tekst links, collage rechts.
+   Zijmarges volgen per pagina de artikelkolom (--kop-breed,
+   --kop-pad), zodat merkbalk, kop en artikel op één raster staan.
    ========================================================== */
 
-/* Gedeeld door alle doelgroeppagina's: maateenheid en header */
 .rolpagina {
   max-width: 1920px;
   container-type: inline-size;
-  --e: calc(100cqw / var(--W));
 
-  /* mobiel */
-  --W: 887;
-  --naam: 60;  --regel-x: 26;
-  --terug-x: 54;  --terug-y: 46;  --terug: 48;
+  /* breedte en binnenmarge van de artikelkolom */
+  --kop-breed: 1180px;
+  --kop-pad: clamp(18px, 4vw, 48px);
+  --kop-rand: max(var(--kop-pad), (100% - var(--kop-breed)) / 2 + var(--kop-pad));
+  --kop-lijn: color-mix(in srgb, var(--ink) 26%, transparent);
 }
-
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
-  .rolpagina {
-    --W: 1086;
-    --naam: 52.7;  --regel-x: 29;
-    --terug-x: 53;  --terug-y: 37.5;  --terug: 39;
-  }
-}
-
-@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
-  .rolpagina {
-    --W: 1672;
-    --naam: 41.2;  --regel-x: 39;
-    --terug-x: 73;  --terug-y: 32.5;  --terug: 33.5;
-  }
-}
-
-/* Kop van de marketingmanager */
-.rolpagina--mm {
-  --kop-h: 1498;
-  --papier-x: 0;  --papier-y: 96;  --papier-w: 874;
-  --hand-x: 0;    --hand-y: 688;   --hand-w: 887;
-  --titel-x: 71.5;  --titel-y: 272.4;  --titel: 113.5;  --titel-lh: 111.7;
-}
-
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
-  .rolpagina--mm {
-    --kop-h: 1207;
-    --papier-x: 0;  --papier-y: 54;  --papier-w: 904;
-    --hand-x: 0;    --hand-y: 417;  --hand-w: 1086;
-    --titel-x: 77;  --titel-y: 198.5;  --titel: 100;  --titel-lh: 97;
-  }
-}
-
-@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
-  .rolpagina--mm {
-    --kop-h: 752;
-    --papier-x: 11;  --papier-y: 41;  --papier-w: 1030;
-    --hand-x: 538;   --hand-y: 21;   --hand-w: 1134;
-    --titel-x: 115.4;  --titel-y: 172.5;  --titel: 89;  --titel-lh: 94.5;
-  }
-}
-
-/* Kop van de directie: één collagelaag (vel, gele cirkel, weegschaal) */
 .rolpagina--directie {
-  --kop-h: 1499;
-  --collage-x: 0;  --collage-y: 79;  --collage-w: 887;
-  --titel-x: 75;  --titel-y: 259.3;  --titel: 96.5;  --titel-lh: 103;
+  --kop-breed: 1120px;
+  --kop-pad: clamp(18px, 5vw, 64px);
 }
 
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
-  .rolpagina--directie {
-    --kop-h: 1207;
-    --collage-x: 0;  --collage-y: 38;  --collage-w: 1086;
-    --titel-x: 71;  --titel-y: 193.6;  --titel: 92;  --titel-lh: 92.5;
-  }
-}
+/* ---------- Merkbalk ---------- */
 
-@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
-  .rolpagina--directie {
-    --kop-h: 752;
-    --collage-x: 16;  --collage-y: 0;  --collage-w: 1656;
-    --titel-x: 94;  --titel-y: 177.9;  --titel: 85;  --titel-lh: 94.5;
-  }
-}
-
-/* Kop van de dataspecialist: één collagelaag (vel, grafiek, hand) */
-.rolpagina--data {
-  --kop-h: 1499;
-  --collage-x: 0;  --collage-y: 103;  --collage-w: 887;
-  --titel-x: 72;  --titel-y: 245.6;  --titel: 122;  --titel-lh: 118;
-}
-
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
-  .rolpagina--data {
-    --kop-h: 1207;
-    --collage-x: 0;  --collage-y: 43;  --collage-w: 1086;
-    --titel-x: 77.8;  --titel-y: 195;  --titel: 106;  --titel-lh: 96.7;
-  }
-}
-
-@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
-  .rolpagina--data {
-    --kop-h: 752;
-    --collage-x: 33;  --collage-y: 71;  --collage-w: 1639;
-    --titel-x: 114.4;  --titel-y: 178;  --titel: 91;  --titel-lh: 95;
-  }
-}
-
-/* Header: de naam gecentreerd in een lichte serif, met één dunne lijn
-   eronder. Maten in em van de naam, zodat alles meeschaalt. */
 .mast {
   position: relative;
-  height: 3.27em;
-  font-size: calc(var(--naam) * var(--e));
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(54px, 2.2vw + 46px, 74px);
+  font-size: clamp(18px, 4.6vw + 5px, 27px);
 }
 
+/* Fijne lijn met dezelfde zijmarges als de inhoud */
 .mast::after {
   content: "";
   position: absolute;
-  left: calc(var(--regel-x) * var(--e));
-  right: calc(var(--regel-x) * var(--e));
-  top: 2.8em;
-  border-top: max(1px, calc(1.5 * var(--e))) solid color-mix(in srgb, var(--ink) 30%, transparent);
+  left: var(--kop-rand);
+  right: var(--kop-rand);
+  bottom: 0;
+  border-top: 1px solid var(--kop-lijn);
   pointer-events: none;
 }
 
 .mast__merk {
-  display: inline-block;
-  padding-top: 0.6em;
+  display: block;
+  padding: 6px 4px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -1064,7 +982,7 @@ html:has(> .rapportpagina) { background: var(--cream); }
 .mast__naam {
   display: block;
   font-family: var(--serif);
-  font-weight: 460;
+  font-weight: 600;
   font-variation-settings: "opsz" 36;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "dlig" 0, "locl" 0;
@@ -1076,121 +994,154 @@ html:has(> .rapportpagina) { background: var(--cream); }
 .mast__merk:focus { outline: none; }
 .mast__merk:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 6px;
+  outline-offset: 4px;
 }
 
-/* De kop */
-.rol-kop {
-  position: relative;
-  aspect-ratio: var(--W) / var(--kop-h);
-  overflow: hidden;
-  background: var(--kop-kleur) var(--kop-textuur) 0 0 / calc(480 * var(--e)) repeat;
+/* ---------- De kop ---------- */
+
+.kop {
+  --kop-accent: var(--ink);
+  margin: 0 var(--kop-rand);
+  padding: clamp(12px, 1.6vw, 22px) 0 clamp(34px, 4vw, 56px);
+  border-bottom: 1px solid var(--kop-lijn);
+  container-type: inline-size;
   color: var(--ink);
 }
-.rol-kop--marketing { --kop-kleur: #FC715C; --kop-textuur: url("../img/roze-textuur.webp"); }
-.rol-kop--directie  { --kop-kleur: #01412A; --kop-textuur: url("../img/groen-textuur.webp"); }
-.rol-kop--data      { --kop-kleur: #C9D583; --kop-textuur: url("../img/salie-textuur.webp"); }
+.kop--data      { --kop-accent: #24503D; --kop-beeld: 80%; }
+.kop--marketing { --kop-accent: #B4432C; --kop-beeld: 91%; }
+.kop--directie  { --kop-accent: #01412A; --kop-beeld: 91%; }
 
-/* Op groen staat de terug-link in crème */
-.rol-kop--directie .rol-kop__terug { color: var(--cream); }
+.kop__binnen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "terug"
+    "tekst"
+    "beeld";
+}
 
-.rol-kop__papier,
-.rol-kop__hand,
-.rol-kop__collage {
-  position: absolute;
+/* Terug: losse pijl, 'Terug' met een fijne onderstreping */
+.kop__terug {
+  grid-area: terug;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: -6px;
+  padding: 0 8px 0 6px;
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 24;
+  font-weight: 420;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kop__terug svg {
+  flex: none;
+  width: 19px;
+  height: 14px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.kop__terug span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color .2s ease;
+}
+@media (hover: hover) {
+  .kop__terug:hover svg { transform: translateX(-3px); }
+  .kop__terug:hover span {
+    text-decoration-color: var(--kop-accent);
+    text-decoration-thickness: 2px;
+  }
+}
+.kop__terug:focus { outline: none; }
+.kop__terug:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.kop__tekst {
+  grid-area: tekst;
+  padding-top: clamp(18px, 3.2vw, 28px);
+}
+
+.kop__titel {
+  margin: 0;
+  /* smalle maat zoals in het mobiele ontwerp: de vraag breekt
+     over twee of drie korte regels */
+  max-width: 8.4em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variation-settings: "opsz" 72;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "dlig" 0, "locl" 0;
+  font-size: clamp(32px, 7vw + 13px, 41px);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.kop__intro {
+  margin: 0.95em 0 0;
+  max-width: 13.8em;
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 24;
+  font-weight: 400;
+  font-size: clamp(18px, 1.6vw + 13.3px, 20px);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+/* De collage: vrijstaand, met de gekleurde strook als accent */
+.kop__beeld {
+  grid-area: beeld;
+  justify-self: center;
+  width: var(--kop-beeld);
+  max-width: 460px;
+  margin-top: clamp(24px, 4vw, 36px);
+}
+.kop__beeld img {
+  display: block;
+  width: 100%;
   height: auto;
   pointer-events: none;
   user-select: none;
 }
 
-.rol-kop__papier {
-  left: calc(var(--papier-x) * var(--e));
-  top: calc(var(--papier-y) * var(--e));
-  width: calc(var(--papier-w) * var(--e));
-}
+/* De collage van de kaart op de homepage beweegt mee naar hier */
+.kop--data .kop__beeld img,
+.kop--marketing .kop__beeld img { view-transition-name: rol-beeld; }
 
-.rol-kop__collage {
-  left: calc(var(--collage-x) * var(--e));
-  top: calc(var(--collage-y) * var(--e));
-  width: calc(var(--collage-w) * var(--e));
-}
-
-.rol-kop__hand {
-  left: calc(var(--hand-x) * var(--e));
-  top: calc(var(--hand-y) * var(--e));
-  width: calc(var(--hand-w) * var(--e));
-  view-transition-name: rol-beeld;
-}
-
-.rol-kop__terug {
-  position: absolute;
-  z-index: 1;
-  left: calc(var(--terug-x) * var(--e));
-  top: calc(var(--terug-y) * var(--e));
-  display: flex;
-  align-items: center;
-  gap: 0.68em;
-  font-size: calc(var(--terug) * var(--e));
-  line-height: 1;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-/* Pijl in een dunne cirkel */
-.rol-kop__terug svg {
-  flex: none;
-  width: 1.33em;
-  height: 1.33em;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.rol-kop__terug span {
-  padding-bottom: 0.14em;
-  border-bottom: max(1px, 0.075em) solid currentColor;
-  transition: border-color .2s ease;
-}
-.rol-kop__terug svg circle { transition: fill .2s ease; }
-.rol-kop__terug:hover span { border-bottom-color: transparent; }
-.rol-kop__terug:hover svg circle { fill: color-mix(in srgb, currentColor 12%, transparent); }
-.rol-kop__terug:focus { outline: none; }
-.rol-kop__terug:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 6px;
-}
-
-.rol-kop__titel {
-  position: absolute;
-  z-index: 1;
-  left: calc(var(--titel-x) * var(--e));
-  top: calc(var(--titel-y) * var(--e));
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 700;
-  font-variation-settings: "opsz" 72;
-  font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "dlig" 0, "locl" 0;
-  font-size: calc(var(--titel) * var(--e));
-  line-height: calc(var(--titel-lh) * var(--e));
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-}
-
-/* Regelafbreking zoals in elk ontwerp */
-.rol-kop__titel br { display: none; }
-.rol-kop__titel .br-m { display: inline; }
-
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
-  .rol-kop__titel .br-m { display: none; }
-  .rol-kop__titel .br-t { display: inline; }
-}
-
-@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
-  .rol-kop__titel .br-m,
-  .rol-kop__titel .br-t { display: none; }
-  .rol-kop__titel .br-d { display: inline; }
+/* Breed genoeg: tekst links, collage rechts */
+@container (min-width: 640px) {
+  .kop__binnen {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas:
+      "terug terug"
+      "tekst beeld";
+    column-gap: clamp(28px, 5cqw, 80px);
+    align-items: center;
+  }
+  .kop__tekst { padding-top: clamp(16px, 2.4cqw, 32px); }
+  .kop__titel { max-width: 10em; font-size: clamp(40px, 4.6cqw, 60px); }
+  .kop__intro { max-width: 20em; font-size: clamp(19px, 1.7cqw, 23px); }
+  .kop__beeld {
+    justify-self: end;
+    width: calc(var(--kop-beeld) + 8%);
+    max-width: 540px;
+    margin-top: clamp(8px, 1.6cqw, 20px);
+  }
 }
 
 /* ==========================================================
@@ -1213,8 +1164,8 @@ html:has(> .rapportpagina) { background: var(--cream); }
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   position: absolute;
-  right: calc(var(--regel-x) * var(--e));
-  top: 1.1em;
+  right: var(--kop-rand);
+  top: 50%;
   transform: translateY(-50%);
   min-width: 44px;
   min-height: 44px;

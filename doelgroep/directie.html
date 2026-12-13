@@ -65,18 +65,22 @@
     </div>
   </dialog>
 
-  <!-- Kop: de vraag op het gescheurde vel, rechts de weegschaal voor de
-       gele cirkel (beide uitgesneden uit de oorspronkelijke collage) -->
-  <section class="rol-kop rol-kop--directie dk-kop">
-    <a class="rol-kop__terug" href="../index.html" aria-label="Terug naar overzicht">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke-width="1.8"/><path d="M25 18H11.5M16.5 13 11.5 18l5 5" stroke-width="1.9"/></svg>
-      <span>Terug</span>
-    </a>
-    <div class="dk-kop__vel">
-      <h1 class="rol-kop__titel">Wat levert ons<br class="br-d br-t br-m"> marketingbudget<br class="br-d br-t br-m"> op?</h1>
-      <p class="dk-kop__zin">Wat blijft er over na variabele kosten en mediakosten?</p>
+  <!-- Kop: 'Terug', de vraag van deze rol met een korte introductie,
+       en één vrijstaande collage (vintage weegschaal met munten op een gescheurde strook donkergroen papier) -->
+  <section class="kop kop--directie" aria-labelledby="kop-titel">
+    <div class="kop__binnen">
+      <a class="kop__terug" href="../index.html" aria-label="Terug naar het overzicht">
+        <svg viewBox="0 0 19 14" aria-hidden="true"><path d="M18 7H1.5M7.5 1 1.5 7l6 6"/></svg>
+        <span>Terug</span>
+      </a>
+      <div class="kop__tekst">
+        <h1 class="kop__titel" id="kop-titel">Wat levert ons marketingbudget op?</h1>
+        <p class="kop__intro">Wat blijft er over na variabele kosten en mediakosten?</p>
+      </div>
+      <div class="kop__beeld" aria-hidden="true">
+        <img src="../img/kop-directie-723.webp" srcset="../img/kop-directie-723.webp 723w, ../img/kop-directie.webp 1446w" sizes="(min-width: 760px) min(42vw, 540px), 91vw" alt="" width="723" height="436">
+      </div>
     </div>
-    <img class="dk-kop__weegschaal" src="../img/directie-kop-weegschaal.webp" srcset="../img/directie-kop-weegschaal-450.webp 446w, ../img/directie-kop-weegschaal.webp 893w" sizes="(min-width: 1024px) 34vw, (orientation: landscape) and (min-width: 600px) 34vw, (min-width: 600px) 36vw, 36vw" alt="" width="893" height="705">
   </section>
 
   <main class="dk">

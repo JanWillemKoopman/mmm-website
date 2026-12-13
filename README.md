@@ -30,16 +30,13 @@ Elke kaart is een papieren poster in twee lagen:
 | `<rol>-laag.webp` | het uitgeknipte element met eigen schaduw: kijker, hand + oranje schuif, voorste ruitjesvel + hand |
 | `mobiel-<rol>-…` | dezelfde twee lagen voor de mobiele (liggende) kaarten |
 | `<rol>.webp`, `mobiel-<rol>.webp` | de oorspronkelijke collages (bronbeeld, niet meer gebruikt op de site) |
-| `[tablet-\|mobiel-]marketingmanager-kop-papier.webp` | kop marketingmanager: het gescheurde vel (zonder tekst) per ontwerp |
-| `[tablet-\|mobiel-]marketingmanager-kop-hand.webp` | kop marketingmanager: de hand aan het mengpaneel per ontwerp |
-| `[tablet-\|mobiel-]directie-kop.webp` | kop directie: vel (zonder tekst), gele cirkel en weegschaal in één laag |
-| `[tablet-\|mobiel-]dataspecialist-kop.webp` | kop dataspecialist: vel (zonder tekst) en de hand met het grafiekvel in één laag |
 | `papier-kaart.webp` | dataspecialist: gescheurde papierrand rond de figuurkaarten (CSS `border-image`) |
 | `hand-wijst.webp` | dataspecialist: wijzende hand naast de introductie (alleen vanaf 1024 px) |
 | `marketing-incrementaliteit-{480,768,960}.webp` | marketingmanager, hoofdstuk 1: de kassa met gescheurde kassabon (transparant, uit een PNG van 1536 × 1024) |
 | `marketing-budgetverantwoording-{480,768,960}.webp` | marketingmanager, hoofdstuk 4: handen die een rapport overdragen |
 | `marketing-mmm-prioriteit-{480,768,960}.webp` | marketingmanager, hoofdstuk 5: hand met loep boven datadocumenten |
-| `roze-textuur.webp`, `groen-textuur.webp`, `salie-textuur.webp` | naadloze tegels met de papierstructuur van de koppen |
+| `kop-dataspecialist[-647].webp`, `kop-marketingmanager[-746].webp`, `kop-directie[-723].webp` | collage in de kop van elke doelgroeppagina, met de gekleurde papierstrook (transparant; uitgesneden uit de mobiele ontwerpen, het bestand zonder getal is 2× vergroot) |
+| `salie-textuur.webp` | naadloze tegel met papierstructuur (platen op de dataspecialistpagina) |
 | `voorbeeldrapportages.webp` | collage van papieren rapportages (homepage en `voorbeeldrapportages.html`); transparant, ca. 1:1 |
 | `jan-willem-koopman.webp` | portretcollage bij Over mij; transparant, 1000 × 1040 |
 
@@ -50,8 +47,9 @@ verhouding af, pas dan `width` en `height` op de `<img>` in `index.html` aan.
 De positie van elke laag staat in `css/style.css` (per rol `--x`, `--y`, `--w` in pixels van het bronbeeld),
 net als het gebaar bij aanwijzen (`--mx`, `--my`).
 
-De header van alle doelgroeppagina's en hun koppen volgen drie ontwerpen (mobiel 887, tablet 1086, desktop 1672 pixels breed);
-alle maten staan als ontwerppixels in `css/style.css` onder "Doelgroeppagina's" en schalen mee met de paginabreedte.
+De merkbalk en de kop van de doelgroeppagina's delen één opmaak in `css/style.css` onder "Doelgroeppagina's — merkbalk en kop":
+op de telefoon alles onder elkaar, vanaf een kop van 640 px breed tekst links en de collage rechts. De zijmarges volgen
+per pagina de artikelkolom (`--kop-breed`, `--kop-pad` op `.rolpagina`).
 
 Bekijken: open `index.html` in je browser, of zet GitHub Pages aan (Settings → Pages → branch `main`, map `/`).
 De overgang tussen pagina's werkt alleen via een webserver (niet via `file://`), bijvoorbeeld `python3 -m http.server`.

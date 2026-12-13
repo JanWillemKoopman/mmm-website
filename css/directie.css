@@ -3,18 +3,14 @@
 
    Alleen geladen door doelgroep/directie.html.
    Eén kort beslisscherm voor wie het jaarbudget goedkeurt:
-   - een compacte kop: de vraag op het gescheurde vel, rechts
-     de weegschaal voor de gele cirkel (lagen uit de
-     oorspronkelijke collage, op dezelfde groene textuur);
-   - de uitkomst (€ 28.000) direct onder de kop, zodat vraag,
-     kernzin, voorbeeldlabel en uitkomst samen in beeld staan
-     (getoetst op 390 × 844 en 1366 × 768);
+   - de gedeelde kop uit style.css (.kop): de vraag, de kernzin
+     en de weegschaal op een strook donkergroen papier;
+   - de uitkomst (€ 28.000) direct onder de kop;
    - één vergelijkingstabel die op smalle schermen per keuze
      een blok wordt, de berekening als <details>, en de
      kopieerbare opdracht.
-   Breekpunten volgen de koppen in style.css:
-   mobiel < 600 px staand, tablet 600–1023 px staand,
-   desktop ≥ 1024 px of liggend vanaf 600 px.
+   Breekpunten: mobiel < 600 px staand, tablet 600–1023 px
+   staand, desktop ≥ 1024 px of liggend vanaf 600 px.
    ========================================================== */
 
 .rolpagina--directie {
@@ -24,105 +20,6 @@
   --dk-zacht: #4A4A40;        /* secundaire tekst, contrast > 8:1 op crème */
   --dk-breed: 1120px;
   --dk-rand: clamp(18px, 5vw, 64px);
-}
-
-/* ---------- De kop ---------- */
-
-/* De gedeelde kop werkt met een vaste beeldverhouding en absolute
-   lagen; hier groeit hij mee met de tekst. Geen vaste hoogte.
-   --h1 is de korpsgrootte van de vraag; de marges van het vel staan
-   in em daarvan, zodat de tekst bij elke breedte binnen de
-   scheurranden blijft (het vel loopt linksboven en rechtsonder
-   schuin weg). */
-.dk-kop {
-  --h1: clamp(30px, 8.6vw, 40px);
-  --vel-l: calc(var(--h1) * .95);
-  --weeg: clamp(120px, 36vw, 170px);
-  aspect-ratio: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 0;
-  grid-template-areas: "vel weeg";
-  align-items: end;
-  padding:
-    calc((var(--terug-y) + var(--terug) * 1.33) * var(--e) + 6px)
-    max(var(--dk-rand), (100% - var(--dk-breed)) / 2 + var(--dk-rand))
-    clamp(14px, 2.2vw, 26px);
-  padding-left: max(6px, (100% - var(--dk-breed)) / 2 + var(--dk-rand) - var(--vel-l));
-}
-
-/* Het vel: het gescheurde papier uit de collage, gerekt tot de tekst */
-.dk-kop__vel {
-  grid-area: vel;
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  justify-self: start;
-  width: 100%;
-  font-size: var(--h1);
-  padding: 1.15em .6em 1.1em .95em;
-  background: url("../img/directie-kop-vel.webp") center / 100% 100% no-repeat;
-}
-
-.dk-kop .rol-kop__titel {
-  position: static;
-  font-size: 1em;
-  line-height: 1.04;
-  white-space: nowrap;
-}
-
-.dk-kop__zin {
-  margin: .55em 0 0;
-  max-width: calc(100% - var(--weeg) + 8px);   /* ruimte voor de weegschaal */
-  font-family: var(--serif);
-  font-variation-settings: "opsz" 24;
-  font-weight: 420;
-  font-size: clamp(16px, 4.3vw, 19px);
-  line-height: 1.32;
-  color: var(--ink);
-}
-
-/* Mobiel: de weegschaal staat rechtsonder over het vel, naast de kernzin */
-.dk-kop__weegschaal {
-  grid-area: weeg;
-  align-self: end;
-  justify-self: end;
-  width: var(--weeg);
-  height: auto;
-  margin: 0 -4px -2px calc(-1 * var(--weeg));
-  pointer-events: none;
-  user-select: none;
-  position: relative;
-  z-index: 2;
-}
-
-/* Tablet en desktop: de vraag links, de weegschaal rechts. Het vel is
-   zo breed als de vraag; de kernzin breekt binnen die breedte. */
-@media (min-width: 600px) {
-  .dk-kop { align-items: center; }
-  .dk-kop__vel {
-    width: auto;
-    padding: 1.85em .7em 2.25em .95em;
-  }
-  .dk-kop__zin { width: 0; min-width: 100%; max-width: none; }
-  .dk-kop__weegschaal { width: 100%; margin: 0; align-self: center; }
-}
-
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
-  .dk-kop { --h1: clamp(40px, 5.8vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); }
-  .dk-kop__zin { font-size: clamp(18px, 2.4vw, 22px); }
-  .dk-kop__weegschaal { max-width: 360px; margin-left: -4%; }
-}
-
-@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) {
-  .dk-kop { --h1: clamp(38px, 3.5vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
-  .dk-kop__zin { font-size: clamp(18px, 1.55vw, 23px); }
-  .dk-kop__weegschaal { max-width: 460px; }
-}
-
-/* Liggende telefoons: weinig hoogte, dus alles kleiner */
-@media (orientation: landscape) and (max-height: 520px) {
-  .dk-kop { --h1: clamp(28px, 4.2vw, 38px); }
-  .dk-kop__weegschaal { max-width: 240px; }
 }
 
 /* ---------- De inhoud ---------- */

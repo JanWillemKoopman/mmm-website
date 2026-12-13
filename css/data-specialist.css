@@ -10,9 +10,6 @@
    C  technische documentatie             (.vd-vraag--tech)
    ========================================================== */
 
-/* De titel is langer dan op de andere pagina's: iets kleiner */
-.rol-kop__titel--mmm { font-size: calc(var(--titel) * var(--e) * .92); }
-
 .ds {
   --groen: #C9D583;          /* doelgroepkleur */
   --groen-donker: #24503D;   /* tekst en lijnen op crème */
