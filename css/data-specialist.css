@@ -2,12 +2,15 @@
    Werkt Mijn Marketing? — dataspecialistpagina (mmm-ai)
 
    Alleen geladen door doelgroep/data-specialist.html.
-   Een redactionele longread: een smalle tekstkolom, bredere
-   platen (gescheurd papier op het groen van de dataspecialist)
+   Een redactionele longread: een leeskolom, bredere platen
+   (gescheurd papier op het groen van de dataspecialist)
    en drie soorten verdieping die binnen de tekst openklappen:
    A  een begrip in de lopende tekst      (.vd-term)
    B  een inhoudelijke vraag onder een alinea (.vd-vraag)
    C  technische documentatie             (.vd-vraag--tech)
+   Vanaf 1024px legt het blok "Desktop" onderaan alles op één
+   raster met een gecentreerde leeskolom; daaronder blijft de
+   opmaak hieronder ongewijzigd gelden.
    ========================================================== */
 
 .ds {
@@ -1053,4 +1056,176 @@
 @media (max-width: 400px) {
   .vd-vraag--tech .vd-vraag__knop { flex-wrap: wrap; }
   .vd-vraag--tech .vd-vraag__soort { order: -1; flex: 0 0 calc(100% - 34px); margin-left: 34px; padding: 0; }
+}
+
+/* ==========================================================
+   Desktop (vanaf 1024px): één redactioneel raster
+
+   Iedere sectie is een grid met vijf benoemde kolommen, gecentreerd
+   in een hoofdcontainer van --l-max:
+
+     vol    |  breed  |       tekst        |  breed  |  vol
+            <-------------- --l-max (1120px) -------------->
+                      <------ --l-breed (920px) ----->
+                                <- --l-tekst ->
+
+   - tekst          de leeskolom (720px, ca. 70 tekens per regel)
+   - tekst → breed  de introductie: zelfde linkerlijn als de tekst,
+                    met 100px extra ruimte naar rechts
+   - tekst → vol    rubriek en hoofdstuktitel: de rubriekslijn eindigt
+                    op de rand van de platen
+   - breed          uitgebreide verdiepingen met brede tabellen,
+                    symmetrisch rond de leeskolom
+   - vol            platen, kengetallen en het uitgelichte blok,
+                    symmetrisch en even breed als de kop
+
+   De afstanden staan hier als margin-top op de directe kinderen
+   van een sectie; marges klappen in een grid niet samen, dus elke
+   overgang heeft precies één waarde.
+   Mobiel en tablet (tot 1023px) blijven ongewijzigd.
+   ========================================================== */
+
+@media (min-width: 1024px) {
+  .ds {
+    --l-max: 1120px;
+    --l-tekst: 720px;
+    --l-breed: 920px;
+    --l-pad: clamp(18px, 4vw, 48px);
+    --l-uitloop: calc((var(--l-breed) - var(--l-tekst)) / 2);
+    --l-kolommen:
+      [vol-start] minmax(0, 1fr)
+      [breed-start] minmax(0, var(--l-uitloop))
+      [tekst-start] minmax(0, var(--l-tekst))
+      [tekst-end] minmax(0, var(--l-uitloop))
+      [breed-end] minmax(0, 1fr)
+      [vol-end];
+
+    /* Bestaande max-widths volgen de leeskolom */
+    --tekst: var(--l-tekst);
+
+    max-width: calc(var(--l-max) + 2 * var(--l-pad));
+    padding-inline: var(--l-pad);
+  }
+
+  /* Merkbalk en kop staan op dezelfde buitenranden als de platen */
+  .rolpagina--data {
+    --kop-breed: calc(1120px + 2 * clamp(18px, 4vw, 48px));
+    --kop-pad: clamp(18px, 4vw, 48px);
+  }
+
+  /* ---------- Het raster ---------- */
+
+  .ds-opening,
+  .ds-hoofdstuk {
+    display: grid;
+    grid-template-columns: var(--l-kolommen);
+    align-items: start;
+  }
+  .ds-uitgelicht {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
+
+  :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > * {
+    grid-column: tekst;
+    min-width: 0;
+  }
+
+  /* Introductie: iets breder dan de leeskolom */
+  :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .ds-lead {
+    grid-column: tekst-start / breed-end;
+  }
+  /* Rubriek en titels: de lijn loopt door tot de rand van de platen,
+     de titel zelf blijft begrensd door zijn eigen max-width */
+  :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > :is(.ds-rubriek, h2, h3) {
+    grid-column: tekst-start / vol-end;
+  }
+  :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .vd--breed { grid-column: breed; }
+  :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > :is(.pl, .ds-cijfers, .ds-uitgelicht) { grid-column: vol; }
+
+  /* ---------- Verticaal ritme ---------- */
+
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > * { margin-block: 0; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > * + * { margin-top: 24px; }
+
+  /* rubriek, kop en introductie dragen hun eigen ondermarge */
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > :is(.ds-rubriek, .ds-lead, .ds-vragen__groep) + * { margin-top: 0; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > h2 + * { margin-top: 32px; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > h3 + * { margin-top: 20px; }
+
+  /* tekst en de bijbehorende plaat */
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .pl,
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .pl + * { margin-top: 48px; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .ds-tekst:has(> .ds-tussenkop:last-child) + .pl { margin-top: 32px; }
+
+  /* een nieuw subonderwerp: de tussenkop zelf geeft de afstand */
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .ds-tekst:has(> .ds-tussenkop:first-child) { margin-top: 0; }
+
+  /* vragen vormen één lijst; een open verdieping hangt eronder */
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > :is(.vd-vraag, .vd[hidden]) + :is(.vd-vraag, .vd) { margin-top: 0; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .vd:not([hidden]) + .vd-vraag { margin-top: 18px; }
+
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .ds-knoppen { margin-top: 28px; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .ds-cijfers { margin-top: 56px; }
+  .ds :is(.ds-opening, .ds-hoofdstuk, .ds-uitgelicht) > .ds-uitgelicht { margin-top: 96px; }
+
+  /* Ruimte tussen hoofdstukken */
+  .ds-hoofdstuk { padding-top: clamp(96px, 7.5vw, 120px); }
+  .ds-hoofdstuk--nadruk {
+    margin-top: clamp(96px, 7.5vw, 120px);
+    padding-block: clamp(80px, 6.5vw, 104px);
+  }
+
+  /* ---------- Typografie ---------- */
+
+  .ds-tekst > p,
+  .ds-tekst > .ds-hand-houder > p,
+  .ds-tekst > ul > li,
+  .ds-lead-2 {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .ds-tekst > p { margin-bottom: 18px; }
+  .ds h2 { text-wrap: balance; }
+  .ds-tekst > p, .ds-lead-2, .vd p { text-wrap: pretty; }
+
+  /* Uitgelichte zin: drie regels in plaats van vijf */
+  .ds-citaat { max-width: none; }
+  .ds-citaat p { max-width: 21em; }
+
+  /* ---------- Bijzondere onderdelen ---------- */
+
+  /* Wijzende hand in de zijruimte rechts van de leeskolom */
+  .ds-hand {
+    left: calc(100% + 24px);
+    width: clamp(140px, calc((min(100vw - 2 * var(--l-pad), var(--l-max)) - var(--l-tekst)) / 2 - 24px), 176px);
+  }
+
+  /* Uitgelicht blok: binnenmarge valt in de buitenste kolommen */
+  .ds-uitgelicht { padding-inline: clamp(32px, 4vw, 56px); }
+  .ds-uitgelicht h3 { max-width: 17em; }
+
+  /* Lijsten volgen de leeskolom */
+  .ds-stappen,
+  .ds-vragen .vd-vraag,
+  .ds-vragen .vd { max-width: none; }
+
+  /* Afsluiter: tekst op dezelfde leesas als het artikel */
+  .ds-cta__vel {
+    display: grid;
+    grid-template-columns:
+      [breed-start] minmax(0, 1fr)
+      [tekst-start] minmax(0, var(--l-tekst))
+      [tekst-end] minmax(0, 1fr)
+      [breed-end];
+  }
+  .ds-cta__vel > * { grid-column: tekst; }
+  .ds-cta__vel > h2 { grid-column: tekst-start / breed-end; max-width: 16em; }
+  .ds-cta p { max-width: none; }
+}
+
+/* Te weinig zijruimte voor de hand: verbergen */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .ds-hand { display: none; }
 }

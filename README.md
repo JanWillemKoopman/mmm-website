@@ -10,7 +10,7 @@ Een simpele statische website (HTML + CSS, geen build-stap).
   - `marketing-manager.html`: redactionele longread voor de marketingmanager (budgetvraag, MMM, budgetscenario's, directie, prioriteit, briefing); alle bedragen zijn fictief
   - `directie.html`: nog in te vullen
 - `css/style.css`: de gedeelde opmaak, kleuren staan bovenaan als variabelen
-- `css/data-specialist.css`: opmaak die alleen de dataspecialistpagina gebruikt (verdiepingen, figuurkaarten, stappenplan)
+- `css/data-specialist.css`: opmaak die alleen de dataspecialistpagina gebruikt (verdiepingen, figuurkaarten, stappenplan); vanaf 1024px één desktopraster met benoemde kolommen (leeskolom 720px, introductie 820px, brede verdiepingen 920px, platen 1120px), gestuurd met de variabelen `--l-…` bovenaan dat blok
 - `css/marketing-manager.css`: opmaak die alleen de marketingmanagerpagina gebruikt (verdiepingen, campagnekalender, mengpaneel, notitie, briefing, de drie illustraties)
 - `js/poster.js`: tik-feedback op mobiel en de overgang van kaart naar vervolgpagina
 - `js/menu.js`: het menu op de doelgroeppagina's (knop rechtsboven, paneel dat van rechts binnenschuift), geanimeerd met Motion
