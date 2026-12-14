@@ -1,72 +1,68 @@
-/* Directiepagina: de opdracht kopiëren.
-   Kopieert uitsluitend de twee alinea's van de opdracht, meldt het
-   resultaat kort via een live-regio en selecteert bij een fout de
-   tekst, zodat je hem met de hand kunt kopiëren. Er wordt niets
-   verstuurd, opgeslagen of gemeten. */
+/* ==========================================================
+   Werkt Mijn Marketing? — directiepagina
+
+   1. Delen met de marketingmanager. De knop is een gewone
+      mailto-link met een vooraf ingevulde e-mail (ontvanger leeg),
+      zodat hij ook zonder JavaScript werkt. Op telefoons en tablets
+      met het deelmenu van het toestel (navigator.share) opent dat
+      menu in plaats van de e-mail. Sluit de bezoeker het menu zelf,
+      dan gebeurt er verder niets. Er wordt nooit iets verstuurd.
+   2. meet(): stuurt klikken alleen door als de site al een
+      window.dataLayer heeft (zelfde afspraak als js/ds-figuren.js).
+      Er wordt niets nieuws geladen en geen e-mailinhoud,
+      ontvanger of persoonsgegeven meegestuurd.
+   ========================================================== */
 (function () {
-  var knop = document.querySelector('[data-kopieer]');
-  if (!knop) return;
-  var bron = document.getElementById(knop.getAttribute('data-kopieer'));
-  var status = document.getElementById('kopieer-status');
-  if (!bron || !status) return;
-  var timer;
+  'use strict';
 
-  function tekst() {
-    return Array.prototype.map.call(bron.querySelectorAll('p'), function (p) {
-      return p.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
-    }).join('\n\n');
+  var DEEL = {
+    title: 'Wat levert onze marketing eigenlijk op?',
+    text: 'Hoi,\n\n' +
+      'Ik kwam deze pagina over Media Mix Modeling tegen en vroeg me af in hoeverre wij dit soort inzichten al hebben.\n\n' +
+      'Wil je er eens naar kijken? Dan bespreken we samen wat dit voor ons kan betekenen.',
+    url: 'https://werktmijnmarketing.nl/doelgroep/marketing-manager.html'
+  };
+  var BASIS = { page_role: 'directie', link_location: 'article_end' };
+
+  function meet(naam, extra) {
+    if (!Array.isArray(window.dataLayer)) return;
+    var item = { event: naam };
+    var k;
+    for (k in BASIS) item[k] = BASIS[k];
+    if (extra) for (k in extra) item[k] = extra[k];
+    window.dataLayer.push(item);
   }
 
-  function meld(bericht, blijft) {
-    clearTimeout(timer);
-    status.textContent = '';
-    // Leeg en opnieuw vullen, zodat een tweede klik ook wordt voorgelezen
-    window.setTimeout(function () { status.textContent = bericht; }, 60);
-    if (!blijft) timer = window.setTimeout(function () { status.textContent = ''; }, 3000);
-  }
-
-  function selecteer() {
-    var bereik = document.createRange();
-    bereik.selectNodeContents(bron);
-    var selectie = window.getSelection();
-    selectie.removeAllRanges();
-    selectie.addRange(bereik);
-  }
-
-  // Terugval zonder Clipboard API (bijvoorbeeld via file:// of oudere browsers)
-  function terugval(t) {
-    var veld = document.createElement('textarea');
-    veld.value = t;
-    veld.setAttribute('readonly', '');
-    veld.style.position = 'fixed';
-    veld.style.top = '0';
-    veld.style.left = '0';
-    veld.style.opacity = '0';
-    document.body.appendChild(veld);
-    veld.select();
-    var gelukt = false;
-    try { gelukt = document.execCommand('copy'); } catch (e) { gelukt = false; }
-    document.body.removeChild(veld);
-    knop.focus({ preventScroll: true });
-    return gelukt;
-  }
-
-  function gelukt() { meld('Gekopieerd'); }
-  function mislukt() {
-    selecteer();
-    meld('Kopiëren lukte niet. De tekst is geselecteerd: kopieer hem met Ctrl+C of ⌘C.', true);
-  }
-
-  knop.addEventListener('click', function () {
-    var t = tekst();
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(t).then(gelukt, function () {
-        if (terugval(t)) gelukt(); else mislukt();
-      });
-    } else if (terugval(t)) {
-      gelukt();
-    } else {
-      mislukt();
+  // Het deelmenu van het toestel alleen op aanraakschermen;
+  // op desktop opent de e-mail, ook als de browser kan delen
+  function kanNatiefDelen() {
+    if (typeof navigator.share !== 'function') return false;
+    if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches) return false;
+    if (typeof navigator.canShare === 'function') {
+      try { return navigator.canShare(DEEL); } catch (e) { return false; }
     }
+    return true;
+  }
+
+  var knop = document.getElementById('deel-mm');
+  if (knop) {
+    knop.addEventListener('click', function (ev) {
+      if (!kanNatiefDelen()) {
+        meet('share_marketing_manager_click', { share_method: 'email' });
+        return; // de mailto-link doet de rest
+      }
+      ev.preventDefault();
+      meet('share_marketing_manager_click', { share_method: 'native' });
+      navigator.share(DEEL).catch(function (fout) {
+        // Zelf gesloten: niets doen. Andere fout: alsnog de e-mail.
+        if (fout && fout.name === 'AbortError') return;
+        window.location.href = knop.href;
+      });
+    });
+  }
+
+  // Overige links met data-meet (bijvoorbeeld naar de marketingmanagerpagina)
+  Array.prototype.forEach.call(document.querySelectorAll('.dk [data-meet]'), function (a) {
+    a.addEventListener('click', function () { meet(a.getAttribute('data-meet')); });
   });
 })();
