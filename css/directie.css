@@ -352,3 +352,56 @@
 }
 
 .dk .dk-door { margin-top: 22px; font-size: 16px; }
+
+/* ==========================================================
+   Desktop (vanaf 1024px): het redactionele raster
+
+   Dezelfde vijf benoemde kolommen als de andere doelgroeppagina's
+   (--l-kolommen in style.css), gecentreerd in --l-max (1120px):
+   - tekst          leeskolom van 720px: zinnen, berekening, opdracht
+   - tekst → vol    de uitkomst en de tussenkoppen, op dezelfde linkerlijn
+   - breed          de vergelijkingstabel (920px), symmetrisch rond de tekst
+   Kop en merkbalk volgen dezelfde buitenranden (style.css).
+   Mobiel en tablet (tot 1023px) blijven ongewijzigd.
+   ========================================================== */
+
+@media (min-width: 1024px) {
+  .dk {
+    max-width: calc(var(--l-max) + 2 * var(--l-pad));
+    padding-inline: var(--l-pad);
+  }
+
+  .dk-uitkomst,
+  .dk-blok {
+    display: grid;
+    grid-template-columns: var(--l-kolommen);
+    align-items: start;
+  }
+  :is(.dk-uitkomst, .dk-blok) > * {
+    grid-column: tekst;
+    min-width: 0;
+  }
+  :is(.dk-uitkomst, .dk-blok) > :is(.dk-uitkomst__kop, .dk-kop2) { grid-column: tekst-start / vol-end; }
+  :is(.dk-uitkomst, .dk-blok) > .dk-tabel { grid-column: breed; max-width: none; }
+
+  /* Tekst vult de leeskolom; de laatste marge van een blok valt weg,
+     zodat de afstand tussen blokken alleen uit .dk-blok komt */
+  .dk :is(.dk-uitkomst, .dk-blok) > p,
+  .dk .dk-opdracht,
+  .dk-berekening__inhoud ul { max-width: none; }
+  .dk :is(.dk-uitkomst, .dk-blok) > :last-child { margin-bottom: 0; }
+
+  .dk :is(.dk-uitkomst, .dk-blok) > p:not(.dk-label, .dk-omslag, .dk-door) {
+    font-size: 19px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* De uitkomst in twee regels: het bedrag met het werkwoord,
+     daarna het alternatief ('… door te schuiven / dan door te
+     besparen'). De maat valt tussen het einde van 'schuiven' en
+     dat van 'dan'. */
+  .dk-uitkomst__kop { max-width: 17.5em; text-wrap: wrap; }
+
+  .dk-blok { margin-top: clamp(56px, 5vw, 72px); }
+}

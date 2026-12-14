@@ -1001,3 +1001,130 @@
 @media (prefers-reduced-motion: reduce) {
   .mm *, .mm *::before, .mm *::after { transition: none !important; animation: none !important; }
 }
+
+/* ==========================================================
+   Desktop (vanaf 1024px): het redactionele raster
+
+   Iedere sectie is een grid met de vijf benoemde kolommen uit
+   style.css (--l-kolommen), gecentreerd in --l-max (1120px):
+   - tekst          de leeskolom (720px, ca. 70 tekens per regel)
+   - tekst → breed  de introductie, op dezelfde linkerlijn
+   - tekst → vol    rubriek en hoofdstuktitel; de rubriekslijn en de
+                    illustraties eindigen op de rand van het paneel
+   - breed          de campagnekalender, symmetrisch rond de tekst
+   - vol            het mengpaneel en de briefing
+   De drie illustraties staan rechts naast de tekst (de hand komt in
+   alle drie van rechts): de kassa als uitsparing in de tekst, het
+   rapport en de loep in een eigen kolom ernaast.
+   Afstanden staan als margin-top op de directe kinderen van een
+   sectie; in een grid klappen marges niet samen.
+   Mobiel en tablet (tot 1023px) blijven ongewijzigd.
+   ========================================================== */
+
+@media (min-width: 1024px) {
+  .mm {
+    /* Bestaande max-widths volgen de leeskolom */
+    --tekst: var(--l-tekst);
+    --breed: var(--l-max);
+
+    max-width: calc(var(--l-max) + 2 * var(--l-pad));
+    padding-inline: var(--l-pad);
+  }
+
+  /* ---------- Het raster ---------- */
+
+  .mm-opening,
+  .mm-hoofdstuk {
+    display: grid;
+    grid-template-columns: var(--l-kolommen);
+    align-items: start;
+  }
+
+  :is(.mm-opening, .mm-hoofdstuk) > * {
+    grid-column: tekst;
+    min-width: 0;
+  }
+  :is(.mm-opening, .mm-hoofdstuk) > .mm-lead { grid-column: tekst-start / breed-end; }
+  :is(.mm-opening, .mm-hoofdstuk) > :is(.mm-rubriek, h2, .mm-comp) { grid-column: tekst-start / vol-end; }
+  :is(.mm-opening, .mm-hoofdstuk) > .mm-kalender { grid-column: breed; max-width: none; }
+  :is(.mm-opening, .mm-hoofdstuk) > :is(.mm-paneel, .mm-briefing) { grid-column: vol; max-width: none; }
+  :is(.mm-opening, .mm-hoofdstuk) > :is(.mm-notitie, .mm-adviezen) { max-width: none; }
+
+  /* Afsluiter: losse kolom, gecentreerd op dezelfde leesas */
+  .mm-slot { max-width: var(--l-tekst); margin-inline: auto; }
+
+  /* ---------- Verticaal ritme ---------- */
+
+  /* rubriek, titel, introductie en nadruk dragen hun eigen ondermarge */
+  .mm :is(.mm-opening, .mm-hoofdstuk) > :not(.mm-rubriek, h2, .mm-lead, .mm-nadruk) { margin-block: 0; }
+  .mm :is(.mm-opening, .mm-hoofdstuk) > * + * { margin-top: 24px; }
+  .mm :is(.mm-opening, .mm-hoofdstuk) > :is(.mm-alias, .mm-rubriek, h2, .mm-lead, .mm-nadruk) + * { margin-top: 0; }
+
+  /* tekst en de bijbehorende figuur */
+  .mm :is(.mm-opening, .mm-hoofdstuk) > :is(.mm-kalender, .mm-paneel, .mm-briefing),
+  .mm :is(.mm-opening, .mm-hoofdstuk) > :is(.mm-kalender, .mm-paneel, .mm-briefing) + * { margin-top: 48px; }
+  .mm :is(.mm-opening, .mm-hoofdstuk) > .mm-tekst:has(> .mm-tussenkop:last-child) + :is(.mm-kalender, .mm-paneel) { margin-top: 32px; }
+
+  /* een nieuw subonderwerp: de tussenkop zelf geeft de afstand */
+  .mm :is(.mm-opening, .mm-hoofdstuk) > .mm-tekst:has(> .mm-tussenkop:first-child) { margin-top: 0; }
+
+  /* vragen vormen één lijst; een open verdieping hangt eronder */
+  .mm :is(.mm-opening, .mm-hoofdstuk) > :is(.vd-vraag, .vd[hidden]) + :is(.vd-vraag, .vd) { margin-top: 0; }
+  .mm :is(.mm-opening, .mm-hoofdstuk) > .vd:not([hidden]) + .vd-vraag { margin-top: 18px; }
+
+  .mm :is(.mm-opening, .mm-hoofdstuk) > .mm-links { margin-top: 28px !important; }
+  .mm-faq > h2 + .vd-vraag { margin-top: 0; }
+
+  /* Ruimte tussen hoofdstukken */
+  .mm-hoofdstuk { padding-top: clamp(96px, 7.5vw, 120px); }
+
+  /* ---------- Typografie ---------- */
+
+  .mm-opening > .mm-tekst,
+  .mm-tekst > p,
+  .mm-comp > p,
+  .mm-comp__b > p,
+  .mm-advies > p,
+  .mm-vragen > li {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .mm-tekst > p, .mm-comp > p, .mm-comp__b > p { margin-bottom: 18px; }
+  .mm-tekst > p, .mm-comp > p, .mm-comp__b > p, .mm-advies > p, .vd p { text-wrap: pretty; }
+
+  /* ---------- Illustraties ---------- */
+
+  .mm .mm-comp > p,
+  .mm .mm-comp > .mm-comp__b { max-width: var(--l-tekst); }
+  .mm .mm-comp > :last-child { margin-bottom: 0; }
+
+  /* Kassa: de eerste alinea over de volle leeskolom, daarna een
+     uitsparing rechts. Het beeld vult de zijruimte plus 200px van de
+     kolom, zodat de tekst ernaast altijd 480px breed is. */
+  .mm .mm-comp--kassa { display: flow-root; }
+  .mm .mm-comp--kassa .mm-comp__beeld {
+    float: right;
+    width: min(400px, 100% - 520px);
+    margin: 6px 0 16px 40px;
+  }
+  .mm .mm-comp--kassa .vd:not([hidden]) { display: flow-root; }
+
+  /* Rapport en loep: tekst op de leesas, beeld in een kolom ernaast */
+  .mm .mm-comp--rapport,
+  .mm .mm-comp--loep {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+  }
+  .mm .mm-comp--rapport { grid-template-columns: minmax(0, 1fr) clamp(240px, 100% - 620px, 300px); grid-template-rows: 1fr auto; }
+  .mm .mm-comp--loep    { grid-template-columns: minmax(0, 1fr) clamp(300px, 100% - 540px, 380px); }
+  .mm .mm-comp--loep .mm-comp__a { grid-column: 1; grid-row: 1; }
+  .mm .mm-comp--loep .mm-comp__b { grid-column: 1; grid-row: 2; }
+  .mm .mm-comp--loep .mm-comp__beeld {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 100%;
+    margin: -2% 0 0;
+  }
+}

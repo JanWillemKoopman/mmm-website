@@ -950,6 +950,35 @@ html:has(> .rapportpagina) { background: var(--cream); }
   --kop-pad: clamp(18px, 5vw, 64px);
 }
 
+/* Desktop (vanaf 1024px): het gedeelde redactionele raster van de
+   drie doelgroeppagina's. Elke pagina legt haar secties op deze
+   vijf benoemde kolommen (zie het blok "Desktop" in de eigen
+   stylesheet); kop en merkbalk volgen dezelfde buitenranden.
+
+     vol    |  breed  |       tekst        |  breed  |  vol
+            <------------- --l-max (1120px) ------------->
+                      <----- --l-breed (920px) ----->
+                                <--l-tekst-->  (720px) */
+@media (min-width: 1024px) {
+  .rolpagina:is(.rolpagina--data, .rolpagina--mm, .rolpagina--directie) {
+    --l-max: 1120px;
+    --l-tekst: 720px;
+    --l-breed: 920px;
+    --l-pad: clamp(18px, 4vw, 48px);
+    --l-uitloop: calc((var(--l-breed) - var(--l-tekst)) / 2);
+    --l-kolommen:
+      [vol-start] minmax(0, 1fr)
+      [breed-start] minmax(0, var(--l-uitloop))
+      [tekst-start] minmax(0, var(--l-tekst))
+      [tekst-end] minmax(0, var(--l-uitloop))
+      [breed-end] minmax(0, 1fr)
+      [vol-end];
+
+    --kop-breed: calc(var(--l-max) + 2 * var(--l-pad));
+    --kop-pad: var(--l-pad);
+  }
+}
+
 /* ---------- Merkbalk ---------- */
 
 .mast {

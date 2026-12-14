@@ -1061,13 +1061,8 @@
 /* ==========================================================
    Desktop (vanaf 1024px): één redactioneel raster
 
-   Iedere sectie is een grid met vijf benoemde kolommen, gecentreerd
-   in een hoofdcontainer van --l-max:
-
-     vol    |  breed  |       tekst        |  breed  |  vol
-            <-------------- --l-max (1120px) -------------->
-                      <------ --l-breed (920px) ----->
-                                <- --l-tekst ->
+   Iedere sectie is een grid met de vijf benoemde kolommen uit
+   style.css (--l-kolommen), gecentreerd in --l-max:
 
    - tekst          de leeskolom (720px, ca. 70 tekens per regel)
    - tekst → breed  de introductie: zelfde linkerlijn als de tekst,
@@ -1086,31 +1081,13 @@
    ========================================================== */
 
 @media (min-width: 1024px) {
+  /* De kolommen en breedtes (--l-…) staan gedeeld in style.css */
   .ds {
-    --l-max: 1120px;
-    --l-tekst: 720px;
-    --l-breed: 920px;
-    --l-pad: clamp(18px, 4vw, 48px);
-    --l-uitloop: calc((var(--l-breed) - var(--l-tekst)) / 2);
-    --l-kolommen:
-      [vol-start] minmax(0, 1fr)
-      [breed-start] minmax(0, var(--l-uitloop))
-      [tekst-start] minmax(0, var(--l-tekst))
-      [tekst-end] minmax(0, var(--l-uitloop))
-      [breed-end] minmax(0, 1fr)
-      [vol-end];
-
     /* Bestaande max-widths volgen de leeskolom */
     --tekst: var(--l-tekst);
 
     max-width: calc(var(--l-max) + 2 * var(--l-pad));
     padding-inline: var(--l-pad);
-  }
-
-  /* Merkbalk en kop staan op dezelfde buitenranden als de platen */
-  .rolpagina--data {
-    --kop-breed: calc(1120px + 2 * clamp(18px, 4vw, 48px));
-    --kop-pad: clamp(18px, 4vw, 48px);
   }
 
   /* ---------- Het raster ---------- */

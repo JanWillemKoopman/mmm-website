@@ -9,9 +9,10 @@ Een simpele statische website (HTML + CSS, geen build-stap).
   - `data-specialist.html`: promotie van de open-source repository mmm-ai (github.com/JanWillemKoopman/mmm, branch `main`)
   - `marketing-manager.html`: redactionele longread voor de marketingmanager (budgetvraag, MMM, budgetscenario's, directie, prioriteit, briefing); alle bedragen zijn fictief
   - `directie.html`: nog in te vullen
-- `css/style.css`: de gedeelde opmaak, kleuren staan bovenaan als variabelen
-- `css/data-specialist.css`: opmaak die alleen de dataspecialistpagina gebruikt (verdiepingen, figuurkaarten, stappenplan); vanaf 1024px één desktopraster met benoemde kolommen (leeskolom 720px, introductie 820px, brede verdiepingen 920px, platen 1120px), gestuurd met de variabelen `--l-…` bovenaan dat blok
-- `css/marketing-manager.css`: opmaak die alleen de marketingmanagerpagina gebruikt (verdiepingen, campagnekalender, mengpaneel, notitie, briefing, de drie illustraties)
+- `css/style.css`: de gedeelde opmaak, kleuren staan bovenaan als variabelen; ook het desktopraster (vanaf 1024px) dat de drie doelgroeppagina's delen, met de breedtes in de variabelen `--l-…` (leeskolom 720px, breed 920px, maximaal 1120px)
+- `css/data-specialist.css`: opmaak die alleen de dataspecialistpagina gebruikt (verdiepingen, figuurkaarten, stappenplan); vanaf 1024px één desktopraster met benoemde kolommen (leeskolom 720px, introductie 820px, brede verdiepingen 920px, platen 1120px) op basis van de `--l-…`-variabelen uit `style.css`
+- `css/marketing-manager.css`: opmaak die alleen de marketingmanagerpagina gebruikt (verdiepingen, campagnekalender, mengpaneel, notitie, briefing, de drie illustraties); vanaf 1024px hetzelfde desktopraster, met de illustraties rechts naast de tekst
+- `css/directie.css`: opmaak die alleen de directiepagina gebruikt; vanaf 1024px hetzelfde desktopraster, met de tabel op 920px
 - `js/poster.js`: tik-feedback op mobiel en de overgang van kaart naar vervolgpagina
 - `js/menu.js`: het menu op de doelgroeppagina's (knop rechtsboven, paneel dat van rechts binnenschuift), geanimeerd met Motion
 - `js/mmm-demo-data.js`: echte uitvoer van het demomodel (weekreeksen, bijdragen, responscurves, cross-validation), gegenereerd uit `examples/demo-workspace/` van mmm-ai
