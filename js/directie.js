@@ -11,6 +11,7 @@
       window.dataLayer heeft (zelfde afspraak als js/ds-figuren.js).
       Er wordt niets nieuws geladen en geen e-mailinhoud,
       ontvanger of persoonsgegeven meegestuurd.
+   3. Afdrukken: de zeven verdiepingsvragen (details) staan dan open.
    ========================================================== */
 (function () {
   'use strict';
@@ -60,6 +61,53 @@
       });
     });
   }
+
+  // De wijzende hand (desktop): de hand staat in de rechtermarge.
+  // Valt de eerste regel van de vraag korter uit dan de kolom, dan
+  // schuift de hand mee naar links, zodat er circa 16px tussen
+  // vingertop en letters blijft. Zonder JavaScript blijft de hand
+  // gewoon in de marge staan.
+  var wijs = document.querySelector('.dk-wijs');
+  var hand = wijs && wijs.querySelector('.dk-wijs__hand');
+  var vraag = wijs && wijs.querySelector('.dk-kernvraag');
+  function plaatsHand() {
+    if (!hand || !vraag) return;
+    hand.style.removeProperty('--dk-hand-schuif');
+    if (getComputedStyle(hand).cssFloat !== 'none') return; // smal: zweeft naast de tekst
+    var h = hand.getBoundingClientRect();
+    var v = vraag.getBoundingClientRect();
+    var bereik = document.createRange();
+    bereik.selectNodeContents(vraag);
+    var regels = bereik.getClientRects();
+    var rechts = 0;
+    for (var i = 0; i < regels.length; i++) {
+      if (regels[i].bottom > h.top && regels[i].top < h.bottom) rechts = Math.max(rechts, regels[i].right);
+    }
+    if (!rechts) return;
+    hand.style.setProperty('--dk-hand-schuif', Math.max(0, Math.round(v.right - rechts)) + 'px');
+  }
+  if (hand) {
+    var wacht = 0;
+    var opnieuw = function () { cancelAnimationFrame(wacht); wacht = requestAnimationFrame(plaatsHand); };
+    plaatsHand();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(opnieuw);
+    window.addEventListener('resize', opnieuw);
+    window.addEventListener('load', opnieuw);
+  }
+
+  // Afdrukken: ook de gesloten verdiepingsvragen tonen en daarna
+  // de oorspronkelijke stand herstellen (de CSS doet dit al in
+  // browsers met ::details-content)
+  var dichtBijAfdrukken = [];
+  window.addEventListener('beforeprint', function () {
+    dichtBijAfdrukken = Array.prototype.filter.call(
+      document.querySelectorAll('details.dk-meer'), function (d) { return !d.open; });
+    dichtBijAfdrukken.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    dichtBijAfdrukken.forEach(function (d) { d.open = false; });
+    dichtBijAfdrukken = [];
+  });
 
   // Overige links met data-meet (bijvoorbeeld naar de marketingmanagerpagina)
   Array.prototype.forEach.call(document.querySelectorAll('.dk [data-meet]'), function (a) {

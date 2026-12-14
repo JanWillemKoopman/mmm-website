@@ -95,6 +95,10 @@
     <!-- Het artikel: één gecentreerde leeskolom (--dk-maat); de uitspraak
          en de drie slotvragen lopen iets breder uit (--dk-maat-breed) -->
     <div class="dk">
+      <!-- Het middenstuk: een financieel achtergrondartikel in de leeskolom,
+           afgewisseld met brede figuren, beeld in de marge en zeven
+           verdiepingsvragen (native details/summary, standaard dicht) -->
+      <div class="dk-midden">
       <div class="dk-intro">
         <p>Misschien laat je flink wat groei liggen. Misschien haal je met een kwart minder budget bijna hetzelfde resultaat.</p>
         <p>En in beide gevallen kan je marketingafdeling prima resultaten rapporteren.</p>
@@ -102,9 +106,21 @@
 
       <section class="dk-hoofdstuk" aria-labelledby="h-vraag">
         <h2 id="h-vraag">Een simpele vraag, een lastig antwoord</h2>
-        <p>Hoeveel omzet had je vorig jaar gerealiseerd als je geen euro aan marketing had uitgegeven?</p>
+        <!-- De wijzende hand staat in de rechtermarge en wijst naar de vraag -->
+        <div class="dk-wijs">
+          <img class="dk-wijs__hand" src="../img/directie-hand-320.webp" srcset="../img/directie-hand-320.webp 320w, ../img/directie-hand-480.webp 480w" sizes="(min-width: 1024px) 160px, (min-width: 600px) 112px, 84px" alt="" width="320" height="108" decoding="async">
+          <p class="dk-kernvraag">Hoeveel omzet had je vorig jaar gerealiseerd als je geen euro aan marketing had uitgegeven?</p>
+        </div>
         <p>Als data-analist vind ik dat een van de interessantste vragen die je kunt stellen. Je kunt vaak tot in detail zien hoeveel mensen een advertentie zagen, welke pagina’s ze bezochten en hoeveel van hen uiteindelijk iets kochten. Maar of diezelfde mensen ook zonder die advertentie hadden gekocht? Dat is veel lastiger vast te stellen.</p>
         <p>Terwijl je precies dát wilt weten als je elk jaar een paar ton of een paar miljoen in marketing stopt.</p>
+
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Waarom geven Google Ads en Meta hier geen volledig antwoord op?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <p>Stel dat een klant je advertentie op Instagram ziet, later je bedrijfsnaam googelt en via een betaalde zoekadvertentie iets koopt. Afhankelijk van hun instellingen kunnen beide platforms diezelfde verkoop meetellen. En misschien was de klant toch al van plan om bij je te kopen.</p>
+            <p>Voor je begroting wil je weten hoeveel verkopen je zonder die advertenties zou mislopen. Daarvoor kijk ik ook naar de totale verkoop van je bedrijf.</p>
+          </div>
+        </details>
       </section>
 
       <section class="dk-hoofdstuk" aria-labelledby="h-jaren">
@@ -112,49 +128,179 @@
         <p>Hoe vaak hebben jullie de afgelopen jaren het marketingbudget aangepast? En weet je nog wat er daarna met de verkoop gebeurde?</p>
         <p>Er liep een paar weken een radiocampagne. Het budget voor Google Ads ging omhoog. Een campagne op social media werd tijdelijk stilgezet. Intussen veranderden de prijzen, kwamen er nieuwe producten bij en bewoog de markt.</p>
         <p>In al die veranderingen zit informatie.</p>
-        <p>De kunst is om de effecten uit elkaar te halen. Stel dat je in december meer adverteert omdat je dan toch al veel verkoopt. Hoeveel van de extra omzet in die maand kun je aan de advertenties toeschrijven?</p>
-        <p>Met Media Mix Modeling (MMM) leg ik de wekelijkse uitgaven per kanaal naast de verkoopcijfers. Met een statistisch model schat ik hoeveel omzet de onderzochte marketingactiviteiten hebben toegevoegd. Daarbij houd ik zo veel mogelijk rekening met onder meer seizoenen, prijsacties en veranderingen in het aanbod.</p>
-        <p>Hoe goed dat lukt, hangt ook af van de verschillen tussen de weken. Als radio en televisie altijd tegelijk aan en uit gingen, is hun afzonderlijke bijdrage lastig te bepalen.</p>
+        <p>Met Media Mix Modeling (MMM) leg ik de wekelijkse uitgaven per kanaal naast de verkoopcijfers. Met een statistisch model schat ik hoeveel omzet de onderzochte marketingactiviteiten hebben toegevoegd. Daarbij houd ik zo veel mogelijk rekening met andere factoren die de verkoop beïnvloeden.</p>
+
+        <!-- De omzetgrafiek. Breed: img/directie-omzet.svg met titel, eenheid,
+             'Fictief voorbeeld' en legenda in de SVG zelf. Smal: dezelfde 104 weken
+             (img/bron/directie-weekcijfers.csv) als compacte inline-SVG, met titel,
+             eenheid, label en legenda als HTML. Steeds is er maar één zichtbaar. -->
+        <figure class="dk-omzet">
+          <img class="dk-omzet__groot" src="../img/directie-omzet.svg" alt="Waar komt onze omzet vandaan? Wekelijkse omzet in 2024 en 2025. De gekleurde vlakken tonen de basisomzet en vier geschatte bijdragen. De zwarte lijn toont de fictieve waarnemingen." width="1080" height="596" loading="lazy" decoding="async">
+          <div class="dk-omzet__klein">
+            <p class="dk-fig__titel">Waar komt onze omzet vandaan?</p>
+            <p class="dk-omzet__meta"><span>Omzet per week in duizenden euro’s</span> <span class="dk-omzet__fictief">Fictief voorbeeld</span></p>
+            <div class="dk-plot dk-plot--omzet">
+              <div class="dk-plot__vlak">
+                <svg viewBox="0 0 1030 600" role="img" aria-label="Wekelijkse omzet in 2024 en 2025. De gekleurde vlakken tonen de basisomzet en vier geschatte bijdragen. De zwarte lijn toont de fictieve waarnemingen."><path d="M0 600H1030" class="dk-plot__raster"/><path d="M0 400H1030" class="dk-plot__raster"/><path d="M0 200H1030" class="dk-plot__raster"/><path d="M0 0H1030" class="dk-plot__raster"/><path d="M0,382.7 10,378 20,367.1 30,361.9 40,358.4 50,350.4 60,351.7 70,344.6 80,342.8 90,348.3 100,340.1 110,341 120,341.3 130,339.6 140,338.4 150,336.1 160,336.9 170,326.1 180,335.4 190,329.9 200,335.7 210,336 220,323.6 230,338.5 240,340.1 250,333.8 260,340.9 270,345.2 280,342.5 290,339.3 300,351.6 310,345.9 320,357.1 330,356.8 340,355.9 350,366 360,367.6 370,361.3 380,357.1 390,369.1 400,359.1 410,354.6 420,356.8 430,344.7 440,340.8 450,329.5 460,322.9 470,303.5 480,303.9 490,302.7 500,311.5 510,310.1 520,349.1 530,345.5 540,345.9 550,338.6 560,341.9 570,327.6 580,330.3 590,327.2 600,326.9 610,320 620,309.2 630,317.5 640,312 650,311.4 660,310.1 670,295.9 680,306 690,305.2 700,307.2 710,306.1 720,305 730,303.7 740,308.7 750,300.9 760,308.2 770,310.9 780,317.9 790,319.5 800,318.6 810,311.4 820,317.6 830,328.7 840,328.3 850,335 860,323.4 870,326.1 880,332 890,332.6 900,331.7 910,329 920,331.4 930,331.9 940,327.3 950,319.4 960,313.6 970,297 980,285.5 990,280.4 1000,284.7 1010,275.4 1020,284.6 1030,286.2 L1030,600 1020,600 1010,600 1000,600 990,600 980,600 970,600 960,600 950,600 940,600 930,600 920,600 910,600 900,600 890,600 880,600 870,600 860,600 850,600 840,600 830,600 820,600 810,600 800,600 790,600 780,600 770,600 760,600 750,600 740,600 730,600 720,600 710,600 700,600 690,600 680,600 670,600 660,600 650,600 640,600 630,600 620,600 610,600 600,600 590,600 580,600 570,600 560,600 550,600 540,600 530,600 520,600 510,600 500,600 490,600 480,600 470,600 460,600 450,600 440,600 430,600 420,600 410,600 400,600 390,600 380,600 370,600 360,600 350,600 340,600 330,600 320,600 310,600 300,600 290,600 280,600 270,600 260,600 250,600 240,600 230,600 220,600 210,600 200,600 190,600 180,600 170,600 160,600 150,600 140,600 130,600 120,600 110,600 100,600 90,600 80,600 70,600 60,600 50,600 40,600 30,600 20,600 10,600 0,600Z" fill="#ccc6b6" stroke="#ccc6b6" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M0,332.3 10,331.4 20,312 30,311.2 40,311.4 50,298.8 60,302.4 70,298 80,288 90,294.4 100,282.1 110,293.5 120,286.5 130,281.1 140,286.9 150,288.3 160,279.2 170,272.8 180,281.3 190,275.4 200,274.3 210,285.4 220,268.7 230,288.6 240,285.7 250,272.8 260,285.8 270,293.8 280,286.6 290,278.4 300,291.3 310,290 320,296.4 330,299.2 340,298.3 350,311.6 360,306.7 370,297.2 380,292.1 390,306.3 400,286.9 410,280.8 420,286.8 430,264.5 440,251.4 450,239.5 460,239.5 470,218.5 480,217.1 490,215.6 500,239.8 510,242.5 520,285.3 530,281.5 540,278.7 550,276.5 560,274.6 570,264.7 580,260.8 590,257.8 600,255.9 610,248.2 620,243.9 630,254 640,249.6 650,245.2 660,246.3 670,229.3 680,236.5 690,241.6 700,240.7 710,245.2 720,238.5 730,238.2 740,246.6 750,234.9 760,243.7 770,244.2 780,255.8 790,246.9 800,252.3 810,236.3 820,242.7 830,256.7 840,263.2 850,262.6 860,250.3 870,252.3 880,263.8 890,258.5 900,262.8 910,246 920,254.3 930,254 940,236.8 950,229.2 960,215.5 970,197.9 980,183 990,182.7 1000,186.3 1010,181.3 1020,199.5 1030,196.6 L1030,286.2 1020,284.6 1010,275.4 1000,284.7 990,280.4 980,285.5 970,297 960,313.6 950,319.4 940,327.3 930,331.9 920,331.4 910,329 900,331.7 890,332.6 880,332 870,326.1 860,323.4 850,335 840,328.3 830,328.7 820,317.6 810,311.4 800,318.6 790,319.5 780,317.9 770,310.9 760,308.2 750,300.9 740,308.7 730,303.7 720,305 710,306.1 700,307.2 690,305.2 680,306 670,295.9 660,310.1 650,311.4 640,312 630,317.5 620,309.2 610,320 600,326.9 590,327.2 580,330.3 570,327.6 560,341.9 550,338.6 540,345.9 530,345.5 520,349.1 510,310.1 500,311.5 490,302.7 480,303.9 470,303.5 460,322.9 450,329.5 440,340.8 430,344.7 420,356.8 410,354.6 400,359.1 390,369.1 380,357.1 370,361.3 360,367.6 350,366 340,355.9 330,356.8 320,357.1 310,345.9 300,351.6 290,339.3 280,342.5 270,345.2 260,340.9 250,333.8 240,340.1 230,338.5 220,323.6 210,336 200,335.7 190,329.9 180,335.4 170,326.1 160,336.9 150,336.1 140,338.4 130,339.6 120,341.3 110,341 100,340.1 90,348.3 80,342.8 70,344.6 60,351.7 50,350.4 40,358.4 30,361.9 20,367.1 10,378 0,382.7Z" fill="#104a36" stroke="#104a36" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M0,309.4 10,305.5 20,290.4 30,288 40,289 50,277.3 60,283.5 70,279.6 80,262.2 90,269.1 100,260.8 110,266 120,258.6 130,247.5 140,239.2 150,239.9 160,226.3 170,230.1 180,236.6 190,240.2 200,235.5 210,258 220,236.5 230,261.6 240,262.7 250,251.9 260,262.9 270,268.9 280,263.3 290,251.5 300,266.6 310,266.4 320,269.3 330,280.8 340,269.3 350,285.4 360,279.2 370,272.4 380,261.6 390,266 400,247.7 410,231.1 420,236.4 430,209.6 440,197.3 450,184.9 460,177.4 470,163.1 480,173 490,166.4 500,197.2 510,207.7 520,266.7 530,260.9 540,250.2 550,251.2 560,251.9 570,240.2 580,236.1 590,237.2 600,227.8 610,224.6 620,215.3 630,225.9 640,218.7 650,205.6 660,206 670,181.5 680,183.5 690,198.9 700,194.3 710,210.4 720,203.1 730,213.7 740,219.8 750,206.2 760,217.4 770,217.3 780,228.4 790,227.8 800,225.3 810,213.1 820,221.2 830,228.1 840,233.9 850,240.1 860,226 870,231.3 880,243 890,229.9 900,231.7 910,206.2 920,212.8 930,213.9 940,191.9 950,176.4 960,158.6 970,143 980,130.1 990,123.2 1000,135.4 1010,135.8 1020,159.4 1030,160.1 L1030,196.6 1020,199.5 1010,181.3 1000,186.3 990,182.7 980,183 970,197.9 960,215.5 950,229.2 940,236.8 930,254 920,254.3 910,246 900,262.8 890,258.5 880,263.8 870,252.3 860,250.3 850,262.6 840,263.2 830,256.7 820,242.7 810,236.3 800,252.3 790,246.9 780,255.8 770,244.2 760,243.7 750,234.9 740,246.6 730,238.2 720,238.5 710,245.2 700,240.7 690,241.6 680,236.5 670,229.3 660,246.3 650,245.2 640,249.6 630,254 620,243.9 610,248.2 600,255.9 590,257.8 580,260.8 570,264.7 560,274.6 550,276.5 540,278.7 530,281.5 520,285.3 510,242.5 500,239.8 490,215.6 480,217.1 470,218.5 460,239.5 450,239.5 440,251.4 430,264.5 420,286.8 410,280.8 400,286.9 390,306.3 380,292.1 370,297.2 360,306.7 350,311.6 340,298.3 330,299.2 320,296.4 310,290 300,291.3 290,278.4 280,286.6 270,293.8 260,285.8 250,272.8 240,285.7 230,288.6 220,268.7 210,285.4 200,274.3 190,275.4 180,281.3 170,272.8 160,279.2 150,288.3 140,286.9 130,281.1 120,286.5 110,293.5 100,282.1 90,294.4 80,288 70,298 60,302.4 50,298.8 40,311.4 30,311.2 20,312 10,331.4 0,332.3Z" fill="#86a681" stroke="#86a681" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M0,309.3 10,305.3 20,289.5 30,285.2 40,281.2 50,260 60,253 70,236.8 80,214.2 90,226.2 100,230.3 110,248.7 120,250.7 130,244.7 140,238.4 150,239.7 160,226.3 170,230.1 180,236.6 190,240 200,234.6 210,255.1 220,228.6 230,244.3 240,232.2 250,209 260,214.9 270,226 280,232.8 290,234.2 300,258.7 310,263.6 320,268.5 330,280.6 340,269.3 350,285.3 360,279 370,271.6 380,258.7 390,258.2 400,230.4 410,200.6 420,193.5 430,161.6 440,154.4 450,154.4 460,160.1 470,155.3 480,170.2 490,165.6 500,197 510,207.6 520,266.7 530,260.7 540,249.4 550,248.4 560,244.1 570,222.9 580,205.6 590,194.4 600,179.8 610,181.7 620,184.8 630,208.5 640,210.9 650,202.7 660,205.2 670,181.3 680,183.5 690,198.9 700,194.2 710,210.2 720,202.3 730,210.8 740,212 750,188.9 760,186.9 770,174.4 780,180.4 790,184.9 800,194.8 810,195.8 820,213.4 830,225.2 840,233 850,239.9 860,225.9 870,231.2 880,242.8 890,229.1 900,228.9 910,198.4 920,195.5 930,183.4 940,149.1 950,128.4 960,115.8 970,112.5 980,112.8 990,115.4 1000,132.5 1010,134.9 1020,159.2 1030,160.1 L1030,160.1 1020,159.4 1010,135.8 1000,135.4 990,123.2 980,130.1 970,143 960,158.6 950,176.4 940,191.9 930,213.9 920,212.8 910,206.2 900,231.7 890,229.9 880,243 870,231.3 860,226 850,240.1 840,233.9 830,228.1 820,221.2 810,213.1 800,225.3 790,227.8 780,228.4 770,217.3 760,217.4 750,206.2 740,219.8 730,213.7 720,203.1 710,210.4 700,194.3 690,198.9 680,183.5 670,181.5 660,206 650,205.6 640,218.7 630,225.9 620,215.3 610,224.6 600,227.8 590,237.2 580,236.1 570,240.2 560,251.9 550,251.2 540,250.2 530,260.9 520,266.7 510,207.7 500,197.2 490,166.4 480,173 470,163.1 460,177.4 450,184.9 440,197.3 430,209.6 420,236.4 410,231.1 400,247.7 390,266 380,261.6 370,272.4 360,279.2 350,285.4 340,269.3 330,280.8 320,269.3 310,266.4 300,266.6 290,251.5 280,263.3 270,268.9 260,262.9 250,251.9 240,262.7 230,261.6 220,236.5 210,258 200,235.5 190,240.2 180,236.6 170,230.1 160,226.3 150,239.9 140,239.2 130,247.5 120,258.6 110,266 100,260.8 90,269.1 80,262.2 70,279.6 60,283.5 50,277.3 40,289 30,288 20,290.4 10,305.5 0,309.4Z" fill="#e5b441" stroke="#e5b441" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M0,309.3 10,305 20,285.8 30,268.2 40,253.2 50,243 60,249.2 70,236.5 80,214.2 90,226.2 100,230.3 110,248.7 120,250.7 130,244.7 140,238.4 150,239.1 160,218.7 170,196.2 180,180.6 190,206 200,227.1 210,254.5 220,228.6 230,244.3 240,232.2 250,209 260,214.9 270,226 280,232.8 290,233.7 300,252.8 310,236.9 320,224.5 330,253.9 340,263.3 350,284.8 360,279 370,271.6 380,258.7 390,258.2 400,230.4 410,200.6 420,193.5 430,161.6 440,153.4 450,142.2 460,105.5 470,65.3 480,115.6 490,153.4 500,196 510,207.6 520,266.7 530,260.4 540,245.6 550,231.4 560,216.1 570,206 580,201.9 590,194.1 600,179.8 610,181.7 620,184.8 630,208.5 640,210.9 650,202.7 660,205.2 670,180.6 680,175.9 690,165 700,138.2 710,176.2 720,194.7 730,210.2 740,212 750,188.9 760,186.9 770,174.4 780,180.4 790,184.9 800,194.8 810,195.3 820,207.4 830,198.6 840,189 850,213.3 860,220 870,230.7 880,242.8 890,229.1 900,228.9 910,198.4 920,195.5 930,183.4 940,149.1 950,128.4 960,114.8 970,100.3 980,58.2 990,25.4 1000,78 1010,122.8 1020,158.2 1030,160 L1030,160.1 1020,159.2 1010,134.9 1000,132.5 990,115.4 980,112.8 970,112.5 960,115.8 950,128.4 940,149.1 930,183.4 920,195.5 910,198.4 900,228.9 890,229.1 880,242.8 870,231.2 860,225.9 850,239.9 840,233 830,225.2 820,213.4 810,195.8 800,194.8 790,184.9 780,180.4 770,174.4 760,186.9 750,188.9 740,212 730,210.8 720,202.3 710,210.2 700,194.2 690,198.9 680,183.5 670,181.3 660,205.2 650,202.7 640,210.9 630,208.5 620,184.8 610,181.7 600,179.8 590,194.4 580,205.6 570,222.9 560,244.1 550,248.4 540,249.4 530,260.7 520,266.7 510,207.6 500,197 490,165.6 480,170.2 470,155.3 460,160.1 450,154.4 440,154.4 430,161.6 420,193.5 410,200.6 400,230.4 390,258.2 380,258.7 370,271.6 360,279 350,285.3 340,269.3 330,280.6 320,268.5 310,263.6 300,258.7 290,234.2 280,232.8 270,226 260,214.9 250,209 240,232.2 230,244.3 220,228.6 210,255.1 200,234.6 190,240 180,236.6 170,230.1 160,226.3 150,239.7 140,238.4 130,244.7 120,250.7 110,248.7 100,230.3 90,226.2 80,214.2 70,236.8 60,253 50,260 40,281.2 30,285.2 20,289.5 10,305.3 0,309.3Z" fill="#cc7049" stroke="#cc7049" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M0,324.1 10,311.9 20,289.6 30,252.6 40,253.7 50,234.5 60,235.3 70,232.6 80,224.7 90,211.3 100,216.3 110,252.9 120,271.5 130,228.8 140,223.1 150,251.4 160,235.7 170,198 180,191.1 190,213.1 200,247.3 210,248.1 220,222.2 230,229.6 240,219 250,213.1 260,212.4 270,206.1 280,242.6 290,253.4 300,266.5 310,243.4 320,234.8 330,234.2 340,279.6 350,286.9 360,258.1 370,276.6 380,243.7 390,273.7 400,240.8 410,203.9 420,172.9 430,170.3 440,169.4 450,155.2 460,97.9 470,50.2 480,134.4 490,135.6 500,182.1 510,220.5 520,272.1 530,248.1 540,250.4 550,247.3 560,210.6 570,223.5 580,184.1 590,208.1 600,160.5 610,199.5 620,182.5 630,215.9 640,219.8 650,193.8 660,215.5 670,161.3 680,155.2 690,158.8 700,144.1 710,157.4 720,181.8 730,224.8 740,221.1 750,177.2 760,186.5 770,157.7 780,162.4 790,179.8 800,191.4 810,176 820,203 830,202.4 840,199.8 850,231.9 860,208.1 870,213.5 880,242.7 890,240.8 900,219.7 910,204.5 920,190.9 930,202.7 940,134 950,140.9 960,100.6 970,110.8 980,37.3 990,43.4 1000,58 1010,128.9 1020,165.4 1030,175.3" fill="none" stroke="#24241e" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+                <span class="dk-plot__y" style="top: 100%" aria-hidden="true">0</span>
+                <span class="dk-plot__y" style="top: 66.67%" aria-hidden="true">100</span>
+                <span class="dk-plot__y" style="top: 33.33%" aria-hidden="true">200</span>
+                <span class="dk-plot__y" style="top: 0%" aria-hidden="true">300</span>
+                <span class="dk-plot__x dk-plot__x--begin" style="left: 0%" aria-hidden="true">jan 2024</span>
+                <span class="dk-plot__x" style="left: 50.49%" aria-hidden="true">jan 2025</span>
+                <span class="dk-plot__x dk-plot__x--eind" style="left: 100%" aria-hidden="true">dec 2025</span>
+              </div>
+            </div>
+            <ul class="dk-legenda" aria-label="Legenda">
+              <li><span class="dk-legenda__vlak" style="--kleur: #ccc6b6"></span>Basisomzet</li>
+              <li><span class="dk-legenda__vlak" style="--kleur: #104a36"></span>Google Ads</li>
+              <li><span class="dk-legenda__vlak" style="--kleur: #86a681"></span>Social media</li>
+              <li><span class="dk-legenda__vlak" style="--kleur: #e5b441"></span>Radio en tv</li>
+              <li><span class="dk-legenda__vlak" style="--kleur: #cc7049"></span>Promoties</li>
+              <li><span class="dk-legenda__lijn"></span>Waargenomen omzet</li>
+            </ul>
+          </div>
+          <figcaption class="dk-fig__onderschrift">Illustratief voorbeeld van de geschatte bijdrage van marketingactiviteiten aan de wekelijkse omzet. De zwarte lijn laat de omzet in dit fictieve voorbeeld zien. De gekleurde vlakken tellen op tot de schatting van het model.</figcaption>
+        </figure>
+
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Welke gegevens heeft je organisatie hiervoor nodig?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <p>Ik begin met de uitgaven per marketingkanaal en de omzet, verkopen of nieuwe klanten per week. Daarnaast kijk ik met je team naar prijswijzigingen, kortingsacties en bijvoorbeeld periodes waarin een populair product uitverkocht was.</p>
+            <p>Voor een financiële vergelijking heb ik ook gegevens over de marge nodig. Hoeveel historie nodig is, hangt onder meer af van het seizoen en van hoe vaak jullie de inzet van media hebben veranderd.</p>
+          </div>
+        </details>
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Hoe onderscheiden we marketingeffecten van andere ontwikkelingen?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <p>Stel dat je in december meer adverteert omdat je dan toch al veel verkoopt. Ik vergelijk die weken met andere periodes en neem waar mogelijk de invloed van feestdagen en prijsacties mee.</p>
+            <p>Soms geven de cijfers onvoldoende houvast. Als radio en televisie altijd tegelijk aan en uit gingen, is hun afzonderlijke bijdrage lastig te bepalen. Dan kan ik soms wel iets zeggen over hun gezamenlijke effect.</p>
+          </div>
+        </details>
       </section>
 
       <section class="dk-hoofdstuk" aria-labelledby="h-euro">
         <h2 id="h-euro">Wat levert de volgende euro op?</h2>
         <p>Stel dat elke euro die je vorig jaar aan marketing uitgaf gemiddeld vier euro extra omzet opleverde. Mooi resultaat, zou je zeggen.</p>
-        <p>Dat hangt om te beginnen af van je marge. Blijft er van die vier euro na variabele kosten twintig procent over, dan heb je tachtig cent om die ene euro aan marketing te betalen. Je komt dus twintig cent tekort. Bij een marge van veertig procent houd je na aftrek van diezelfde marketingeuro zestig cent over.</p>
+
+        <!-- Twee kassabonnen (img/directie-marge.svg). Op smalle schermen de twee
+             bestaande groepen als aparte uitsneden onder elkaar. -->
+        <figure class="dk-bonnen">
+          <img class="dk-bonnen__heel" src="../img/directie-marge.svg" alt="Van € 4,00 extra omzet blijft na variabele kosten € 0,80 of € 1,60 over. Na € 1,00 marketingkosten resteert bij 20% marge min € 0,20 en bij 40% marge plus € 0,60." width="1000" height="498" loading="lazy" decoding="async">
+          <div class="dk-bonnen__los">
+            <img src="../img/directie-marge-20.svg" alt="Van € 4,00 extra omzet blijft na variabele kosten € 0,80 of € 1,60 over. Na € 1,00 marketingkosten resteert bij 20% marge min € 0,20 en bij 40% marge plus € 0,60." width="484" height="488" loading="lazy" decoding="async">
+            <img src="../img/directie-marge-40.svg" alt="" width="484" height="488" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <p>Bij twintig procent marge kom je twintig cent tekort. Bij veertig procent houd je zestig cent over. Dezelfde omzet, een heel ander resultaat.</p>
         <p>En stel dat de marge goed zit. Levert <span class="dk-bedrag">€&nbsp;100.000</span> extra budget volgend jaar dan ook <span class="dk-bedrag">€&nbsp;400.000</span> extra omzet op?</p>
         <p>Dat is nog maar de vraag.</p>
         <p>Hoe meer je investeert, hoe lastiger het vaak wordt om nog nieuwe klanten te bereiken en te overtuigen. Een kanaal kan gemiddeld prima renderen, terwijl de laatste budgetverhoging nauwelijks extra verkopen heeft opgeleverd.</p>
 
-        <!-- De kernuitspraak van de pagina: één keer, zonder aanhalingstekens of bron -->
-        <p class="dk-uitspraak">Voor de volgende begroting vind ik het rendement van de volgende euro minstens zo interessant als dat van de afgelopen miljoen.</p>
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Waarom levert extra marketingbudget steeds minder op?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <p>Je eerste advertenties bereiken misschien vooral mensen die al op zoek zijn naar je product. Met extra budget bereik je ook mensen die minder snel kopen. Of dezelfde mensen zien je advertentie nog een keer.</p>
+            <p>Dat patroon heet verzadiging. Het verschilt per kanaal en treedt niet overal even snel op. Kijk in de grafiek wat dezelfde budgetverhoging links en rechts op de lijn doet met de extra omzet.</p>
 
-        <p>Met een Media Mix Model kunnen we terugkijken én verschillende plannen voor volgend jaar doorrekenen. Denk aan vragen die bij de begroting op tafel komen.</p>
-        <ul class="dk-begroting">
-          <li>Hoeveel extra omzet hebben onze marketinginvesteringen naar schatting opgeleverd en wat hielden we daarvan over?</li>
-          <li>Geven we inmiddels meer uit dan financieel verstandig is?</li>
-          <li>Hoeveel omzet kost het ons als we 20% besparen?</li>
-          <li>Kunnen we met hetzelfde budget meer verkopen door het anders te verdelen?</li>
-          <li>Welk deel van onze groeiambitie kunnen we met extra marketingbudget waarmaken?</li>
-        </ul>
+            <!-- Didactische curve, alleen voor dit fictieve voorbeeld:
+                 extra omzet y = 120 × x / (20 + x), x = mediabudget,
+                 beide in duizenden euro's (x 0–100, y-as 0–110).
+                 Stappen: 10 → 20 geeft 40 → 60 (+20); 60 → 70 geeft 90 → 93,33 (+3,33). -->
+            <figure class="dk-curve" aria-labelledby="curve-titel">
+              <p class="dk-fig__titel dk-fig__titel--klein" id="curve-titel">Wat doet <span class="dk-bedrag">€&nbsp;10.000</span> extra budget?</p>
+              <p class="dk-curve__eenheid">Bedragen in duizenden euro’s</p>
+              <div class="dk-plot dk-plot--curve">
+                <span class="dk-plot__as dk-plot__as--y" aria-hidden="true">Extra omzet</span>
+                <div class="dk-plot__vlak">
+                  <svg viewBox="0 0 400 220" role="img" aria-label="Een lijn die eerst steil stijgt en daarna afvlakt. Twee gelijke budgetstappen van 10 duizend euro zijn gemarkeerd: links levert de stap veel extra omzet op, rechts weinig.">
+                    <path d="M0 220H400M0 120H400M0 20H400" class="dk-plot__raster"/>
+                    <path d="M40 220V140M80 220V100M240 220V40M280 220V33.3" class="dk-curve__hulp"/>
+                    <path d="M40 140H80V100M240 40H280V33.3" class="dk-curve__stap"/>
+                    <path d="M0,220 2,214.1 4,208.6 6,203.3 8,198.2 10,193.3 12,188.7 14,184.3 16,180 18,175.9 20,172 22,168.2 24,164.6 26,161.1 28,157.8 30,154.5 32,151.4 34,148.4 36,145.5 38,142.7 40,140 42,137.4 44,134.8 46,132.4 48,130 50,127.7 52,125.5 54,123.3 56,121.2 58,119.1 60,117.1 62,115.2 64,113.3 66,111.5 68,109.7 70,108 72,106.3 74,104.7 76,103.1 78,101.5 80,100 82,98.5 84,97.1 86,95.7 88,94.3 90,92.9 92,91.6 94,90.3 96,89.1 98,87.9 100,86.7 102,85.5 104,84.3 106,83.2 108,82.1 110,81.1 112,80 114,79 116,78 118,77 120,76 122,75 124,74.1 126,73.2 128,72.3 130,71.4 132,70.6 134,69.7 136,68.9 138,68.1 140,67.3 142,66.5 144,65.7 146,65 148,64.2 150,63.5 152,62.8 154,62.1 156,61.4 158,60.7 160,60 162,59.3 164,58.7 166,58 168,57.4 170,56.8 172,56.2 174,55.6 176,55 178,54.4 180,53.8 182,53.3 184,52.7 186,52.2 188,51.6 190,51.1 192,50.6 194,50.1 196,49.6 198,49.1 200,48.6 202,48.1 204,47.6 206,47.1 208,46.7 210,46.2 212,45.8 214,45.3 216,44.9 218,44.4 220,44 222,43.6 224,43.2 226,42.7 228,42.3 230,41.9 232,41.5 234,41.1 236,40.8 238,40.4 240,40 242,39.6 244,39.3 246,38.9 248,38.5 250,38.2 252,37.8 254,37.5 256,37.1 258,36.8 260,36.5 262,36.1 264,35.8 266,35.5 268,35.2 270,34.9 272,34.5 274,34.2 276,33.9 278,33.6 280,33.3 282,33 284,32.7 286,32.5 288,32.2 290,31.9 292,31.6 294,31.3 296,31.1 298,30.8 300,30.5 302,30.3 304,30 306,29.7 308,29.5 310,29.2 312,29 314,28.7 316,28.5 318,28.2 320,28 322,27.8 324,27.5 326,27.3 328,27.1 330,26.8 332,26.6 334,26.4 336,26.2 338,25.9 340,25.7 342,25.5 344,25.3 346,25.1 348,24.9 350,24.7 352,24.4 354,24.2 356,24 358,23.8 360,23.6 362,23.4 364,23.2 366,23 368,22.9 370,22.7 372,22.5 374,22.3 376,22.1 378,21.9 380,21.7 382,21.6 384,21.4 386,21.2 388,21 390,20.9 392,20.7 394,20.5 396,20.3 398,20.2 400,20" class="dk-curve__lijn"/>
+                    <circle cx="40" cy="140" r="4"/><circle cx="80" cy="100" r="4"/><circle cx="240" cy="40" r="4"/><circle cx="280" cy="33.3" r="4"/>
+                  </svg>
+                  <span class="dk-plot__y" style="top: 100%" aria-hidden="true">0</span>
+                  <span class="dk-plot__y" style="top: 54.55%" aria-hidden="true">50</span>
+                  <span class="dk-plot__y" style="top: 9.09%" aria-hidden="true">100</span>
+                  <span class="dk-plot__x" style="left: 0%" aria-hidden="true">0</span>
+                  <span class="dk-plot__x" style="left: 10%" aria-hidden="true">10</span>
+                  <span class="dk-plot__x" style="left: 20%" aria-hidden="true">20</span>
+                  <span class="dk-plot__x" style="left: 60%" aria-hidden="true">60</span>
+                  <span class="dk-plot__x" style="left: 70%" aria-hidden="true">70</span>
+                  <span class="dk-plot__x dk-plot__x--eind" style="left: 100%" aria-hidden="true">100</span>
+                  <span class="dk-curve__label dk-curve__label--links" aria-hidden="true">+20</span>
+                  <span class="dk-curve__label dk-curve__label--rechts" aria-hidden="true">+3,3</span>
+                </div>
+                <span class="dk-plot__as dk-plot__as--x" aria-hidden="true">Mediabudget</span>
+              </div>
+              <p class="dk-curve__regel">Van <span class="dk-bedrag">€&nbsp;10.000</span> naar <span class="dk-bedrag">€&nbsp;20.000</span> budget stijgt de geschatte extra omzet met <span class="dk-bedrag">€&nbsp;20.000</span>.</p>
+              <p class="dk-curve__regel">Van <span class="dk-bedrag">€&nbsp;60.000</span> naar <span class="dk-bedrag">€&nbsp;70.000</span> budget stijgt de geschatte extra omzet met ongeveer <span class="dk-bedrag">€&nbsp;3.333</span>.</p>
+              <figcaption class="dk-fig__onderschrift">Fictief rekenvoorbeeld voor één kanaal.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- De kernuitspraak van de pagina: één keer, zonder aanhalingstekens of bron -->
+        <p class="dk-uitspraak">Voor de volgende begroting vind ik het rendement van <em>de volgende euro</em> minstens zo interessant als dat van de afgelopen miljoen.</p>
+
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Welke investeringsscenario’s kunnen we doorrekenen?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <ul class="dk-begroting">
+              <li>Hoeveel omzet en marge hebben onze marketinginvesteringen naar schatting toegevoegd?</li>
+              <li>Investeren we inmiddels meer dan financieel verstandig is?</li>
+              <li>Hoeveel omzet kost het ons als we 20% besparen?</li>
+              <li>Kunnen we met hetzelfde budget meer verkopen door het anders te verdelen?</li>
+              <li>Hoeveel extra moeten we investeren om onze groeiambities te ondersteunen?</li>
+            </ul>
+            <p>Welke scenario’s we verantwoord kunnen vergelijken, hangt af van de investeringen die jullie eerder hebben gedaan.</p>
+          </div>
+        </details>
       </section>
 
       <section class="dk-hoofdstuk" aria-labelledby="h-manager">
         <h2 id="h-manager">En wat heeft je marketingmanager eraan?</h2>
         <p>Hetzelfde onderzoek waarmee jij de hoogte van het budget beoordeelt, helpt je marketingmanager bij de verdeling ervan.</p>
-        <p>Als de gegevens het toelaten, onderzoeken we per kanaal hoeveel omzet het toevoegt, waar extra budget nog loont en hoelang het effect van een campagne doorwerkt.</p>
-        <p>Google Ads kan jarenlang je best renderende kanaal zijn, terwijl de volgende <span class="dk-bedrag">€&nbsp;50.000</span> naar verwachting meer omzet oplevert op social media. En een radiocampagne kan nog weken na de laatste uitzending bijdragen aan de verkoop.</p>
-        <p>Overweeg je om die <span class="dk-bedrag">€&nbsp;50.000</span> bij Google Ads weg te halen? Dan wil je ook weten hoeveel verkopen je daar waarschijnlijk misloopt. Pas als je beide effecten naast elkaar legt, kun je beoordelen of verschuiven zin heeft.</p>
-        <p>Zo krijgt je marketingmanager houvast bij de verdeling van het budget, de planning van campagnes en de keuze welke experimenten prioriteit verdienen.</p>
+        <div class="dk-naast dk-naast--rechts">
+          <img class="dk-naast__beeld" src="../img/directie-mediabudget-360.webp" srcset="../img/directie-mediabudget-360.webp 360w, ../img/directie-mediabudget-720.webp 720w" sizes="(min-width: 1024px) 250px, (min-width: 600px) 300px, 55vw" alt="" width="360" height="240" loading="lazy" decoding="async">
+          <div class="dk-naast__tekst">
+            <p>Als de gegevens het toelaten, onderzoeken we per kanaal hoeveel omzet het toevoegt, waar extra budget nog loont en hoelang het effect van een campagne doorwerkt.</p>
+            <p>Google Ads kan jarenlang je best renderende kanaal zijn, terwijl de volgende <span class="dk-bedrag">€&nbsp;50.000</span> naar verwachting meer omzet oplevert op social media.</p>
+          </div>
+        </div>
+
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Hoe bepaal je de beste verdeling van het marketingbudget?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <p>Stel dat je <span class="dk-bedrag">€&nbsp;50.000</span> van Google Ads naar social media verschuift. Via social media verwacht je <span class="dk-bedrag">€&nbsp;140.000</span> extra omzet. Tegelijkertijd loop je via Google Ads naar schatting <span class="dk-bedrag">€&nbsp;90.000</span> omzet mis. Bij hetzelfde budget kom je in dit fictieve voorbeeld dus <span class="dk-bedrag">€&nbsp;50.000</span> hoger uit.</p>
+            <p>Vervolgens kijk je naar de marge op die verkopen, hoe lang de campagnes doorwerken en hoe zeker de schattingen zijn. Zo kan je marketingmanager bepalen welke verschuiving het testen waard is.</p>
+            <p><a class="dk-meer__link" href="marketing-manager.html">Meer over de aanpak voor marketingmanagers&nbsp;<span aria-hidden="true">→</span></a></p>
+          </div>
+        </details>
       </section>
 
       <section class="dk-hoofdstuk" aria-labelledby="h-model">
         <h2 id="h-model">Een model neemt geen beslissingen</h2>
         <p>Als data-analist heb ik veel vertrouwen in wat statistiek kan. Juist daarom wil ik weten waar de grenzen liggen.</p>
-        <p>Een model kent je ambities niet. Het weet niet dat je over drie jaar marktleider wilt zijn in een nieuw segment of dat je bewust investeert in de naamsbekendheid van een jong merk. Een investering kan er op basis van het historische rendement weinig aantrekkelijk uitzien en strategisch toch heel verstandig zijn.</p>
-        <p>Media Mix Modeling is dus één van de bronnen waarop je een investeringsbeslissing baseert. De bedrijfsstrategie, marktonderzoek, experimenten en de kennis van je mensen horen ook aan tafel.</p>
+        <div class="dk-naast dk-naast--links">
+          <img class="dk-naast__beeld" src="../img/directie-tafel-360.webp" srcset="../img/directie-tafel-360.webp 360w, ../img/directie-tafel-720.webp 720w" sizes="(min-width: 1024px) 250px, (min-width: 600px) 300px, 55vw" alt="" width="360" height="240" loading="lazy" decoding="async">
+          <div class="dk-naast__tekst">
+            <p>Een model kent je ambities niet. Het weet niet dat je over drie jaar marktleider wilt zijn in een nieuw segment of dat je bewust investeert in de naamsbekendheid van een jong merk. Een investering kan er op basis van het historische rendement weinig aantrekkelijk uitzien en strategisch toch heel verstandig zijn.</p>
+            <p>Media Mix Modeling is dus één van de bronnen waarop je een investeringsbeslissing baseert. De bedrijfsstrategie, marktonderzoek, experimenten en de kennis van je mensen horen ook aan tafel.</p>
+          </div>
+        </div>
         <p>Na het onderzoek leg ik de verschillende plannen naast elkaar. Je ziet per plan wat er naar verwachting verandert aan de omzet en, als de margegegevens beschikbaar zijn, wat je na kosten overhoudt. Ik laat zien hoe onzeker die schattingen zijn en bij welke aannames mijn advies verandert.</p>
-        <p>Soms kun je op basis daarvan de begroting aanpassen. Soms zou ik eerst in een paar vergelijkbare regio’s testen wat er gebeurt als je minder adverteert, voordat je het budget voor het hele land verlaagt.</p>
+
+        <details class="dk-meer">
+          <summary class="dk-meer__vraag"><span class="dk-meer__tekst">Hoe betrouwbaar zijn de uitkomsten van een Media Mix Model?</span><span class="dk-meer__icoon" aria-hidden="true"></span></summary>
+          <div class="dk-meer__antwoord">
+            <p>Ik controleer of de gegevens compleet zijn, hoe goed het model de verkoop in apart gehouden weken benadert en of de conclusies overeind blijven bij andere aannames. Een goede voorspelling alleen bewijst nog niet dat een campagne extra verkopen heeft veroorzaakt.</p>
+            <p>Daarom geef ik een bandbreedte en vergelijk ik de uitkomsten waar mogelijk met experimenten. Kan de onzekerheid het besluit veranderen? Dan zou ik bijvoorbeeld eerst in een paar vergelijkbare regio’s testen wat minder adverteren met de verkoop doet, voordat je het budget voor het hele land verlaagt.</p>
+          </div>
+        </details>
       </section>
+      </div>
 
       <section class="dk-hoofdstuk dk-slot" aria-labelledby="h-rendement">
         <h2 id="h-rendement">Hoe goed kennen jullie het rendement van marketing?</h2>
