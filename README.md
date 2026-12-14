@@ -7,17 +7,17 @@ Een simpele statische website (HTML + CSS, geen build-stap).
 - `voorbeeldrapportages.html`: voorlopige pagina ('binnenkort beschikbaar'); hier komen later de democases
 - `doelgroep/`: één pagina per doelgroep; bovenaan een kop met de vraag van die rol
   - `data-specialist.html`: promotie van de open-source repository mmm-ai (github.com/JanWillemKoopman/mmm, branch `main`)
-  - `marketing-manager.html`: vakartikel voor de marketingmanager met één doorlopend rekenvoorbeeld (een fictieve woonwinkel), in drie delen: terugkijken, begrijpen en vooruitkijken. Vijf figuren in HTML, CSS en SVG, één interactieve vergelijking van drie budgetplannen en vijf uitklapvragen (native details/summary); alle bedragen zijn fictief
+  - `marketing-manager.html`: vakartikel voor de marketingmanager met één doorlopend rekenvoorbeeld (een fictieve woonwinkel), in drie delen: terugkijken, begrijpen en vooruitkijken. Tien statische figuren in HTML, CSS en SVG zonder JavaScript: omzet per week naar herkomst, aandeel en rendement per kanaal met 90%-marge, vier responscurves, de doorwerking van een campagne, voorspelling tegen werkelijkheid, PyMC-Marketing naast Google Meridian, extra winst en verschuiving per kanaal bij gelijk budget, en de efficiëntiecurve. Elk kanaal heeft op de hele pagina dezelfde kleur. Vier uitklapvragen (native details/summary); alle bedragen zijn fictief en komen uit `img/bron/marketing-manager-model.py`
   - `directie.html`: nog in te vullen
 - `css/style.css`: de gedeelde opmaak, kleuren staan bovenaan als variabelen; ook het desktopraster (vanaf 1024px) dat de drie doelgroeppagina's delen, met de breedtes in de variabelen `--l-…` (leeskolom 720px, breed 920px, maximaal 1120px)
 - `css/data-specialist.css`: opmaak die alleen de dataspecialistpagina gebruikt (verdiepingen, figuurkaarten, stappenplan); vanaf 1024px één desktopraster met benoemde kolommen (leeskolom 720px, introductie 820px, brede verdiepingen 920px, platen 1120px) op basis van de `--l-…`-variabelen uit `style.css`
-- `css/marketing-manager.css`: opmaak die alleen de marketingmanagerpagina gebruikt: één leeskolom van 660px, figuren tot 900px en de budgetvergelijking tot 1000px (variabelen `--mm-…` op `.rolpagina--mm`), de vijf figuren, het donkere mengpaneel, de teamrijen en de uitklapvragen
+- `css/marketing-manager.css`: opmaak die alleen de marketingmanagerpagina gebruikt: één leeskolom van 660px en figuren tot 900px (variabelen `--mm-…` op `.rolpagina--mm`), de kanaalkleuren (`--k-…`), de figuren, de teamrijen en de uitklapvragen
 - `css/directie.css`: opmaak die alleen de directiepagina gebruikt; vanaf 1024px hetzelfde desktopraster, met de tabel op 920px
 - `js/poster.js`: tik-feedback op mobiel en de overgang van kaart naar vervolgpagina
 - `js/menu.js`: het menu op de doelgroeppagina's (knop rechtsboven, paneel dat van rechts binnenschuift), geanimeerd met Motion
 - `js/mmm-demo-data.js`: echte uitvoer van het demomodel (weekreeksen, bijdragen, responscurves, cross-validation), gegenereerd uit `examples/demo-workspace/` van mmm-ai
 - `js/ds-figuren.js`: op de dataspecialistpagina de verdiepingen (uitklappen, Escape, deeplinks), de figuren, inhoudsopgave, kopieerknop en geschiktheidscheck. Meetgebeurtenissen (`mmm_…`) gaan alleen naar `window.dataLayer` als die al bestaat; de site laadt zelf geen tracking
-- `js/marketing-manager.js`: op de marketingmanagerpagina alleen de vergelijking van drie budgetplannen (native radiogroep, uitkomst via `aria-live`). Zonder JavaScript toont de figuur de drie plannen als opsomming. Er wordt niets verstuurd, opgeslagen of gemeten
+- `img/bron/marketing-manager-model.py`: het fictieve rekenmodel achter de marketingmanagerpagina (Python met numpy). Schrijft `marketing-manager-weekcijfers.csv` en toont de kerngetallen uit de tekst
 - `downloads/`: demodata en invultemplate (CSV en Excel) voor de dataspecialistpagina
 - `js/vendor/motion-mini.js`: Motion 15 (motion.dev, MIT), alleen `animate`, `spring` en `stagger`
 
