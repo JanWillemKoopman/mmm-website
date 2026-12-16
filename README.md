@@ -43,7 +43,7 @@ Elke kaart is een papieren poster in twee lagen:
 | `kop-dataspecialist[-647].webp`, `kop-marketingmanager[-746].webp`, `kop-directie[-723].webp` | collage in de kop van elke doelgroeppagina, met de gekleurde papierstrook (transparant; uitgesneden uit de mobiele ontwerpen, het bestand zonder getal is 2× vergroot) |
 | `salie-textuur.webp` | naadloze tegel met papierstructuur (platen op de dataspecialistpagina) |
 | `voorbeeldrapportages.webp` | collage van papieren rapportages (homepage en `voorbeeldrapportages.html`); transparant, ca. 1:1 |
-| `jan-willem-koopman.webp` | portretcollage bij Over mij; transparant, 1000 × 1040 |
+| `portret.webp` | portretcollage bij Over mij; transparant, 1000 × 1040 |
 
 De twee laatste zijn nog tijdelijk: de rapportages zijn uitgeknipt uit het conceptontwerp, het portret is een
 placeholder. Vervang ze door een bestand met dezelfde naam en (bij voorkeur) dezelfde verhouding; wijkt de
