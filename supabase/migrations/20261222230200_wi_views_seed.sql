@@ -100,7 +100,7 @@ with c as (
   select c.id, x.url, x.p, x.n from c join (values
    ('beter-bed','https://www.beterbed.nl/Aanbiedingen',1,'Overzicht aanbiedingen'), ('beter-bed','https://www.beterbed.nl/Klantenservice/bestellen/actievoorwaarden',1,'Actievoorwaarden'),
    ('beter-bed','https://www.beterbed.nl/boxsprings/aanbiedingen',2,'Aanbiedingen boxsprings'), ('beter-bed','https://www.beterbed.nl/matrassen/aanbiedingen',2,'Aanbiedingen matrassen'),
-   ('auping','https://www.auping.com/nl/promoties/droom-deals',1,'Actuele actie op de homepage'), ('auping','https://www.auping.com/nl/promoties',1,'Overzicht promoties'), ('auping','https://www.auping.com/nl/webshop-sale',1,'Webshop sale')
+   ('auping','https://www.auping.com/nl/promoties/droom-deals',1,'Actuele actie op de homepage'), ('auping','https://www.auping.com/nl/promoties',1,'Overzicht promoties')
   ) x(slug,url,p,n) on x.slug = c.slug)
 insert into public.wi_competitor_settings (competitor_id, homepage_url, sitemap_urls, include_path_prefixes, exclude_patterns, extraction_rules)
 select c.id, x.home, x.sm, x.inc, x.exc, x.rules::jsonb from c join (values

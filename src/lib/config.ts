@@ -1,5 +1,5 @@
 import { z } from "zod";
-const Env = z.object({ url: z.url().startsWith("https://"), key: z.string().min(20) });
+const Env = z.object({ url: z.url().refine((u) => u.startsWith("https://") || u.startsWith("http://127.0.0.1:"), "https vereist"), key: z.string().min(20) });
 /** De publishable key geeft op zichzelf geen toegang. Rechten volgen uit de sessie of uit de sleutel in x-wi-token. */
 export function supabaseEnv() {
   const r = Env.safeParse({ url: process.env.SUPABASE_URL, key: process.env.SUPABASE_PUBLISHABLE_KEY });
