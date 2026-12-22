@@ -22,7 +22,10 @@ const PAGE_COLS = "id,normalized_url,domain,path,title,page_type,page_group,clas
 interface Counters { checked: number; ok: number; failed: number; fresh: number; changes: number; shots: number; errors: number; skipped: number; bytes: number }
 const HOUR = 3600e3;
 
-export async function run(db: Db, o: RunOptions) {
+/** Netwerk en browser zijn vervangbaar, zodat de keten te testen is zonder echte websites te belasten. */
+export interface Deps { net?: (domains: string[], budget: Budget, deadline: number) => DomainFetcher; pool?: Pick<BrowserPool, "capture" | "close"> }
+
+export async function run(db: Db, o: RunOptions, deps: Deps = {}) {
   const settings = Object.fromEntries(((await must(db.from("wi_application_settings").select("key,value"), "Instellingen")) as { key: string; value: any }[]).map((s) => [s.key, s.value]));
   const comps = (await must(db.from("wi_competitors").select("*,wi_competitor_domains(domain),wi_competitor_settings(*),wi_monitored_urls(url,priority)").eq("active", true).order("priority"), "Concurrenten")) as any[];
   const list: Competitor[] = comps.filter((c) => !o.competitorId || c.id === o.competitorId || c.slug === o.competitorId).map((c) => ({ ...c, domains: c.wi_competitor_domains.map((d: any) => d.domain), settings: Array.isArray(c.wi_competitor_settings) ? c.wi_competitor_settings[0] : c.wi_competitor_settings, monitored: c.wi_monitored_urls }));
@@ -35,10 +38,10 @@ export async function run(db: Db, o: RunOptions) {
     if (old[0]) { runId = old[0].id; resumed = true; await must(db.from("wi_crawl_runs").update({ status: "running", github_run_url: o.githubUrl }).eq("id", runId), "Run hervatten"); }
     else await must(db.from("wi_crawl_runs").insert({ id: runId, run_key: o.runKey, run_type: o.type, trigger: o.trigger, github_run_url: o.githubUrl, scheduled_for: o.scheduledFor, collector_version: `v${EXTRACTION_VERSION}` }), "Run aanmaken");
   }
-  const deadline = Date.now() + settings.crawl_defaults.max_runtime_minutes * 60e3, pool = new BrowserPool(45000);
+  const deadline = Date.now() + settings.crawl_defaults.max_runtime_minutes * 60e3, pool = deps.pool ?? new BrowserPool(45000);
   log("info", "run_gestart", { runId, type: o.type, resumed, concurrenten: list.map((c) => c.slug), dryRun: !!o.dryRun });
   const results = await Promise.all(list.map(async (c) => {
-    try { return await new CompetitorRun(db, c, runId, o, settings, pool, deadline).execute(); }
+    try { return await new CompetitorRun(db, c, runId, o, settings, pool, deadline, deps.net).execute(); }
     catch (e) {
       log("error", "concurrent_mislukt", { concurrent: c.slug, fout: (e as Error).message });
       if (!o.dryRun) {
@@ -66,9 +69,9 @@ class CompetitorRun {
   rules: ExtractionRules & BrowserRules & { render_js?: boolean }; dry: boolean; now = new Date(); jobId = randomUUID(); newBaseline = false;
   known: (KnownCampaign & { row: any })[] = []; seen = new Set<string>(); homeValid = false; checkedPages = new Set<string>(); shotBudget: number; captured: { page: PageRow; e: Extracted; snapshotId: string; first: boolean }[] = [];
 
-  constructor(private db: Db, private c: Competitor, private runId: string, private o: RunOptions, private s: any, private pool: BrowserPool, deadline: number) {
+  constructor(private db: Db, private c: Competitor, private runId: string, private o: RunOptions, private s: any, private pool: Pick<BrowserPool, "capture" | "close">, deadline: number, net?: Deps["net"]) {
     this.budget = { ...s.crawl_defaults, ...c.settings.crawl, ...(o.maxPages ? { max_pages_per_run: o.maxPages } : {}) };
-    this.net = new DomainFetcher(c.domains, this.budget, deadline); this.baseline = c.baseline_status !== "complete"; this.rules = c.settings.extraction_rules ?? {}; this.dry = !!o.dryRun; this.shotBudget = this.budget.max_screenshots;
+    this.net = net ? net(c.domains, this.budget, deadline) : new DomainFetcher(c.domains, this.budget, deadline); this.baseline = c.baseline_status !== "complete"; this.rules = c.settings.extraction_rules ?? {}; this.dry = !!o.dryRun; this.shotBudget = this.budget.max_screenshots;
   }
   private w<T>(q: () => PromiseLike<any>, what: string): Promise<T | null> { return this.dry ? Promise.resolve(null) : must<T>(q(), what); }
 
@@ -249,13 +252,15 @@ class CompetitorRun {
   }
 
   private async failed(p: PageRow, fail: string | null, status: number | null, meta: any) {
-    this.n.failed++;
     const outcome = fail === "timeout" ? "timeout" : status === 403 ? "http_403" : status === 404 ? "http_404" : status === 410 ? "http_410" : status === 429 ? "http_429" : status && status >= 500 ? "server_error" : "error";
     const st = nextRemovalState({ goneCount: p.gone_count, goneSince: p.gone_since }, (outcome === "http_404" || outcome === "http_410" ? outcome : "other") as CheckOutcome, new Date());
-    await this.check(p, outcome, false, meta);
+    // Een duidelijk antwoord dat de pagina er niet is, is een geslaagde controle. Alleen onduidelijke fouten tellen als mislukt.
+    const conclusive = outcome === "http_404" || outcome === "http_410"; if (conclusive) this.n.ok++; else this.n.failed++;
+    await this.check(p, outcome, conclusive, meta);
     await this.touch(p, { gone_count: st.goneCount, gone_since: st.goneSince, http_status: status, recheck: st.goneCount > 0 && !st.removed, error_count: p.error_count + 1, status: st.removed ? "removed" : st.goneCount ? "possibly_removed" : status === 403 ? "blocked" : "error" }, false);
-    if (st.removed) await this.group(p, [{ type: "page_removed", before: p.normalized_url, after: null, summary: `Pagina verwijderd: ${p.title ?? p.path} (twee controles met HTTP ${status})`, relevance: p.page_group === "COMMERCIAL" ? "medium" : "low" }], { key: `removed:${p.id}:${st.goneSince}`, confidence: "high" });
-    else if (!st.goneCount) await this.error(p, outcome, meta.message ?? `HTTP ${status}`);
+    // Een kapotte link die nooit een pagina is geweest, is geen verwijdering.
+    if (st.removed && p.last_success_at) await this.group(p, [{ type: "page_removed", before: p.normalized_url, after: null, summary: `Pagina verwijderd: ${p.title ?? p.path} (twee controles met HTTP ${status})`, relevance: p.page_group === "COMMERCIAL" ? "medium" : "low" }], { key: `removed:${p.id}:${st.goneSince}`, confidence: "high" });
+    if (!st.goneCount) await this.error(p, outcome, meta.message ?? `HTTP ${status}`);
   }
   private async redirected(p: PageRow, target: string, meta: any) {
     this.n.ok++; await this.check(p, "redirect", true, { ...meta, message: `Omgeleid naar ${target}` });

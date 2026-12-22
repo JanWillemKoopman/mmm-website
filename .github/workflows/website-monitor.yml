@@ -1,0 +1,51 @@
+name: Websitemeting
+run-name: ${{ github.event_name == 'schedule' && 'Geplande meting' || format('Meting {0}', inputs.run_type) }}
+on:
+  schedule:
+    # Enkele minuten buiten het hele uur, in Nederlandse tijd. Zomer- en wintertijd gaan automatisch goed.
+    - cron: "7 6 * * *"
+      timezone: "Europe/Amsterdam"
+    - cron: "7 18 * * *"
+      timezone: "Europe/Amsterdam"
+  workflow_dispatch:
+    inputs:
+      run_type: { description: "Soort meting", type: choice, default: homepage_only, options: [full, morning, evening, discovery, homepage_only, campaigns_only, retry_failed] }
+      competitor_id: { description: "Concurrent (code of id), leeg is alle", type: string, default: "" }
+      page_id: { description: "Alleen deze pagina (id)", type: string, default: "" }
+      max_pages: { description: "Maximum aantal pagina's per concurrent", type: string, default: "" }
+      force_screenshot: { description: "Schermafbeelding altijd bewaren", type: boolean, default: false }
+      dry_run: { description: "Proefrun zonder opslag", type: boolean, default: false }
+      request_id: { description: "Aanvraag uit het dashboard (automatisch)", type: string, default: "" }
+permissions: { contents: read }
+concurrency: { group: website-collector, cancel-in-progress: false }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.WI_SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.WI_SUPABASE_KEY }}
+      WI_COLLECTOR_TOKEN: ${{ secrets.WI_COLLECTOR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v6
+        with: { path: ~/.cache/ms-playwright, key: "playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}" }
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Meten
+        env:
+          RUN_TYPE: ${{ inputs.run_type }}
+          SCHEDULE: ${{ github.event.schedule }}
+          COMPETITOR: ${{ inputs.competitor_id }}
+          PAGE: ${{ inputs.page_id }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+          FORCE: ${{ inputs.force_screenshot }}
+          DRY: ${{ inputs.dry_run }}
+          REQUEST: ${{ inputs.request_id }}
+        run: |
+          TRIGGER=manual; [ -n "$REQUEST" ] && TRIGGER=dashboard
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then TRIGGER=schedule; case "$SCHEDULE" in "7 6 "*) RUN_TYPE=morning ;; *) RUN_TYPE=evening ;; esac; fi
+          npm run -s collect -- --type="$RUN_TYPE" --trigger="$TRIGGER" --competitor="$COMPETITOR" --page="$PAGE" --max-pages="$MAX_PAGES" --force-screenshot="$FORCE" --dry-run="$DRY" --request="$REQUEST"

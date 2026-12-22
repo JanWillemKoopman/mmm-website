@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:integration": "WI_INTEGRATION=1 vitest run",
     "test:e2e": "playwright test",
     "collect": "tsx src/collector/cli.ts",
     "intelligence:status": "tsx src/intelligence/cli.ts status",

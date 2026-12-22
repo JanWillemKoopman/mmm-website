@@ -1,0 +1,37 @@
+name: Nieuwe website inventariseren
+run-name: Inventarisatie ${{ inputs.competitor_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      competitor_id: { description: "Concurrent (code of id)", type: string, required: true }
+      max_pages: { description: "Maximum aantal pagina's", type: string, default: "40" }
+      dry_run: { description: "Proefrun zonder opslag", type: boolean, default: false }
+      request_id: { description: "Aanvraag uit het dashboard (automatisch)", type: string, default: "" }
+permissions: { contents: read }
+concurrency: { group: website-collector, cancel-in-progress: false }
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.WI_SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.WI_SUPABASE_KEY }}
+      WI_COLLECTOR_TOKEN: ${{ secrets.WI_COLLECTOR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v6
+        with: { path: ~/.cache/ms-playwright, key: "playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}" }
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Inventariseren
+        env:
+          COMPETITOR: ${{ inputs.competitor_id }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+          DRY: ${{ inputs.dry_run }}
+          REQUEST: ${{ inputs.request_id }}
+        run: |
+          TRIGGER=manual; [ -n "$REQUEST" ] && TRIGGER=dashboard
+          npm run -s collect -- --type=discovery --trigger="$TRIGGER" --competitor="$COMPETITOR" --max-pages="$MAX_PAGES" --dry-run="$DRY" --request="$REQUEST"

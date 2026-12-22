@@ -1,0 +1,45 @@
+name: Kwaliteitscontrole
+on:
+  push:
+    branches: [Concurrenten]
+    paths-ignore: ["docs/**", "**/*.md"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
+permissions: { contents: read }
+concurrency: { group: "quality-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { SUPABASE_URL: "https://voorbeeld.supabase.co", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_alleen_voor_de_build" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+  chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Lokale teststapel starten
+        run: |
+          id=$(docker create postgrest/postgrest:v12.2.12); docker cp "$id:/bin/postgrest" "$RUNNER_TEMP/postgrest"; docker rm "$id"
+          ls /usr/lib/postgresql/*/bin/initdb || sudo apt-get install -y postgresql
+          STACK_DIR="$RUNNER_TEMP/stack" POSTGREST="$RUNNER_TEMP/postgrest" tests/stack/start.sh
+      - name: Ketentest en schermtests
+        run: |
+          set -a; . "$RUNNER_TEMP/stack/stack.env"; set +a
+          npm run test:integration
+          npm run build
+          npm run test:e2e
