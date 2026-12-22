@@ -13,7 +13,7 @@ De belangrijkste keuzes:
 3. **Zo snel mogelijk beginnen met verzamelen.** Advertentiearchieven gaan terug in de tijd, maar websites nauwelijks. Wat we vandaag niet opslaan, is later meestal niet meer terug te halen.
 4. **Altijd bewijs erbij.** Claude labelt en vat samen, en elke conclusie linkt naar de advertentie, de pagina of de screenshot.
 
-> **Let op: deze repo is openbaar.** Iedereen kan lezen wat hier staat, ook de concurrentie. Zet de repo op privé voordat we dit plan, de code of data online zetten. Zie hoofdstuk 9.
+> **Deze repo is openbaar, en dat blijft zo.** Code en plan zijn dus voor iedereen leesbaar. Verzamelde data, screenshots en sleutels komen daarom nooit in de repo, alleen in Supabase. Zie hoofdstuk 9.
 
 ## 2. Welke vragen moet het dashboard beantwoorden?
 
@@ -251,13 +251,13 @@ Houd het aantal directe meldingen laag. Bij te veel meldingen leest niemand ze m
 
 ## 9. Repo en veiligheid
 
-Dit project komt in de repo `mmm-website`, in de eigen map `concurrentie-dashboard/`. De bestaande website blijft ongewijzigd. Drie dingen zijn nodig:
+Dit project komt in de repo `mmm-website`, in de eigen map `concurrentie-dashboard/`. De bestaande website blijft ongewijzigd. De repo blijft openbaar (besloten op 22 december 2026). Drie dingen zijn nodig:
 
-1. **Zet de repo op privé** (GitHub: Settings → General → Danger Zone). Nu zijn klantnaam, strategie en de logs van geplande taken voor iedereen leesbaar.
+1. **Houd data buiten de repo.** Ook de logs van geplande taken zijn openbaar. Die tonen daarom alleen aantallen en foutcodes, geen namen, prijzen of conclusies. Alle data staat in Supabase, achter een login.
 2. **Maak een tweede Vercel-project** met `concurrentie-dashboard` als hoofdmap. Sluit die map uit bij het bestaande websiteproject, zodat bestanden niet via de openbare site te openen zijn.
 3. **Kies `main` als standaardbranch.** Dat is nu een tijdelijke werkbranch. Geplande taken van GitHub draaien alleen op de standaardbranch. Controleer eerst welke branch Vercel voor de live website gebruikt.
 
-Een aparte privé-repo is nog netter, omdat klantwerk en eigen website dan gescheiden blijven.
+Zoekwoorden, de lijst met gevolgde producten en de instellingen voor meldingen staan ook in Supabase en niet in de code. Zo is niet te zien waar Swiss Sense precies op let.
 
 ## 10. Spelregels en privacy
 
@@ -275,7 +275,7 @@ Openbare informatie over concurrenten verzamelen mag in principe, maar niet onbe
 
 | Fase | Wat we bouwen | Klaar als |
 | --- | --- | --- |
-| **0. Voorbereiding** | Repo privé, lijst met concurrenten, accounts en toegang aanvragen | Alle toegang is aangevraagd |
+| **0. Voorbereiding** | Lijst met concurrenten vaststellen, accounts en toegang aanvragen | Alle toegang is aangevraagd |
 | **1. Verzamelen starten** | Database, dagelijkse sitemaps, actiepagina's met screenshots, Bing, YouTube, nieuws en nieuwsbrieven voor groep A | Zeven dagen achter elkaar data zonder gaten |
 | **2. Eerste dashboard** | Schermen Vandaag, Campagnekalender en Website, met labels van Claude | Marketing ziet zonder uitleg welke acties lopen |
 | **3. Advertenties** | Meta en Google, daarna TikTok en Snapchat. Advertentiemuur | Alle Meta-advertenties van groep A met startdatum staan erin |
@@ -332,14 +332,13 @@ Begin met Opus voor de beste kwaliteit. Laat daarna Haiku dezelfde 200 voorbeeld
 ## 14. Wat ik van jullie nodig heb
 
 1. **Lijst met concurrenten:** klopt groep A?
-2. **Repo:** wordt deze repo privé, of komt er een aparte?
-3. **Meta:** wie bevestigt zijn of haar identiteit voor de advertentie-API?
-4. **Toegang bij Swiss Sense:** Merchant Center, Google Ads, Search Console en het Instagram-account, met leesrechten.
-5. **Eigen website:** een productfeed van Swiss Sense, of toegang langs de blokkade.
-6. **Externe social-diensten:** akkoord voor TikTok en Facebook, of alleen officiële bronnen?
-7. **Meldingen:** e-mail, Teams of Slack?
+2. **Meta:** wie bevestigt zijn of haar identiteit voor de advertentie-API?
+3. **Toegang bij Swiss Sense:** Merchant Center, Google Ads, Search Console en het Instagram-account, met leesrechten.
+4. **Eigen website:** een productfeed van Swiss Sense, of toegang langs de blokkade.
+5. **Externe social-diensten:** akkoord voor TikTok en Facebook, of alleen officiële bronnen?
+6. **Meldingen:** e-mail, Teams of Slack?
 
-**Mijn advies:** beslis eerst punt 1 en 2 en start dan direct met fase 1. Elke dag zonder verzamelen is een dag geschiedenis die we niet meer terugkrijgen.
+**Mijn advies:** beslis eerst punt 1 en start dan direct met fase 1. Elke dag zonder verzamelen is een dag geschiedenis die we niet meer terugkrijgen.
 
 ## 15. Bronnen en wat nog niet zeker is
 
