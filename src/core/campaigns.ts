@@ -63,12 +63,12 @@ export function scoreMatch(c: Candidate, k: KnownCampaign): number {
   return Math.min(1, Math.round(s * 100) / 100);
 }
 
-export type MatchResult = { kind: "existing"; campaign: KnownCampaign; score: number } | { kind: "recurring"; campaign: KnownCampaign; score: number } | { kind: "review"; campaign: KnownCampaign; score: number } | { kind: "new"; score: number };
+export type MatchResult = { kind: "existing"; campaign: KnownCampaign; score: number; linkOnly?: boolean } | { kind: "recurring"; campaign: KnownCampaign; score: number } | { kind: "review"; campaign: KnownCampaign; score: number } | { kind: "new"; score: number };
 export function matchCampaign(c: Candidate, known: KnownCampaign[], now: Date, o = { link: 0.6, review: 0.4, recurringGapDays: 30 }): MatchResult {
   const ranked = known.map((k) => ({ k, s: scoreMatch(c, k) })).sort((a, b) => b.s - a.s || Date.parse(b.k.lastSeenAt) - Date.parse(a.k.lastSeenAt)), best = ranked[0];
   // Een actiepagina zonder eigen campagnenaam hoort bij de lopende campagne die ernaar verwijst.
   const host = known.find((k) => k.status === "active" && !c.named && c.sectionType === "page" && k.landingUrl === c.landingUrl);
-  if (host) return { kind: "existing", campaign: host, score: Math.max(o.link, scoreMatch(c, host)) };
+  if (host) return { kind: "existing", campaign: host, score: Math.max(o.link, scoreMatch(c, host)), linkOnly: true };
   if (!best || best.s < o.review) return { kind: "new", score: best?.s ?? 0 };
   const gap = (+now - Date.parse(best.k.lastSeenAt)) / 86400e3;
   if (best.k.status === "ended" && gap > o.recurringGapDays) return best.s >= o.link ? { kind: "recurring", campaign: best.k, score: best.s } : { kind: "new", score: best.s };

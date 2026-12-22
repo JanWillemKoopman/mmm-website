@@ -6,7 +6,7 @@ import { compareImages, looksBlank, toWebp } from "../core/visual";
 type Res<T> = { data: T | null; error: { message: string; code?: string } | null };
 /** Fouten van de database worden nooit stil genegeerd. */
 export async function must<T>(q: PromiseLike<Res<T>>, what: string): Promise<T> {
-  let r = await q;
+  const r = await q;
   if (r.error) throw new Error(`${what}: ${r.error.message}`);
   return r.data as T;
 }

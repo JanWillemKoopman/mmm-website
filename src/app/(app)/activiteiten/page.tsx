@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { Download } from "lucide-react";
+import { ChangeDetail } from "@/components/change-detail";
+import { DataTable } from "@/components/data-table";
+import { AutoForm } from "@/components/form";
+import { CompName, Empty, Level, Pager, Select, Status } from "@/components/ui";
+import { CATEGORIES, TOPICS } from "@/core/classify";
+import { getFilters, href, one, type SP } from "@/lib/filters";
+import { dateTime } from "@/lib/format";
+import { EVENTS, MARKS, PAGE_TYPE, analysisStatus, event, pageType, relevance } from "@/lib/labels";
+import { ACTIVITY_SORT, PAGE_SIZE, activityQuery, campaignQuery, pageNr, sortState } from "@/lib/queries";
+import { read, readCount, requireUser } from "@/lib/supabase-server";
+export const metadata = { title: "Activiteiten" };
+const KEEP = ["c", "p", "van", "tot", "q", "type", "pt", "cat", "onderwerp", "rel", "campagne", "analyse", "alle", "sorteer", "richting", "pagina"];
+export default async function Activity({ searchParams }: { searchParams: Promise<SP> }) {
+  const sp = await searchParams, user = await requireUser(), f = await getFilters(sp), page = pageNr(sp), link = (o: Record<string, string | number | null>) => href("/activiteiten", sp, o, KEEP), id = one(sp.id), all = one(sp.alle) === "1";
+  const [{ rows, count }, camps] = await Promise.all([readCount((await activityQuery(sp, f)).q.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)), read((await campaignQuery({}, f)).q)]), active = ["q", "type", "pt", "cat", "onderwerp", "rel", "campagne", "analyse"].some((k) => one(sp[k]));
+  return <div className={id ? "grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(420px,0.62fr)]" : ""}><div className="panel min-w-0">
+    <AutoForm className="no-print flex flex-wrap items-center gap-2 border-b border-line p-3">{["c", "p", "van", "tot", "sorteer", "richting"].map((k) => one(sp[k]) && <input key={k} type="hidden" name={k} value={one(sp[k])} />)}
+      <input type="search" name="q" defaultValue={one(sp.q)} placeholder="Zoeken in wijzigingen" aria-label="Zoeken in wijzigingen" className="field w-[200px]" />
+      <Select name="type" label="Gebeurtenis" all="Alle gebeurtenissen" value={one(sp.type)} options={Object.entries(EVENTS)} /><Select name="pt" label="Paginatype" all="Alle paginatypes" value={one(sp.pt)} options={Object.entries(PAGE_TYPE)} /><Select name="cat" label="Productcategorie" all="Alle categorieën" value={one(sp.cat)} options={CATEGORIES.map(([c]) => [c, c])} /><Select name="onderwerp" label="Onderwerp" all="Alle onderwerpen" value={one(sp.onderwerp)} options={TOPICS.map(([c]) => [c, c])} />
+      <Select name="rel" label="Relevantie" all="Alle relevantie" value={one(sp.rel)} options={[["high", "Hoog"], ["medium", "Gemiddeld"], ["low", "Laag"]]} />{camps.length > 0 && <Select name="campagne" label="Campagne" all="Alle campagnes" value={one(sp.campagne)} options={camps.map((c) => [c.id, `${c.name} (${c.competitor_name})`])} />}<Select name="analyse" label="Analyse" all="Wel of niet geanalyseerd" value={one(sp.analyse)} options={[["ja", "Geanalyseerd"], ["nee", "Niet geanalyseerd"]]} />{all && <input type="hidden" name="alle" value="1" />}
+      <noscript><button className="btn">Filteren</button></noscript>{active && <Link className="btn btn-quiet" href={href("/activiteiten", sp, { alle: all ? 1 : null })}>Filters wissen</Link>}
+      <span className="ml-auto flex items-center gap-2"><Link role="switch" aria-checked={!all} href={link({ alle: all ? null : 1, pagina: null })} className="flex h-8 items-center gap-2 px-1"><span aria-hidden className={`flex h-[18px] w-8 items-center rounded-full p-0.5 ${all ? "bg-line-strong" : "justify-end bg-accent"}`}><span className="size-3.5 rounded-full bg-white" /></span>Alleen relevante wijzigingen</Link><a className="btn" href={href("/api/export/activiteiten", sp, {}, KEEP)}><Download size={14} aria-hidden />CSV</a></span></AutoForm>
+    {rows.length ? <><DataTable id="activiteiten" caption="Wijzigingen op websites" {...sortState(sp, ACTIVITY_SORT, "occurred_at", link)} cols={[{ key: "at", label: "Datum en tijd", sort: "occurred_at", className: "whitespace-nowrap" }, { key: "comp", label: "Concurrent", sort: "competitor_name", className: "whitespace-nowrap" }, { key: "event", label: "Gebeurtenis", sort: "main_event", className: "whitespace-nowrap" }, { key: "sum", label: "Omschrijving", className: "min-w-[260px]" }, { key: "pt", label: "Paginatype", sort: "page_type", hidden: !!id }, { key: "topic", label: "Onderwerp", hidden: !!id }, { key: "rel", label: "Relevantie", sort: "relevance" }, { key: "conf", label: "Betrouwbaarheid", hidden: true }, { key: "an", label: "Analyse", hidden: !!id }]}
+      rows={rows.map((r) => ({ id: r.id, href: link({ id: r.id }), selected: r.id === id, cells: { at: dateTime(r.occurred_at), comp: <CompName c={f.all.find((c) => c.id === r.competitor_id)} />, event: event(r.main_event), sum: <>{r.summary}{r.is_variant && <span className="text-muted"> (mogelijke variant)</span>}{r.user_mark && <span className="text-muted"> ({MARKS[r.user_mark]?.toLowerCase()})</span>}</>, pt: r.page_type ? pageType(r.page_type) : "", topic: r.topic ?? "", rel: <Level value={r.relevance} label={relevance(r.relevance)} />, conf: relevance(r.confidence), an: <Status value={r.analysis_status} label={analysisStatus(r.analysis_status)} /> } }))} /><Pager page={page} size={PAGE_SIZE} total={count} link={(p) => link({ pagina: p })} /></>
+      : <Empty title={active ? "Niets gevonden met deze filters" : "Geen relevante wijzigingen in deze periode"}>{all ? "Probeer een langere periode of minder filters." : <>Wijzigingen met lage relevantie staan verborgen. <Link className="link" href={link({ alle: 1 })}>Toon alles</Link></>}</Empty>}
+  </div>{id && /^[0-9a-f-]{36}$/.test(id) && <ChangeDetail id={id} close={link({})} admin={user.role === "admin"} />}</div>;
+}

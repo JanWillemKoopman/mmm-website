@@ -26,6 +26,10 @@ async function main() {
 
   // Aanvragen uit het dashboard die niet direct gestart konden worden, liften mee op de geplande run.
   if (o.trigger === "schedule") {
+    // Aanvragen die nooit zijn begonnen of zijn blijven hangen, blokkeren anders nieuwe aanvragen.
+    const stale = new Date(Date.now() - 2 * 3600e3).toISOString();
+    await must(db.from("wi_crawl_requests").update({ status: "pending" }).eq("status", "dispatched").lt("updated_at", stale), "Aanvragen herstellen");
+    await must(db.from("wi_crawl_requests").update({ status: "failed", message: "De meting is niet afgerond" }).eq("status", "running").lt("updated_at", stale), "Aanvragen herstellen");
     const open = (await must(db.from("wi_crawl_requests").select("*").eq("status", "pending").order("created_at").limit(5), "Openstaande aanvragen")) as any[];
     for (const q of open) {
       await done(q.id, "running");

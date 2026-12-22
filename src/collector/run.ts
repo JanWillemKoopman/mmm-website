@@ -30,6 +30,11 @@ export async function run(db: Db, o: RunOptions, deps: Deps = {}) {
   const comps = (await must(db.from("wi_competitors").select("*,wi_competitor_domains(domain),wi_competitor_settings(*),wi_monitored_urls(url,priority)").eq("active", true).order("priority"), "Concurrenten")) as any[];
   const list: Competitor[] = comps.filter((c) => !o.competitorId || c.id === o.competitorId || c.slug === o.competitorId).map((c) => ({ ...c, domains: c.wi_competitor_domains.map((d: any) => d.domain), settings: Array.isArray(c.wi_competitor_settings) ? c.wi_competitor_settings[0] : c.wi_competitor_settings, monitored: c.wi_monitored_urls }));
   if (!list.length) throw new Error("Geen actieve concurrent gevonden voor deze run");
+  // De meetfrequentie per concurrent geldt alleen voor geplande metingen.
+  if (o.trigger === "schedule") {
+    const monday = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(new Date()) === "Mon", due = (c: Competitor) => c.settings.frequency === "twice_daily" || (o.type === "morning" && (c.settings.frequency === "daily" || monday));
+    list.splice(0, list.length, ...list.filter(due)); if (!list.length) { log("info", "niets_gepland", {}); return { runId: null, status: "completed" }; }
+  }
 
   let runId: string = randomUUID(), resumed = false;
   if (!o.dryRun) {
@@ -365,7 +370,7 @@ class CompetitorRun {
     const { db } = this, conf = this.s.campaigns ?? {}, now = new Date();
     for (const c of detectCandidates(e, { url: p.normalized_url, isHomepage: p.is_homepage, type: p.page_type }, now)) {
       const m = matchCampaign(c, this.known, now, { link: conf.link_threshold ?? 0.6, review: conf.review_threshold ?? 0.4, recurringGapDays: conf.recurring_gap_days ?? 30 });
-      if (m.kind === "existing") { await this.updateCampaign(m.campaign as KnownCampaign & { row: any }, c, p, snapshotId, m.score); continue; }
+      if (m.kind === "existing") { await this.updateCampaign(m.campaign as KnownCampaign & { row: any }, m.linkOnly ? { ...c, percentage: null, amount: null, start: null, end: null, claims: [], message: p.title } : c, p, snapshotId, m.score); continue; }
       // Een losse actiepagina start alleen een campagne als die nieuw is of vanaf de homepage wordt gepromoot.
       if (!p.is_homepage && (!c.named || (p.in_baseline && p.priority !== 1))) continue;
       const inBaseline = first && p.in_baseline, id = randomUUID();

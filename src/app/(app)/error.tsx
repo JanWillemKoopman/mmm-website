@@ -1,0 +1,2 @@
+"use client";
+export default function Fout({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) { return <div className="panel p-6"><h2 className="text-[15px] font-semibold">Deze pagina kon niet worden geladen</h2><p className="mt-1 max-w-[62ch] text-muted">De gegevens zijn niet opgehaald. Er is niets gewijzigd of verloren gegaan.{error.digest ? ` Kenmerk ${error.digest}.` : ""}</p><button className="btn mt-4" onClick={reset}>Opnieuw proberen</button></div>; }

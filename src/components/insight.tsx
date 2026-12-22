@@ -1,0 +1,15 @@
+import Link from "next/link";
+import { ActionForm, Submit } from "./form";
+import { Level } from "./ui";
+import { insightNote, insightState } from "@/lib/actions/data";
+import type { Source } from "@/lib/evidence";
+import { date } from "@/lib/format";
+import { relevance } from "@/lib/labels";
+const List = ({ title, items }: { title: string; items: string[] }) => items.length ? <section className="avoid-break"><h4 className="mb-1 font-semibold">{title}</h4><ul className="list-disc pl-5 marker:text-faint">{items.map((x, i) => <li key={i} className="mb-1">{x}</li>)}</ul></section> : null;
+/** Eén inzicht, met waarneming, interpretatie, hypothese en aanbeveling zichtbaar gescheiden. */
+export function InsightDetail({ i, sources, names, state }: { i: any; sources: Source[]; names: string; state?: any | null }) {
+  return <article className="grid gap-4 leading-relaxed"><header><p className="text-[12.5px] text-muted">{names}, {date(i.observed_on)}, {i.category}</p><h3 className="mt-0.5 text-[17px] font-semibold leading-snug">{i.title}</h3><p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]"><Level value={i.priority} label={`Prioriteit ${relevance(i.priority).toLowerCase()}`} /><span>Betrouwbaarheid {relevance(i.confidence).toLowerCase()}</span></p><p className="mt-3 max-w-[72ch] text-[14.5px]">{i.summary}</p></header>
+    <List title="Feitelijke waarneming" items={i.facts} />{i.interpretation && <section className="avoid-break"><h4 className="mb-1 font-semibold">Interpretatie</h4><p>{i.interpretation}</p></section>}<List title="Hypothese, niet bevestigd" items={i.hypotheses} />{i.relevance_for_swiss_sense && <section className="avoid-break"><h4 className="mb-1 font-semibold">Relevantie voor Swiss Sense</h4><p>{i.relevance_for_swiss_sense}</p></section>}<List title="Aanbevolen vervolgonderzoek" items={i.recommended_research} /><List title="Beperkingen" items={i.limitations} />
+    <section className="avoid-break"><h4 className="mb-1 font-semibold">Bronnen</h4><ul>{sources.map((s, n) => <li key={n} className="mb-1.5"><Link className="link" href={s.href}>{s.label}</Link><span className="block text-[12.5px] text-muted">{s.detail}</span></li>)}</ul></section>
+    {state !== undefined && <section className="no-print grid gap-3 border-t border-line pt-4"><div className="flex flex-wrap gap-2">{([["is_read", "Gelezen"], ["is_saved", "Bewaard"], ["is_investigated", "Onderzocht"]] as const).map(([k, l]) => <form key={k} action={insightState}><input type="hidden" name="id" value={i.id} /><input type="hidden" name="key" value={k} /><button name="value" value={state?.[k] ? "0" : "1"} aria-pressed={!!state?.[k]} className={`btn ${state?.[k] ? "btn-primary" : ""}`}>{l}</button></form>)}</div><ActionForm action={insightNote} className="grid gap-2"><input type="hidden" name="id" value={i.id} /><label className="grid gap-1"><span className="text-[12.5px] text-muted">Notitie, alleen zichtbaar voor jou</span><textarea key={i.id} name="note" rows={3} maxLength={4000} defaultValue={state?.note ?? ""} className="field" /></label><div><Submit>Notitie opslaan</Submit></div></ActionForm></section>}</article>;
+}

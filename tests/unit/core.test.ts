@@ -5,7 +5,7 @@ import { isAllowedHost, isCrawlTrap, isPrivateIp, isPublicUrl, matchesPattern, n
 import { parseRobots } from "@/core/robots";
 import { collectSitemaps, sitemapLooksBroken } from "@/core/sitemap";
 import { stabilize, wordDiff } from "@/core/text";
-import { campaignName, conceptKey, extractClaims, extractPeriod, isPromotion, maxPercentage, parseDutchPrice } from "@/core/promo";
+import { campaignName, conceptKey, extractClaims, extractPeriod, isPromotion, parseDutchPrice } from "@/core/promo";
 import { classifyPage, pagePriority } from "@/core/classify";
 import { contentProblem, extract, type Extracted } from "@/core/extract";
 import { diffSnapshots, groupChanges, nextRemovalState } from "@/core/diff";
@@ -133,4 +133,12 @@ describe("beeldvergelijking en export", () => {
   });
   it("corrigeert voor verschoven inhoud", async () => { const a = await img([{ y: 100, h: 200, c: "#224488" }, { y: 700, h: 200, c: "#888" }]), b = await img([{ y: 160, h: 200, c: "#224488" }, { y: 760, h: 200, c: "#888" }], 1260); expect((await compareImages(a, b)).score).toBeLessThan(0.05); });
   it("maakt een veilige Nederlandse CSV", () => { const c = toCsv([{ a: 1.5, b: "=SUM(A1)", c: 'x;"y"', d: null }], [["a", "Getal"], ["b", "Tekst"], ["c", "C"], ["d", "Leeg"]]); expect(c).toBe('\uFEFFGetal;Tekst;C;Leeg\r\n1,5;\'=SUM(A1);"x;""y""";'); });
+});
+
+describe("Overzichtspagina met losse acties", () => {
+  it("koppelt de pagina zonder cijfers van losse acties over te nemen", () => {
+    const k = { id: "k", name: "Winter Sale Madness", conceptKey: "winter-sale", landingUrl: "https://www.testbed.nl/aanbiedingen", percentage: null, amount: null, category: null, message: null, status: "active", lastSeenAt: new Date().toISOString(), end: null, missed: 0 };
+    const c = { name: "Aanbiedingen", conceptKey: "aanbiedingen", named: false, claims: [], percentage: 50, amount: 800, category: null, landingUrl: k.landingUrl, message: null, start: null, end: "2027-02-28", prominence: "none" as const, sectionType: "page", urgency: null };
+    expect(matchCampaign(c, [k], new Date())).toMatchObject({ kind: "existing", linkOnly: true });
+  });
 });
