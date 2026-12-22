@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Db } from "../lib/token-client";
+import { date as dag } from "../lib/format";
 import { classifyPage, pagePriority } from "../core/classify";
 import { contentProblem, extract, EXTRACTION_VERSION, type Extracted, type ExtractionRules, type Section } from "../core/extract";
 import { diffSnapshots, groupChanges, nextRemovalState, type Change, type CheckOutcome, type Comparable, type Relevance } from "../core/diff";
@@ -156,6 +157,11 @@ class CompetitorRun {
     return { id: randomUUID(), competitor_id: this.c.id, original_url: raw, normalized_url: url, domain: u.hostname, path: u.pathname, query: u.search || null, discovery_source: source, in_baseline: x.baseline, is_homepage: !!x.home, page_group: cl.group, page_type: cl.type, classification_confidence: cl.confidence, product_category: cl.category, commercial_intent: cl.intent,
       priority: x.priority ?? pagePriority(cl, { isHomepage: x.home }), in_sitemap: !!x.sitemap, sitemap_lastmod: x.lastmod ?? null, recheck: !x.baseline, first_seen_at: this.now.toISOString(), last_seen_at: this.now.toISOString() };
   }
+  /** Onderwerpen die al uit het adres blijken. Na het lezen van de pagina komen de onderwerpen uit de inhoud erbij. */
+  private async urlTopics(rows: { id: string; normalized_url: string; is_homepage: boolean }[]) {
+    const t = rows.flatMap((r) => (r.is_homepage ? [] : classifyPage({ url: r.normalized_url }).topics.map((topic) => ({ page_id: r.id, topic, confidence: 0.6, source: "rules", first_seen_at: this.now.toISOString() }))));
+    await inChunks(t, 400, (x) => this.w(() => this.db.from("wi_page_topics").upsert(x, { onConflict: "page_id,topic", ignoreDuplicates: true }), "Onderwerpen"));
+  }
   private remember(r: any): PageRow { const p = { title: null, classification_source: "rules", monitoring_status: "active", status: "discovered", etag: null, last_modified: null, current_snapshot_id: null, snapshot_count: 0, gone_count: 0, gone_since: null, error_count: 0, last_checked_at: null, last_success_at: null, last_changed_at: null, redirect_target: null, ...r } as PageRow; this.pages.set(urlKey(p.normalized_url), p); return p; }
 
   private async discover(raw: string, source: string, x: { baseline: boolean; priority?: number; home?: boolean }) {
@@ -163,7 +169,7 @@ class CompetitorRun {
     const old = this.pages.get(urlKey(url));
     if (old) { if (x.priority && x.priority < old.priority) { old.priority = x.priority; await this.w(() => this.db.from("wi_pages").update({ priority: x.priority }).eq("id", old.id), "Prioriteit"); } return old; }
     if (!x.home && !this.acceptable(url)) return null;
-    const r = this.row(raw, url, source, x); await this.w(() => this.db.from("wi_pages").insert(r), "Pagina toevoegen");
+    const r = this.row(raw, url, source, x); await this.w(() => this.db.from("wi_pages").insert(r), "Pagina toevoegen"); await this.urlTopics([r]);
     const p = this.remember(r); if (!x.baseline) { this.n.fresh++; await this.announce([p]); } return p;
   }
   private async ensureHomepage() {
@@ -196,7 +202,7 @@ class CompetitorRun {
     const asBaseline = this.baseline || !prev.length || (fresh.length > 50 && fresh.length > knownCount * 0.3);
     const rows = fresh.map((e) => this.row(e.raw, e.url, "sitemap", { baseline: asBaseline, lastmod: e.lastmod, sitemap: true }));
     await inChunks(rows, 400, (x) => this.w(() => db.from("wi_pages").insert(x), "Sitemappagina's"));
-    const added = rows.map((x) => this.remember(x)); if (!asBaseline) { this.n.fresh += added.length; await this.announce(added); }
+    await this.urlTopics(rows); const added = rows.map((x) => this.remember(x)); if (!asBaseline) { this.n.fresh += added.length; await this.announce(added); }
     let changed = 0; const updates: PageRow[] = [];
     for (const [k, e] of entries) { const p = this.pages.get(k)!; if (added.includes(p)) continue; const newer = !!e.lastmod && (!p.sitemap_lastmod || Date.parse(e.lastmod) > Date.parse(p.sitemap_lastmod)); if (newer || !p.in_sitemap) { if (newer) changed++; Object.assign(p, { in_sitemap: true, sitemap_lastmod: e.lastmod ?? p.sitemap_lastmod, recheck: p.recheck || newer }); updates.push(p); } }
     const missing = broken ? [] : [...this.pages.values()].filter((p) => p.in_sitemap && !entries.has(urlKey(p.normalized_url)));
@@ -378,7 +384,7 @@ class CompetitorRun {
       const row = { id, competitor_id: this.c.id, concept_id: concept?.id, name: c.name.slice(0, 120), campaign_type: c.named ? "seasonal_promotion" : "product_promotion", in_baseline: inBaseline, primary_category: c.category, categories: c.category ? [c.category] : [], primary_message: c.message, offer_type: offerType(c.claims, c.name), original_claim: c.claims[0]?.raw ?? c.message, max_discount_percentage: c.percentage, min_discount_percentage: c.claims.filter((x) => x.percentage != null && x.kind !== "second_product_discount").reduce<number | null>((a, x) => Math.min(a ?? 100, x.percentage!), null), discount_amount: c.amount, urgency: c.urgency, homepage_prominence: c.prominence, landing_url: c.landingUrl, communicated_start: c.start, communicated_end: c.end, confidence: c.named ? "medium" : "low", first_seen_at: now.toISOString(), last_seen_at: now.toISOString() };
       await this.w(() => db.from("wi_campaigns").insert(row), "Campagne aanmaken");
       const k = this.toKnown({ ...row, status: "active", missed_checks: 0, wi_campaign_concepts: { concept_key: c.conceptKey } }); this.known.push(k); this.seen.add(id); await this.evidence(id, c, p, snapshotId, m.score);
-      if (!inBaseline) await this.group(p, [{ type: "campaign_detected", before: m.kind === "recurring" ? `Eerdere periode tot ${m.campaign.lastSeenAt.slice(0, 10)}` : null, after: c.name, summary: `${m.kind === "recurring" ? "Terugkerende campagne" : "Nieuwe campagne"}: ${c.name}${c.percentage ? ` met kortingen tot ${c.percentage}%` : c.amount ? ` met ${c.amount} euro voordeel` : ""}`, relevance: "high" }], { key: `campaign:${id}:start`, confidence: c.named ? "high" : "medium", next: snapshotId, campaign: id });
+      if (!inBaseline) await this.group(p, [{ type: "campaign_detected", before: m.kind === "recurring" ? `Eerdere periode tot ${dag(m.campaign.lastSeenAt)}` : null, after: c.name, summary: `${m.kind === "recurring" ? "Terugkerende campagne" : "Nieuwe campagne"}: ${c.name}${c.percentage ? ` met kortingen tot ${c.percentage}%` : c.amount ? ` met ${c.amount} euro voordeel` : ""}`, relevance: "high" }], { key: `campaign:${id}:start`, confidence: c.named ? "high" : "medium", next: snapshotId, campaign: id });
       await this.w(() => db.from("wi_analysis_queue").upsert({ entity_type: "campaign", entity_id: id, competitor_id: this.c.id, content_version: snapshotId, analysis_type: "detect_campaign", analysis_version: this.s.analysis?.version ?? 1, priority: 1, reason: m.kind === "review" ? `Mogelijk dezelfde als ${m.campaign.name} (score ${m.score})` : "Nieuwe campagne beoordelen" }, { onConflict: "entity_type,entity_id,analysis_type,content_version,analysis_version", ignoreDuplicates: true }), "Campagne in wachtrij");
       log("info", "campagne", { concurrent: this.c.slug, naam: c.name, soort: m.kind, baseline: inBaseline });
     }
@@ -393,8 +399,8 @@ class CompetitorRun {
     if (!k.landingUrl && c.landingUrl) patch.landing_url = k.landingUrl = c.landingUrl;
     if (c.start && !r.communicated_start) patch.communicated_start = r.communicated_start = c.start;
     if (c.end && c.end !== k.end) {
-      if (isExtension(k.end, c.end)) { patch.extension_count = r.extension_count = (r.extension_count ?? 0) + 1; ch.push({ type: "campaign_extended", before: k.end, after: c.end, summary: `${k.name} is verlengd van ${k.end} naar ${c.end}`, relevance: "high" }); }
-      else if (k.end) ch.push({ type: "campaign_conditions_changed", before: k.end, after: c.end, summary: `Einddatum van ${k.name} gewijzigd naar ${c.end}`, relevance: "medium" });
+      if (isExtension(k.end, c.end)) { patch.extension_count = r.extension_count = (r.extension_count ?? 0) + 1; ch.push({ type: "campaign_extended", before: k.end, after: c.end, summary: `${k.name} is verlengd van ${dag(k.end!)} naar ${dag(c.end!)}`, relevance: "high" }); }
+      else if (k.end) ch.push({ type: "campaign_conditions_changed", before: k.end, after: c.end, summary: `Einddatum van ${k.name} gewijzigd naar ${dag(c.end)}`, relevance: "medium" });
       patch.communicated_end = k.end = c.end;
     }
     await this.w(() => this.db.from("wi_campaigns").update(patch).eq("id", k.id), "Campagne bijwerken"); this.seen.add(k.id); await this.evidence(k.id, c, p, snapshotId, score);
@@ -417,14 +423,14 @@ class CompetitorRun {
       if (k.row.homepage_prominence === "none" && !own.some((p) => this.checkedPages.has(p.id))) continue;
       const s = statusAfterMiss({ missed: k.missed, end: k.end }, new Date(), { possibly: conf.possibly_ended_after ?? 2, ended: conf.ended_after ?? 4 });
       await this.w(() => this.db.from("wi_campaigns").update({ missed_checks: s.missed, status: s.status }).eq("id", k.id), "Campagnestatus");
-      if (s.status === "ended") await this.group(null, [{ type: "campaign_ended", before: k.name, after: null, summary: `Campagne beëindigd: ${k.name}. Laatst gezien op ${k.lastSeenAt.slice(0, 10)}`, relevance: "high" }], { key: `campaign:${k.id}:ended:${k.lastSeenAt.slice(0, 10)}`, confidence: "medium", campaign: k.id });
+      if (s.status === "ended") await this.group(null, [{ type: "campaign_ended", before: k.name, after: null, summary: `Campagne beëindigd: ${k.name}. Laatst gezien op ${dag(k.lastSeenAt)}`, relevance: "high" }], { key: `campaign:${k.id}:ended:${k.lastSeenAt.slice(0, 10)}`, confidence: "medium", campaign: k.id });
     }
   }
 
   private async fillQueue() {
     if (this.dry) return;
     const { db } = this, v = this.s.analysis?.version ?? 1, max = this.s.analysis?.max_queue_per_run ?? 40;
-    const rows: any[] = this.captured.filter((x) => !x.page.is_homepage && x.page.classification_source === "rules" && x.page.classification_confidence < 0.6).map((x) => ({ entity_type: "page", entity_id: x.page.id, competitor_id: this.c.id, content_version: x.e.hash, analysis_type: "classify_page", analysis_version: v, priority: 4, reason: `Onzekere classificatie: ${x.page.page_type}` }));
+    const rows: any[] = this.captured.filter((x) => !x.page.is_homepage && x.page.classification_source === "rules" && x.page.classification_confidence < 0.5).map((x) => ({ entity_type: "page", entity_id: x.page.id, competitor_id: this.c.id, content_version: x.e.hash, analysis_type: "classify_page", analysis_version: v, priority: 4, reason: `Onzekere classificatie: ${x.page.page_type}` }));
     const gs = (await must(db.from("wi_change_groups").select("id,relevance").eq("run_id", this.runId).eq("competitor_id", this.c.id).eq("analysis_status", "pending"), "Te beoordelen wijzigingen")) as { id: string; relevance: string }[];
     rows.unshift(...gs.map((g) => ({ entity_type: "change_group", entity_id: g.id, competitor_id: this.c.id, content_version: "1", analysis_type: "assess_change", analysis_version: v, priority: g.relevance === "high" ? 1 : 3, reason: "Commerciële relevantie beoordelen" })));
     if (rows.length) await must(db.from("wi_analysis_queue").upsert(rows.slice(0, max), { onConflict: "entity_type,entity_id,analysis_type,content_version,analysis_version", ignoreDuplicates: true }), "Wachtrij vullen");

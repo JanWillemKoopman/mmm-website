@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Start een lokale teststapel. Gebruik: STACK_DIR=/pad POSTGREST=/pad/postgrest tests/stack/start.sh
+# Start een lokale teststapel. Gebruik: [WI_PORT_BASE=5544] STACK_DIR=/pad POSTGREST=/pad/postgrest tests/stack/start.sh
 set -euo pipefail
 : "${STACK_DIR:?}" "${POSTGREST:?}"; HERE="$(cd "$(dirname "$0")" && pwd)"; BIN="$(ls -d /usr/lib/postgresql/*/bin | tail -1)"
-export PG_PORT=55432 REST_PORT=55430 PORT=55431
+B="${WI_PORT_BASE:-5543}"; export PG_PORT=${B}2 REST_PORT=${B}0 PORT=${B}1
 as_pg() { if [ "$(id -u)" = 0 ]; then runuser -u postgres -- "$@"; else "$@"; fi; }
 mkdir -p "$STACK_DIR/files"
 if [ ! -d "$STACK_DIR/pg" ]; then
@@ -12,7 +12,7 @@ if [ ! -d "$STACK_DIR/pg" ]; then
   P=(psql -q -v ON_ERROR_STOP=1 -h "$STACK_DIR" -p $PG_PORT -U postgres); "${P[@]}" -c 'create database wi'
   "${P[@]}" -d wi -f "$HERE/bootstrap.sql"; for f in "$HERE"/../../supabase/migrations/*.sql; do "${P[@]}" -d wi -f "$f"; done
   node -e 'const c=require("crypto"),fs=require("fs"),r=()=>c.randomBytes(32).toString("hex"),d=process.env.STACK_DIR,s=r(),t="wi_collector_"+r(),a="wi_analyst_"+r(),p=r().slice(0,20),h=x=>c.createHash("sha256").update(x).digest("hex");
-    fs.writeFileSync(d+"/stack.env",`JWT_SECRET=${s}\nANON_KEY=sb_publishable_lokaal_${r().slice(0,12)}\nSUPABASE_URL=http://127.0.0.1:55431\nWI_COLLECTOR_TOKEN=${t}\nWI_ANALYST_TOKEN=${a}\nE2E_PASSWORD=${p}\n`);
+    fs.writeFileSync(d+"/stack.env",`JWT_SECRET=${s}\nANON_KEY=sb_publishable_lokaal_${r().slice(0,12)}\nSUPABASE_URL=http://127.0.0.1:${process.env.PORT}\nWI_COLLECTOR_TOKEN=${t}\nWI_ANALYST_TOKEN=${a}\nE2E_PASSWORD=${p}\n`);
     fs.writeFileSync(d+"/seed.sql",`insert into wi_access_tokens(name,role,token_hash) values (${"\x27lokaal\x27,\x27collector\x27"},\x27${h(t)}\x27),(\x27lokaal\x27,\x27analyst\x27,\x27${h(a)}\x27);
       with u as (insert into auth.users(email,password) values (\x27beheer@example.test\x27,\x27${h(p)}\x27),(\x27lezer@example.test\x27,\x27${h(p)}\x27),(\x27buiten@example.test\x27,\x27${h(p)}\x27) returning id,email) insert into wi_profiles(user_id,full_name,role) select id,\x27Testaccount\x27,case when email like \x27beheer%\x27 then \x27admin\x27 else \x27viewer\x27 end from u where email not like \x27buiten%\x27;`)'
   "${P[@]}" -d wi -f "$STACK_DIR/seed.sql"; rm "$STACK_DIR/seed.sql"

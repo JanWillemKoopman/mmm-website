@@ -8,6 +8,9 @@ import { home, page } from "../fixtures/pages";
 
 /** Volledige keten op de lokale teststapel met een nagespeelde website: ophalen, extractie, wijzigingsdetectie en opslag. */
 const slug = `test-${Date.now().toString(36)}`, base = "https://www.testbed.nl", DAY = 86400e3;
+/** Datums ten opzichte van vandaag, zodat de test elk seizoen blijft kloppen. */
+const plus = (n: number) => new Date(Date.now() + n * DAY), iso = (d: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(d), nl = (d: Date) => new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", day: "numeric", month: "long", year: "numeric" }).format(d);
+const END = [plus(5), plus(12)] as const, promo = (pct: number, end: Date) => page({ body: `<p>Tot ${pct}% korting op geselecteerde boxsprings. Deze actie is geldig tot en met ${nl(end)}.</p><p>Niet in combinatie met andere acties en alleen op nieuwe orders in onze winkels.</p><p>Vraag naar de voorwaarden bij een van onze medewerkers.</p>` });
 let db: Db, admin: ReturnType<typeof createClient<any>>, id: string, png: Buffer, png2: Buffer;
 const site = { home: home({ timer: "Nog 03:10:09" }), pages: {} as Record<string, { status: number; html: string }>, sitemap: true as boolean, sitemapUrls: [] as string[], limited: false, image: 1 };
 
@@ -49,24 +52,24 @@ describe("de keten van website tot database", () => {
     expect((await admin.from("wi_competitor_domains").insert({ competitor_id: id, domain: "www.testbed.nl" })).error).toBeNull();
     expect((await admin.from("wi_competitor_settings").insert({ competitor_id: id, homepage_url: `${base}/`, crawl: { delay_ms: 500, max_retries: 0 } })).error).toBeNull();
     site.sitemapUrls = ["/acties/wintersale", "/boxsprings", "/matrassen", "/advies/goed-slapen", "/blog/beter-slapen", "/geheim/x"];
-    site.pages = { "/acties/wintersale": { status: 200, html: page() }, ...Object.fromEntries(["/boxsprings", "/matrassen", "/advies/goed-slapen", "/blog/beter-slapen"].map((u) => [u, { status: 200, html: page({ title: u, h1: u.split("/").pop()!, body: `<p>Dit is een uitgebreide pagina over ${u} met voldoende tekst om bruikbaar te zijn.</p><p>We leggen hier rustig uit wat je kunt verwachten van ons aanbod.</p><p>Kom gerust langs in een van onze winkels.</p>` }) }])) };
+    site.pages = { "/acties/wintersale": { status: 200, html: promo(30, END[0]) }, ...Object.fromEntries(["/boxsprings", "/matrassen", "/advies/goed-slapen", "/blog/beter-slapen"].map((u) => [u, { status: 200, html: page({ title: u, h1: u.split("/").pop()!, body: `<p>Dit is een uitgebreide pagina over ${u} met voldoende tekst om bruikbaar te zijn.</p><p>We leggen hier rustig uit wat je kunt verwachten van ons aanbod.</p><p>Kom gerust langs in een van onze winkels.</p>` }) }])) };
   });
 
   it("maakt een baseline zonder nieuwe meldingen en respecteert robots.txt", async () => {
     expect((await go()).status).toBe("completed"); expect(await events()).toEqual([]);
     const pages = (await db.from("wi_pages").select("path,in_baseline").eq("competitor_id", id)).data!;
     expect(pages.every((p) => p.in_baseline)).toBe(true); expect(pages.some((p) => p.path.includes("geheim"))).toBe(false);
-    const c = (await db.from("wi_campaigns").select("*").eq("competitor_id", id)).data!; expect(c).toHaveLength(1); expect(c[0]).toMatchObject({ in_baseline: true, max_discount_percentage: 30, communicated_end: "2026-12-24", status: "active" });
+    const c = (await db.from("wi_campaigns").select("*").eq("competitor_id", id)).data!; expect(c).toHaveLength(1); expect(c[0]).toMatchObject({ in_baseline: true, max_discount_percentage: 30, communicated_end: iso(END[0]), status: "active" });
   });
   it("meldt niets als er niets verandert, ook niet bij een aftelklok", async () => { site.home = home({ timer: "Nog 02:11:09" }); await go(); site.home = home({ timer: "Nog 01:00:44" }); await go(); expect((await events()).filter((e) => e.main_event !== "countdown")).toEqual([]); });
   it("herkent 30 naar 40 procent, een verlenging en een nieuwe pagina", async () => {
     site.home = home({ hero: "Wintersale: tot 40% korting op boxsprings", timer: "Nog 00:30:00" }); site.image = 2;
-    site.pages["/acties/wintersale"]!.html = page({ body: "<p>Tot 40% korting op geselecteerde boxsprings. Deze actie is geldig van 1 t/m 31 december 2026.</p><p>Niet in combinatie met andere acties en alleen op nieuwe orders in onze winkels.</p><p>Vraag naar de voorwaarden bij een van onze medewerkers.</p>" });
+    site.pages["/acties/wintersale"]!.html = promo(40, END[1]);
     site.sitemapUrls.push("/acties/droomdagen"); site.pages["/acties/droomdagen"] = { status: 200, html: page({ title: "Droomdagen", h1: "Droomdagen", body: "<p>Tijdens de Droomdagen krijg je een gratis topper bij iedere boxspring.</p><p>Kom langs in een van onze winkels en vraag naar de voorwaarden van deze actie.</p><p>Deze actie is geldig op alle collecties.</p>" }) };
     const r = await go(); const ev = await events(), types = ev.flatMap((e) => e.event_types);
     expect(types).toContain("discount_increased"); expect(types).toContain("campaign_extended"); expect(types).toContain("page_discovered");
     expect(ev.find((e) => e.event_types.includes("discount_increased"))!.relevance).toBe("high");
-    const c = (await db.from("wi_campaigns").select("*").eq("competitor_id", id).eq("in_baseline", true)).data!; expect(c).toHaveLength(1); expect(c[0]).toMatchObject({ max_discount_percentage: 40, communicated_end: "2026-12-31", extension_count: 1 });
+    const c = (await db.from("wi_campaigns").select("*").eq("competitor_id", id).eq("in_baseline", true)).data!; expect(c).toHaveLength(1); expect(c[0]).toMatchObject({ max_discount_percentage: 40, communicated_end: iso(END[1]), extension_count: 1 });
     const v = (await db.from("wi_visual_comparisons").select("score,wi_pages!inner(competitor_id)").eq("wi_pages.competitor_id", id)).data!; expect(v.some((x) => x.score > 0.1)).toBe(true);
     const q = (await db.from("wi_analysis_queue").select("analysis_type").eq("competitor_id", id)).data!; expect(q.map((x) => x.analysis_type)).toContain("assess_change"); expect(r.status).toBe("completed");
   });
