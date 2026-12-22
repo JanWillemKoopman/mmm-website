@@ -15,13 +15,13 @@
     "test": "vitest run",
     "test:integration": "WI_INTEGRATION=1 vitest run",
     "test:e2e": "playwright test",
-    "collect": "tsx src/collector/cli.ts",
-    "intelligence:status": "tsx src/intelligence/cli.ts status",
-    "intelligence:queue": "tsx src/intelligence/cli.ts queue",
-    "intelligence:context": "tsx src/intelligence/cli.ts context",
-    "intelligence:validate": "tsx src/intelligence/cli.ts validate",
-    "intelligence:save": "tsx src/intelligence/cli.ts save",
-    "intelligence:report": "tsx src/intelligence/cli.ts report"
+    "collect": "NODE_USE_ENV_PROXY=1 tsx src/collector/cli.ts",
+    "intelligence:status": "NODE_USE_ENV_PROXY=1 tsx src/intelligence/cli.ts status",
+    "intelligence:queue": "NODE_USE_ENV_PROXY=1 tsx src/intelligence/cli.ts queue",
+    "intelligence:context": "NODE_USE_ENV_PROXY=1 tsx src/intelligence/cli.ts context",
+    "intelligence:validate": "NODE_USE_ENV_PROXY=1 tsx src/intelligence/cli.ts validate",
+    "intelligence:save": "NODE_USE_ENV_PROXY=1 tsx src/intelligence/cli.ts save",
+    "intelligence:report": "NODE_USE_ENV_PROXY=1 tsx src/intelligence/cli.ts report"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
@@ -59,5 +59,9 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "parse5": "8.1.1",
+    "css-what": "8.1.0"
   }
 }
