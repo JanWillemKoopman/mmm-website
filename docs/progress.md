@@ -1,6 +1,6 @@
 # Voortgang
 
-Bijgewerkt op 22 december 2026.
+Bijgewerkt op 23 december 2026.
 
 ## Klaar en gecontroleerd
 | Onderdeel | Bewijs |
@@ -12,20 +12,26 @@ Bijgewerkt op 22 december 2026.
 | Analyse van echte gegevens | Lokaal: classificaties, campagne, beoordeling en dagelijkse update opgeslagen en getoond |
 | Vijf skills en documentatie | Aanwezig |
 
+## In productie
+| Onderdeel | Bewijs |
+|---|---|
+| Database | Alle migraties uitgevoerd op 23 december. Functies, policies, views en kolommen zijn gelijk aan de lokaal geteste versie. Objecten van andere applicaties zijn niet gewijzigd |
+| Dashboard | Live op werktmijnmarketing.nl. Zonder login is alleen het inlogscherm bereikbaar en geven export en beelden een 401 |
+| Eerste beheerder | Aangemaakt. Inloggen met dat account is nog niet door de eigenaar bevestigd |
+
+`..._wi_security.sql` is in twee delen uitgevoerd, als `wi_security_roles` en `wi_security_analysis`. De tijdstempels in de migratiegeschiedenis van Supabase wijken daardoor af van de bestandsnamen.
+
 ## Nog niet in productie
 | Onderdeel | Stand | Nodig |
 |---|---|---|
-| Database | Alleen `..._wi_schema.sql` is uitgevoerd | Goedkeuring van de eigenaar voor de volgende migraties |
-| Dashboard op Vercel | Niet uitgerold | Eerst de database |
 | Metingen in GitHub Actions | Workflow staat klaar, nog nooit gedraaid | Standaardbranch en drie secrets, door de eigenaar |
-| Ingeplande analyses | Teksten staan klaar | Database en analistsleutel |
+| Ingeplande analyses | Teksten staan klaar | Eerste meting en analistsleutel |
+| Automatisch uitrollen | Productiebranch in Vercel is nog niet `Concurrenten`. Een push geeft alleen een preview | Instelling in Vercel, door de eigenaar |
 | Swiss Sense | Geblokkeerd met HTTP 403 | Toelating door de beheerder van de website |
 
-De volledige keten van website via GitHub Actions tot dashboard is dus nog niet in productie aangetoond.
+De database bevat nog geen metingen. De volledige keten van website via GitHub Actions tot dashboard is dus nog niet in productie aangetoond.
 
 ## Volgende stappen
-1. Resterende migraties uitvoeren en controleren dat andere applicaties niet zijn geraakt.
-2. Eerste beheerder en sleutels aanmaken.
-3. Uitrollen naar Vercel en inloggen testen.
-4. Eerste meting via GitHub Actions en de dekking controleren.
-5. Eerste echte analyse opslaan en de taken inplannen.
+1. Collectorsleutel maken in het dashboard, secrets zetten en `Concurrenten` standaardbranch maken.
+2. Websitemeting handmatig starten met `full` voor `beter-bed` en daarna `auping`. Dekking en beelden controleren.
+3. Eerste echte analyse opslaan en de taken inplannen volgens `docs/scheduled-prompts.md`.
