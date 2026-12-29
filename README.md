@@ -18,7 +18,7 @@ De grafiek zet jouw verdeling naast alles in ETF's, alles op deposito en een ban
 
 - Een jaarpercentage wordt omgerekend naar een maandpercentage met samengestelde rente.
 - Elke maand groeit eerst het bestaande geld. Daarna komt de inleg erbij.
-- Met inflatie aan staat elk bedrag in euro's van nu, ook de inleg.
+- Met inflatie aan staan de grafiek en de uitkomst in euro's van nu. Zelf ingelegd blijft het echte bedrag.
 - Belasting, kosten en schommelingen op de beurs tellen niet mee.
 
 De berekening staat in `rekenmodel.js`, het scherm in `dashboard.js`. Start de tests met `npm test`.

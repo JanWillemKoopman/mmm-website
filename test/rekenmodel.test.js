@@ -40,7 +40,13 @@ test('inflatie rekent het bedrag terug naar koopkracht van nu', () => {
 
 test('rente gelijk aan inflatie levert geen koopkracht op', () => {
   const r = bereken({ ...basis, metInflatie: true, renteDeposito: 2.5, deelEtf: 0, startEtf: 0 });
-  dicht(r.totaal[180], r.ingelegd[180]);
+  let koopkracht = 5000;
+  for (let m = 1; m <= 180; m++) koopkracht += 200 / Math.pow(1.025, m / 12);
+  dicht(r.totaal[180], koopkracht);
+});
+
+test('ingelegd is het echte bedrag, ook met inflatie aan', () => {
+  assert.equal(bereken({ ...basis, metInflatie: true }).ingelegd[180], 46000);
 });
 
 test('een bankrekening zonder rente verliest koopkracht door inflatie', () => {

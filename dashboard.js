@@ -175,15 +175,17 @@
   function alles() {
     const n = S.jaren * 12, start = S.startEtf + S.startDeposito, basis = { ...S, maanden: n };
     const mijn = bereken(basis), tot = mijn.totaal[n];
+    const bank = bereken({ ...basis, rendementEtf: 0, renteDeposito: 0 }).totaal, verschil = tot - bank[n];
     const lijnen = [{ naam: 'Jouw verdeling', kort: 'Jij', reeks: mijn.totaal, kleur: ORANJE, hoofd: true },
       { naam: "Alles in ETF's", kort: "ETF's", reeks: bereken({ ...basis, startEtf: start, startDeposito: 0, deelEtf: 100 }).totaal, kleur: '#39443f' },
       { naam: 'Alles op deposito', kort: 'Deposito', reeks: bereken({ ...basis, startEtf: 0, startDeposito: start, deelEtf: 0 }).totaal, kleur: '#7d8983' },
-      { naam: 'Bank zonder rente', kort: 'Bank', reeks: bereken({ ...basis, rendementEtf: 0, renteDeposito: 0 }).totaal, kleur: '#525d57', stippel: true }]
+      { naam: 'Bank zonder rente', kort: 'Bank', reeks: bank, kleur: '#525d57', stippel: true }]
       .filter((l) => l.hoofd || Math.abs(l.reeks[n] - tot) >= 1);
     $('kop-boven').textContent = `In ${datum(n)} heb je`;
     $('kop').textContent = eur(tot);
     $('kop-onder').textContent = S.metInflatie ? `in euro's van nu, ${eur(mijn.nominaal[n])} op de rekening` : 'op de rekening, zonder inflatie';
-    $('ingelegd').textContent = eur(mijn.ingelegd[n]); $('verdiend').textContent = eur(tot - mijn.ingelegd[n]);
+    $('ingelegd').textContent = eur(mijn.ingelegd[n]); $('verschil').textContent = eur(Math.abs(verschil));
+    $('verschil-naam').textContent = verschil < 0 ? 'Minder dan de bank' : 'Meer dan de bank';
     $('plak-tekst').textContent = `In ${datum(n)}`; $('plak-som').textContent = eur(tot);
     $('opnieuw').textContent = eerder ? 'Zet mijn bedragen terug' : 'Begin opnieuw';
     tekenVelden(); tekenKlok(); tekenGrafiek(lijnen);

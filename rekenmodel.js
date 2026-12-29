@@ -5,7 +5,8 @@
    - In elke volgende maand groeit eerst het bestaande geld, daarna komt de inleg erbij.
    - Jaarpercentages worden omgerekend naar een maandpercentage met samengestelde rente,
      zodat twaalf maanden samen precies het opgegeven jaarpercentage zijn.
-   - Met inflatie aan staat elk bedrag in koopkracht van deze maand. */
+   - Met inflatie aan staat totaal in koopkracht van deze maand. nominaal en ingelegd
+     blijven de echte bedragen. */
 (function (root) {
   const perMaand = (jaarPct) => Math.pow(1 + Math.max(jaarPct, -99) / 100, 1 / 12) - 1;
 
@@ -20,7 +21,7 @@
       const prijs = Math.pow(1 + gInf, m);
       etf = etf * (1 + gEtf) + p.inleg * deel;
       dep = dep * (1 + gDep) + p.inleg * (1 - deel);
-      ingelegd += p.inleg / prijs;
+      ingelegd += p.inleg;
       r.nominaal.push(etf + dep);
       r.totaal.push((etf + dep) / prijs);
       r.ingelegd.push(ingelegd);
