@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "description": "Eenvoudig dashboard voor spaargeld in ETF's en op deposito",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "motion": "esbuild motion.bron.js --bundle --minify --format=iife --global-name=Motion --define:process.env.NODE_ENV='\"production\"' --banner:js='/*! Motion 15.0.3, https://motion.dev, MIT License, Copyright (c) 2024 Motion B.V.\n   Alleen de onderdelen die deze pagina gebruikt. Opnieuw maken met npm run motion. */' --outfile=motion.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "motion-dom": "15.0.3"
   }
 }

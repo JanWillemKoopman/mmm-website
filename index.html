@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spaarplan</title>
-<meta name="claude:search" content="Eenvoudige rekenhulp in het Nederlands voor spaargeld in ETF's en op een deposito. Je stelt startbedragen, twee bedragen voor de inleg per maand, verdeling, rendement, rente, inflatie en looptijd in en ziet per maand hoe het groeit en wat het verschil is. Zachte saliekleurige widgets met een oranje accent, schuifbalken, een lijngrafiek en twee tabellen. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
+<meta name="claude:search" content="Eenvoudige rekenhulp in het Nederlands voor spaargeld in ETF's en op een deposito. Je stelt startbedragen, twee bedragen voor de inleg per maand, verdeling, rendement, rente, inflatie en looptijd in en ziet per maand hoe het groeit en wat het verschil is. Zachte saliekleurige widgets met een oranje accent, schuifbalken, een vloeiend meebewegende lijngrafiek en twee tabellen. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
@@ -16,12 +16,12 @@
     <div class="uitkomst">
       <p class="stil" id="kop-boven"></p>
       <h1 id="kop">Spaarplan</h1>
-      <p class="stil" id="kop-onder"></p>
+      <p class="stil" id="kop-onder"><span class="met">in euro's van nu, </span><span id="rekening"></span><span class="met"> op de rekening</span><span class="zonder">op de rekening, zonder inflatie</span></p>
     </div>
     <div class="looptijd">
       <div class="regel"><label for="jaren">Looptijd</label><span class="stil" id="jaren-tot"></span></div>
-      <output id="jaren-uit" for="jaren"></output>
-      <input id="jaren" type="range" min="1" max="30" step="1">
+      <p class="jaren" id="jaren-uit"></p>
+      <div class="schuif"><input id="jaren" type="range" min="1" max="30" step="1"></div>
       <div class="regel stil"><span>1 jaar</span><span>30 jaar</span></div>
     </div>
     <dl class="put som">
@@ -34,8 +34,10 @@
   <section class="paneel grafiekvak" aria-labelledby="h-grafiek">
     <h2 id="h-grafiek">Groei per maand</h2>
     <div class="put doek">
-      <svg id="grafiek" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
-      <div class="tip" id="tip" hidden></div>
+      <div class="vlak">
+        <svg id="grafiek" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
+        <div class="tip" id="tip" aria-hidden="true"></div>
+      </div>
     </div>
     <div class="tabellen">
       <div>
@@ -85,13 +87,18 @@
 
   <footer>
     <p class="stil">Rekenvoorbeeld zonder belasting en kosten. Op een deposito kun je meestal niet elke maand bijstorten. Wat je invult blijft in deze browser.</p>
-    <button id="opnieuw" class="pil" type="button">Begin opnieuw</button>
+    <button id="opnieuw" class="pil" type="button"><span>Begin opnieuw</span><span>Zet mijn bedragen terug</span></button>
   </footer>
 </main>
 
-<div id="plak" class="plak" aria-hidden="true" hidden></div>
+<div id="plak" class="plak" aria-hidden="true"><span><span id="plak-n1"></span><b id="plak-1"></b></span><span><span id="plak-n2"></span><b id="plak-2"></b></span></div>
+<p id="melding" class="lees" role="status"></p>
 
+<script src="motion.js"></script>
 <script src="rekenmodel.js"></script>
+<script src="beweging.js"></script>
+<script src="schuif.js"></script>
+<script src="grafiek.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

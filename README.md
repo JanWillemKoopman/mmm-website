@@ -21,6 +21,21 @@ De grafiek zet jouw verdeling naast alles in ETF's, alles op deposito en een ban
 - Met inflatie aan staan de grafiek en de uitkomst in euro's van nu. Zelf ingelegd blijft het echte bedrag.
 - Belasting, kosten en schommelingen op de beurs tellen niet mee.
 
-De berekening staat in `rekenmodel.js`, het scherm in `dashboard.js`. Start de tests met `npm test`.
+## Hoe het beweegt
+
+Elke instelling heeft één veer. Bij elk beeldje rekent `rekenmodel.js` met de stand van die veren alles opnieuw door. Bedragen, lijnen, assen en tabellen horen daardoor altijd bij elkaar. Staat alles stil, dan is de getoonde uitkomst exact de berekende uitkomst en draait er niets meer.
+
+| Bestand | Taak |
+|---|---|
+| `rekenmodel.js` | De berekening, zonder scherm |
+| `beweging.js` | Alle veren op één plek, de klok en de bewegende getallen |
+| `schuif.js` | Schuifbalken en de schakelaar |
+| `grafiek.js` | Lijnen, assen, namen en het venster met bedragen |
+| `dashboard.js` | Verbindt instellingen, berekening en scherm |
+| `motion.js` | De gebruikte onderdelen van [Motion](https://motion.dev), al gebundeld |
+
+De snelheid van een beweging pas je aan in `VEER` bovenin `beweging.js`. Wie op zijn apparaat minder beweging heeft ingesteld ziet elke wijziging direct.
+
+Start de tests met `npm test`. Een nieuwe versie van Motion bundel je met `npm install` en `npm run motion`. Voor gewoon gebruik is dat niet nodig.
 
 Wat je invult blijft in je eigen browser. Zet geen echte bedragen in de code, want deze repository is openbaar.
