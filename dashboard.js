@@ -127,7 +127,7 @@
       const st = [1, 2, 3, 5, 10].find((j) => j * 12 * perM >= 48) || 10;
       for (let j = Math.ceil(Math.ceil(BEGIN / 12) / st) * st; j * 12 - BEGIN <= n; j += st) { const px = P(x(j * 12 - BEGIN)); s += `<line x1="${px}" x2="${px}" y1="${B}" y2="${B + 5}" stroke="#8b9690"/><text x="${px}" y="${B + 23}" text-anchor="middle">${j}</text>`; }
     }
-    for (const l of [...lijnen].reverse()) s += `<path d="M${l.reeks.map((v, k) => P(x(k)) + ' ' + P(y(v))).join('L')}" fill="none" stroke="${l.kleur}" stroke-width="${l.hoofd ? 4 : 2}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P(x(n))}" cy="${P(y(l.reeks[n]))}" r="${l.hoofd ? 7 : 5}" fill="${l.kleur}" stroke="${RAND}" stroke-width="2"/>`;
+    for (const l of [...lijnen].reverse()) s += `<path d="M${l.reeks.map((v, k) => P(x(k)) + ' ' + P(y(v))).join('L')}" fill="none" stroke="${l.kleur}" stroke-width="${l.hoofd ? 4 : 2}"${l.stippel ? ' stroke-dasharray="2 6"' : ''} stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P(x(n))}" cy="${P(y(l.reeks[n]))}" r="${l.hoofd ? 7 : 5}" fill="${l.kleur}" stroke="${RAND}" stroke-width="2"/>`;
     /* namen aan het einde van elke lijn, uit elkaar geschoven als ze te dicht op elkaar staan */
     const ends = lijnen.map((l) => ({ l, y: y(l.reeks[n]) })).sort((a, b) => a.y - b.y), gat = smal ? 36 : 42;
     ends.forEach((e, i) => { e.ly = Math.max(e.y, i ? ends[i - 1].ly + gat : T + 14); });
@@ -148,7 +148,7 @@
     k = wijst = klem(k, 0, G.n);
     const px = G.x(k);
     svg.lastElementChild.innerHTML = `<line x1="${px}" x2="${px}" y1="${G.T}" y2="${G.B}" stroke="${INKT}"/>` + G.lijnen.map((l) => `<circle cx="${px}" cy="${G.y(l.reeks[k])}" r="5" fill="${l.kleur}" stroke="${RAND}" stroke-width="2"/>`).join('');
-    tip.innerHTML = `<b>${datum(k)}</b><div>${G.lijnen.map((l) => `<span style="--c:${l.kleur}"></span><b>${eur(l.reeks[k])}</b><i>${l.naam}</i>`).join('')}</div>`;
+    tip.innerHTML = `<b>${datum(k)}</b><div>${G.lijnen.map((l) => `<span${l.stippel ? ' class="stippel"' : ''} style="--c:${l.kleur}"></span><b>${eur(l.reeks[k])}</b><i>${l.naam}</i>`).join('')}</div>`;
     tip.hidden = false;
     /* Het venster komt waar het de lijnen niet afdekt. Op een telefoon is dat onder de grafiek. */
     const vak = svg.parentNode, rv = vak.getBoundingClientRect(), rs = svg.getBoundingClientRect(), b = tip.offsetWidth, h = tip.offsetHeight;
@@ -177,7 +177,8 @@
     const mijn = bereken(basis), tot = mijn.totaal[n];
     const lijnen = [{ naam: 'Jouw verdeling', kort: 'Jij', reeks: mijn.totaal, kleur: ORANJE, hoofd: true },
       { naam: "Alles in ETF's", kort: "ETF's", reeks: bereken({ ...basis, startEtf: start, startDeposito: 0, deelEtf: 100 }).totaal, kleur: '#39443f' },
-      { naam: 'Alles op deposito', kort: 'Deposito', reeks: bereken({ ...basis, startEtf: 0, startDeposito: start, deelEtf: 0 }).totaal, kleur: '#7d8983' }]
+      { naam: 'Alles op deposito', kort: 'Deposito', reeks: bereken({ ...basis, startEtf: 0, startDeposito: start, deelEtf: 0 }).totaal, kleur: '#7d8983' },
+      { naam: 'Bank zonder rente', kort: 'Bank', reeks: bereken({ ...basis, rendementEtf: 0, renteDeposito: 0 }).totaal, kleur: '#525d57', stippel: true }]
       .filter((l) => l.hoofd || Math.abs(l.reeks[n] - tot) >= 1);
     $('kop-boven').textContent = `In ${datum(n)} heb je`;
     $('kop').textContent = eur(tot);

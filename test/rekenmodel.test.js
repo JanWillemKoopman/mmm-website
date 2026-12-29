@@ -42,3 +42,9 @@ test('rente gelijk aan inflatie levert geen koopkracht op', () => {
   const r = bereken({ ...basis, metInflatie: true, renteDeposito: 2.5, deelEtf: 0, startEtf: 0 });
   dicht(r.totaal[180], r.ingelegd[180]);
 });
+
+test('een bankrekening zonder rente verliest koopkracht door inflatie', () => {
+  const r = bereken({ ...basis, metInflatie: true, rendementEtf: 0, renteDeposito: 0 });
+  dicht(r.nominaal[180], 46000);
+  dicht(r.totaal[180], 46000 / Math.pow(1.025, 15));
+});

@@ -47,6 +47,7 @@ button,input{font:inherit;color:inherit}
 .tip div b{font-variant-numeric:tabular-nums;text-align:right}
 .tip i{font-style:normal;color:var(--stil)}
 .tip span{height:4px;border-radius:2px;background:var(--c)}
+.tip .stippel{border-radius:0;background:radial-gradient(circle,var(--c) 0 1.6px,transparent 2px) 0/6.6px 4px}
 
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:inherit}
 fieldset{border:0;margin:0}
