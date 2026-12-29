@@ -1,0 +1,9 @@
+{
+  "name": "spaarplan-kinderen",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Interactief dashboard om spaarscenario's voor kinderen te vergelijken",
+  "scripts": {
+    "test": "node --test"
+  }
+}
