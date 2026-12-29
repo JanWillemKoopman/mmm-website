@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spaarplan</title>
-<meta name="claude:search" content="Eenvoudige rekenhulp in het Nederlands voor spaargeld in ETF's en op een deposito. Je stelt startbedragen, inleg per maand, verdeling, rendement, rente, inflatie en looptijd in en ziet per maand hoe het groeit. Zachte saliekleurige widgets met een oranje accent, een draaiknop en een lijngrafiek. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
+<meta name="claude:search" content="Eenvoudige rekenhulp in het Nederlands voor spaargeld in ETF's en op een deposito. Je stelt startbedragen, twee bedragen voor de inleg per maand, verdeling, rendement, rente, inflatie en looptijd in en ziet per maand hoe het groeit en wat het verschil is. Zachte saliekleurige widgets met een oranje accent, schuifbalken, een lijngrafiek en twee tabellen. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
@@ -13,14 +13,22 @@
 <body>
 <main>
   <section class="paneel held" aria-labelledby="kop">
-    <p class="stil" id="kop-boven"></p>
-    <h1 id="kop">Spaarplan</h1>
-    <p class="stil" id="kop-onder"></p>
-    <svg id="klok" viewBox="0 0 260 260" role="slider" tabindex="0" aria-label="Looptijd in jaren" aria-valuemin="1" aria-valuemax="30"></svg>
-    <div class="put som">
-      <div><small>Zelf ingelegd</small><b id="ingelegd"></b></div>
-      <div><small id="verschil-naam">Meer dan de bank</small><b id="verschil"></b></div>
+    <div class="uitkomst">
+      <p class="stil" id="kop-boven"></p>
+      <h1 id="kop">Spaarplan</h1>
+      <p class="stil" id="kop-onder"></p>
     </div>
+    <div class="looptijd">
+      <div class="regel"><label for="jaren">Looptijd</label><span class="stil" id="jaren-tot"></span></div>
+      <output id="jaren-uit" for="jaren"></output>
+      <input id="jaren" type="range" min="1" max="30" step="1">
+      <div class="regel stil"><span>1 jaar</span><span>30 jaar</span></div>
+    </div>
+    <dl class="put som">
+      <div><dt>Zelf ingelegd</dt><dd id="ingelegd"></dd></div>
+      <div><dt id="verschil-naam">Meer dan de bank</dt><dd id="verschil"></dd></div>
+      <div><dt id="extra-naam"></dt><dd id="extra"></dd></div>
+    </dl>
   </section>
 
   <section class="paneel grafiekvak" aria-labelledby="h-grafiek">
@@ -29,16 +37,35 @@
       <svg id="grafiek" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
       <div class="tip" id="tip" hidden></div>
     </div>
-    <div class="tabelkop"><h2 id="h-tabel">Verschil met de bank zonder rente</h2><p class="stil" id="tabel-uitleg"></p></div>
-    <div class="tabel">
-      <table aria-labelledby="h-tabel">
-        <thead><tr><th scope="col">Scenario</th><th scope="col">Bedrag</th><th scope="col">Verschil</th><th scope="col">In %</th></tr></thead>
-        <tbody id="rijen"></tbody>
-      </table>
+    <div class="tabellen">
+      <div>
+        <h2 id="h-bank">Verschil met de bank zonder rente</h2>
+        <p class="stil" id="uitleg-bank"></p>
+        <div class="tabel"><table aria-labelledby="h-bank">
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Bedrag</th><th scope="col">Verschil</th><th scope="col">In %</th></tr></thead>
+          <tbody id="rijen-bank"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h2 id="h-inleg"></h2>
+        <p class="stil" id="uitleg-inleg"></p>
+        <div class="tabel"><table aria-labelledby="h-inleg">
+          <thead><tr><th scope="col">Scenario</th><th scope="col" id="kol-1"></th><th scope="col" id="kol-2"></th><th scope="col">Verschil</th></tr></thead>
+          <tbody id="rijen-inleg"></tbody>
+        </table></div>
+      </div>
     </div>
   </section>
 
   <form id="invoer" autocomplete="off" aria-label="Instellingen">
+    <fieldset class="paneel inleg">
+      <legend>Inleg per maand</legend>
+      <div class="drie">
+        <div data-veld="inleg"></div>
+        <div data-veld="inleg2"></div>
+        <div data-veld="deelEtf"></div>
+      </div>
+    </fieldset>
     <fieldset class="paneel">
       <legend>ETF's</legend>
       <div data-veld="startEtf"></div>
@@ -49,12 +76,7 @@
       <div data-veld="startDeposito"></div>
       <div data-veld="renteDeposito"></div>
     </fieldset>
-    <fieldset class="paneel">
-      <legend>Inleg per maand</legend>
-      <div data-veld="inleg"></div>
-      <div data-veld="deelEtf"></div>
-    </fieldset>
-    <fieldset class="paneel">
+    <fieldset class="paneel inflatie">
       <legend>Inflatie</legend>
       <label class="schakel"><span id="inflatie-stand"></span><input id="metInflatie" type="checkbox"><i></i></label>
       <div data-veld="inflatie"></div>
@@ -67,7 +89,7 @@
   </footer>
 </main>
 
-<div id="plak" class="plak" aria-hidden="true" hidden><span id="plak-tekst"></span><b id="plak-som"></b></div>
+<div id="plak" class="plak" aria-hidden="true" hidden></div>
 
 <script src="rekenmodel.js"></script>
 <script src="dashboard.js"></script>

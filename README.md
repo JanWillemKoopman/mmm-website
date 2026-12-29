@@ -8,11 +8,11 @@ Open `index.html` in een browser. Er is geen installatie en geen server nodig.
 
 - Startbedrag voor ETF's en voor deposito, vanaf deze maand
 - Rendement op ETF's en rente op deposito per jaar
-- Inleg per maand en het deel daarvan dat naar ETF's gaat
+- Twee bedragen voor de inleg per maand en het deel daarvan dat naar ETF's gaat
 - Inflatie, aan of uit
-- Looptijd van 1 tot 30 jaar met de draaiknop
+- Looptijd van 1 tot 30 jaar
 
-De grafiek zet jouw verdeling naast alles in ETF's, alles op deposito en een bankrekening zonder rente. De tabel eronder toont per scenario het verschil met die bankrekening in euro's en in procenten.
+De grafiek zet jouw verdeling naast alles in ETF's, alles op deposito en een bankrekening zonder rente. Een extra lijn toont jouw verdeling met het tweede bedrag. Onder de grafiek staan twee tabellen. De ene toont per scenario het verschil met die bankrekening in euro's en in procenten, de andere het verschil tussen de twee bedragen.
 
 ## Hoe het rekent
 

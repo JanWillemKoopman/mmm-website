@@ -13,7 +13,8 @@
   const eur = (v) => fE.format(Math.round(v) || 0);
   const plus = (v, t) => (Math.round(v * 10) > 0 ? '+' : Math.round(v * 10) < 0 ? '−' : '') + t;
   const verschilEur = (v) => { v = Math.round(v); return plus(v, eur(Math.abs(v))); };
-  const verschilPct = (v) => plus(v, fD.format(Math.abs(v)) + '%');
+  const verschilPct = (v) => (Math.round(v * 10) ? plus(v, fD.format(Math.abs(v)) + '%') : '0%');
+  const eurInleg = (v) => (Number.isInteger(v) ? eur(v) : '€\u00a0' + v.toFixed(2).replace('.', ','));
   const nu = new Date(), BEGIN = nu.getFullYear() * 12 + nu.getMonth();
   const datum = (k) => MND[(BEGIN + k) % 12] + ' ' + Math.floor((BEGIN + k) / 12);
 
@@ -22,7 +23,8 @@
     rendementEtf: { lab: 'Rendement', tot: 12, stap: 0.1, std: 6, min: -50, max: 50 },
     startDeposito: { lab: 'Startbedrag', euro: 1, tot: 100000, stap: 500, std: 5000 },
     renteDeposito: { lab: 'Rente', tot: 12, stap: 0.1, std: 3.5, min: -20, max: 50 },
-    inleg: { lab: 'Bedrag', euro: 1, tot: 1500, stap: 10, std: 50 },
+    inleg: { lab: 'Eerste bedrag', euro: 1, tot: 1000, stap: 10, std: 50 },
+    inleg2: { lab: 'Tweede bedrag', euro: 1, tot: 1000, stap: 10, std: 100 },
     deelEtf: { lab: "Naar ETF's", tot: 100, stap: 5, std: 75, max: 100 },
     inflatie: { lab: 'Gemiddeld', tot: 12, stap: 0.1, std: 2.5, min: -20, max: 50 },
   };
@@ -39,6 +41,7 @@
     /* Wie de vorige standaard van 200 euro en 50% nooit heeft aangepast krijgt de nieuwe. */
     if (d && d.versie !== 3 && d.inleg === 200 && d.deelEtf === 50) d = { ...d, inleg: undefined, deelEtf: undefined };
     for (const n in VELD) if (Number.isFinite(d?.[n])) uit[n] = grens(n, d[n]);
+    if (!Number.isFinite(d?.inleg2) && uit.inleg && uit.inleg !== VELD.inleg.std) uit.inleg2 = grens('inleg2', uit.inleg * 2);
     if (Number.isFinite(d?.jaren)) uit.jaren = klem(Math.round(d.jaren), 1, 30);
     if (typeof d?.metInflatie === 'boolean') uit.metInflatie = d.metInflatie;
     return uit;
@@ -82,34 +85,13 @@
     document.querySelector('[data-veld=inflatie]').classList.toggle('uit', !S.metInflatie);
   }
 
-  /* draaiknop, een rondje is dertig jaar */
-  const klok = $('klok'), KR = 100;
-  const ring = (g, r) => [130 + r * Math.sin((g * Math.PI) / 180), 130 - r * Math.cos((g * Math.PI) / 180)].map((v) => v.toFixed(2));
-  klok.innerHTML = `<defs><linearGradient id="kv" x2="0" y2="1"><stop stop-color="#ff965f"/><stop offset="1" stop-color="#f66a2e"/></linearGradient></defs>
-    <circle cx="130" cy="130" r="${KR}" fill="none" stroke="#cdd4cf" stroke-width="8"/>
-    ${[0, 90, 180, 270].map((g) => { const [a, b] = ring(g, 91), [c, d] = ring(g, 109); return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${INKT}" stroke-width="1.5"/>`; }).join('')}
-    <path id="k-boog" fill="none" stroke="url(#kv)" stroke-width="8" stroke-linecap="round"/>
-    <circle class="greep" cx="130" cy="130" r="${KR}" fill="none" stroke="transparent" stroke-width="54" pointer-events="stroke"/>
-    <circle class="greep" id="k-knop" r="13" fill="${ORANJE}" stroke="#e6ebe7" stroke-width="5"/>
-    <text x="130" y="137" font-size="42" font-weight="500" letter-spacing="-1.5" id="k-jaar"></text><text x="130" y="161" font-size="15" style="fill:#525d57" id="k-tot"></text>`;
-  function tekenKlok() {
-    const g = S.jaren * 12, [a, b] = ring(g, KR);
-    $('k-boog').setAttribute('d', g >= 360 ? `M130 30A100 100 0 1 1 129.99 30` : `M130 30A100 100 0 ${g > 180 ? 1 : 0} 1 ${a} ${b}`);
-    $('k-knop').setAttribute('cx', a); $('k-knop').setAttribute('cy', b);
-    $('k-jaar').textContent = S.jaren + ' jaar'; $('k-tot').textContent = 'tot ' + Math.floor((BEGIN + g) / 12);
-    klok.setAttribute('aria-valuenow', S.jaren); klok.setAttribute('aria-valuetext', `${S.jaren} jaar, tot ${datum(g)}`);
+  $('jaren').addEventListener('input', (e) => wijzig({ jaren: +e.target.value }));
+  function tekenLooptijd() {
+    const n = S.jaren * 12, balk = $('jaren');
+    balk.value = S.jaren; balk.style.setProperty('--p', ((S.jaren - 1) / 29) * 100 + '%');
+    balk.setAttribute('aria-valuetext', `${S.jaren} jaar, tot ${datum(n)}`);
+    $('jaren-uit').textContent = S.jaren + ' jaar'; $('jaren-tot').textContent = 'tot ' + datum(n);
   }
-  const zetJaren = (j) => { j = klem(Math.round(j), 1, 30); if (j !== S.jaren) wijzig({ jaren: j }); };
-  let sleep = false;
-  const vanMuis = (e) => { const r = klok.getBoundingClientRect(), g = (Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 6) / Math.PI * 2.5; return g < 0 ? g + 30 : g; };
-  klok.addEventListener('pointerdown', (e) => { if (!e.target.classList.contains('greep')) return; sleep = true; klok.setPointerCapture(e.pointerId); klok.focus({ preventScroll: true }); zetJaren(vanMuis(e) < 0.5 ? 30 : vanMuis(e)); });
-  /* Voorbij de top mag de knop niet doorspringen van dertig jaar naar een jaar. */
-  klok.addEventListener('pointermove', (e) => { if (!sleep) return; const j = vanMuis(e); zetJaren(Math.abs(j - S.jaren) > 15 ? (S.jaren > 15 ? 30 : 1) : j); });
-  for (const t of ['pointerup', 'pointercancel']) klok.addEventListener(t, () => { sleep = false; });
-  klok.addEventListener('keydown', (e) => {
-    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5, Home: -30, End: 30 }[e.key];
-    if (d) { e.preventDefault(); zetJaren(S.jaren + d); }
-  });
 
   /* grafiek met een punt per maand */
   const svg = $('grafiek'), tip = $('tip');
@@ -121,10 +103,10 @@
   }
   function tekenGrafiek(lijnen) {
     const W = svg.clientWidth; if (!W) return;
-    const smal = W < 560, n = S.jaren * 12, P = (v) => v.toFixed(1), h = smal ? 270 : 264;
+    const smal = W < 560, n = S.jaren * 12, P = (v) => v.toFixed(1), h = smal ? 270 : 320;
     const ts = stappen(Math.max(1, ...lijnen.map((l) => Math.max(...l.reeks))), smal ? 4 : 5), hi = ts.at(-1);
     const as = (v) => (smal ? fG.format(v) : eur(v));
-    const L = Math.max(...ts.map((t) => as(t).length)) * 8 + 14, R = smal ? 84 : 150, T = 14, B = T + h;
+    const L = Math.max(...ts.map((t) => as(t).length)) * 8 + 14, R = smal ? 84 : 212, T = 14, B = T + h;
     const x = (k) => L + (k / n) * (W - L - R), y = (v) => B - (v / hi) * h;
     let s = ts.map((t) => `<line x1="${L}" x2="${W - R}" y1="${P(y(t))}" y2="${P(y(t))}" stroke="#c2cbc5"/><text class="as" x="${L - 8}" y="${P(y(t) + 5)}" text-anchor="end">${as(t)}</text>`).join('');
     const perM = (W - L - R) / n;
@@ -133,7 +115,7 @@
       const st = [1, 2, 3, 5, 10].find((j) => j * 12 * perM >= 48) || 10;
       for (let j = Math.ceil(Math.ceil(BEGIN / 12) / st) * st; j * 12 - BEGIN <= n; j += st) { const px = P(x(j * 12 - BEGIN)); s += `<line x1="${px}" x2="${px}" y1="${B}" y2="${B + 5}" stroke="#8b9690"/><text x="${px}" y="${B + 23}" text-anchor="middle">${j}</text>`; }
     }
-    for (const l of [...lijnen].reverse()) s += `<path d="M${l.reeks.map((v, k) => P(x(k)) + ' ' + P(y(v))).join('L')}" fill="none" stroke="${l.kleur}" stroke-width="${l.hoofd ? 4 : 2}"${l.stippel ? ' stroke-dasharray="2 6"' : ''} stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P(x(n))}" cy="${P(y(l.reeks[n]))}" r="${l.hoofd ? 7 : 5}" fill="${l.kleur}" stroke="${RAND}" stroke-width="2"/>`;
+    for (const l of [...lijnen].reverse()) s += `<path d="M${l.reeks.map((v, k) => P(x(k)) + ' ' + P(y(v))).join('L')}" fill="none" stroke="${l.kleur}" stroke-width="${l.hoofd ? 4 : 2}"${l.soort ? ` stroke-dasharray="${l.soort === 'stippel' ? '2 6' : '9 7'}"` : ''} stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P(x(n))}" cy="${P(y(l.reeks[n]))}" r="${l.hoofd ? 7 : 5}" fill="${l.kleur}" stroke="${RAND}" stroke-width="2"/>`;
     /* namen aan het einde van elke lijn, uit elkaar geschoven als ze te dicht op elkaar staan */
     const ends = lijnen.map((l) => ({ l, y: y(l.reeks[n]) })).sort((a, b) => a.y - b.y), gat = smal ? 36 : 42;
     ends.forEach((e, i) => { e.ly = Math.max(e.y, i ? ends[i - 1].ly + gat : T + 14); });
@@ -154,7 +136,7 @@
     k = wijst = klem(k, 0, G.n);
     const px = G.x(k);
     svg.lastElementChild.innerHTML = `<line x1="${px}" x2="${px}" y1="${G.T}" y2="${G.B}" stroke="${INKT}"/>` + G.lijnen.map((l) => `<circle cx="${px}" cy="${G.y(l.reeks[k])}" r="5" fill="${l.kleur}" stroke="${RAND}" stroke-width="2"/>`).join('');
-    tip.innerHTML = `<b>${datum(k)}</b><div>${G.lijnen.map((l) => `<span${l.stippel ? ' class="stippel"' : ''} style="--c:${l.kleur}"></span><b>${eur(l.reeks[k])}</b><i>${l.naam}</i>`).join('')}</div>`;
+    tip.innerHTML = `<b>${datum(k)}</b><div>${G.lijnen.map((l) => `<span class="${l.soort || ''}" style="--c:${l.kleur}"></span><b>${eur(l.reeks[k])}</b><i>${l.naam}</i>`).join('')}</div>`;
     tip.hidden = false;
     /* Het venster komt waar het de lijnen niet afdekt. Op een telefoon is dat onder de grafiek. */
     const vak = svg.parentNode, rv = vak.getBoundingClientRect(), rs = svg.getBoundingClientRect(), b = tip.offsetWidth, h = tip.offsetHeight;
@@ -180,27 +162,37 @@
   /* alles tekenen */
   function alles() {
     const n = S.jaren * 12, start = S.startEtf + S.startDeposito, basis = { ...S, maanden: n };
+    const etf = { startEtf: start, startDeposito: 0, deelEtf: 100 }, dep = { startEtf: 0, startDeposito: start, deelEtf: 0 }, geen = { rendementEtf: 0, renteDeposito: 0 };
+    const een = `${eurInleg(S.inleg)}`, twee = `${eurInleg(S.inleg2)}`;
     const mijn = bereken(basis), tot = mijn.totaal[n];
-    const bank = bereken({ ...basis, rendementEtf: 0, renteDeposito: 0 }).totaal, verschil = tot - bank[n];
-    const reeksen = [{ naam: 'Jouw verdeling', kort: 'Jij', reeks: mijn.totaal, kleur: ORANJE, hoofd: true },
-      { naam: "Alles in ETF's", kort: "ETF's", reeks: bereken({ ...basis, startEtf: start, startDeposito: 0, deelEtf: 100 }).totaal, kleur: '#39443f' },
-      { naam: 'Alles op deposito', kort: 'Deposito', reeks: bereken({ ...basis, startEtf: 0, startDeposito: start, deelEtf: 0 }).totaal, kleur: '#7d8983' },
-      { naam: 'Bank zonder rente', kort: 'Bank', reeks: bank, kleur: '#525d57', stippel: true }];
-    const lijnen = reeksen.filter((l) => l.hoofd || Math.abs(l.reeks[n] - tot) >= 1);
-    $('tabel-uitleg').textContent = `In ${datum(n)}` + (S.metInflatie ? ", in euro's van nu" : '');
-    $('rijen').innerHTML = reeksen.map((l) => {
-      const v = l.reeks[n], d = v - bank[n];
-      return `<tr${l.hoofd ? ' class="mijn"' : ''}><th scope="row"><span class="streep${l.stippel ? ' stippel' : ''}" style="--c:${l.kleur}"></span>${l.naam}</th><td>${eur(v)}</td>`
-        + (l.reeks === bank ? '<td>€ 0</td><td>0%</td></tr>' : `<td>${verschilEur(d)}</td><td>${bank[n] ? verschilPct((d / bank[n]) * 100) : '0%'}</td></tr>`);
-    }).join('');
-    $('kop-boven').textContent = `In ${datum(n)} heb je`;
+    const reeksen = [{ naam: 'Jouw verdeling', kort: 'Jij', extra: {}, kleur: ORANJE, hoofd: true },
+      { naam: "Alles in ETF's", kort: "ETF's", extra: etf, kleur: '#39443f' },
+      { naam: 'Alles op deposito', kort: 'Deposito', extra: dep, kleur: '#7d8983' },
+      { naam: 'Bank zonder rente', kort: 'Bank', extra: geen, kleur: '#525d57', soort: 'stippel' }]
+      .map((l) => ({ ...l, reeks: bereken({ ...basis, ...l.extra }).totaal, reeks2: bereken({ ...basis, ...l.extra, inleg: S.inleg2 }).totaal }));
+    const bank = reeksen[3].reeks[n], verschil = tot - bank, extra = reeksen[0].reeks2[n] - tot;
+    const tweede = { naam: `Jouw verdeling met ${twee}`, kort: 'Met ' + fG.format(S.inleg2), reeks: reeksen[0].reeks2, kleur: ORANJE, soort: 'streepjes' };
+    /* Een lijn die precies op de jouwe ligt voegt niets toe. */
+    const lijnen = [reeksen[0], tweede, ...reeksen.slice(1)].filter((l) => l.hoofd || Math.abs(l.reeks[n] - tot) >= 1);
+
+    $('kop-boven').textContent = `Met ${een} per maand heb je in ${datum(n)}`;
     $('kop').textContent = eur(tot);
     $('kop-onder').textContent = S.metInflatie ? `in euro's van nu, ${eur(mijn.nominaal[n])} op de rekening` : 'op de rekening, zonder inflatie';
-    $('ingelegd').textContent = eur(mijn.ingelegd[n]); $('verschil').textContent = eur(Math.abs(verschil));
-    $('verschil-naam').textContent = verschil < 0 ? 'Minder dan de bank' : 'Meer dan de bank';
-    $('plak-tekst').textContent = `In ${datum(n)}`; $('plak-som').textContent = eur(tot);
+    $('ingelegd').textContent = eur(mijn.ingelegd[n]);
+    $('verschil').textContent = eur(Math.abs(verschil)); $('verschil-naam').textContent = verschil < 0 ? 'Minder dan de bank' : 'Meer dan de bank';
+    $('extra').textContent = eur(Math.abs(extra)); $('extra-naam').textContent = `${extra < 0 ? 'Minder' : 'Extra'} bij ${twee} per maand`;
+    $('plak').innerHTML = [[een, tot], [twee, reeksen[0].reeks2[n]]].slice(0, S.inleg === S.inleg2 ? 1 : 2).map(([i, v]) => `<span>Met ${i}<b>${eur(v)}</b></span>`).join('');
     $('opnieuw').textContent = eerder ? 'Zet mijn bedragen terug' : 'Begin opnieuw';
-    tekenVelden(); tekenKlok(); tekenGrafiek(lijnen);
+
+    const waarde = `in ${datum(n)}` + (S.metInflatie ? ", in euro's van nu" : ''), rij = (l, cellen) => `<tr${l.hoofd ? ' class="mijn"' : ''}><th scope="row"><span class="streep ${l.soort || ''}" style="--c:${l.kleur}"></span>${l.naam}</th>${cellen.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+    $('uitleg-bank').textContent = `Met ${een} per maand, ${waarde}.`;
+    $('rijen-bank').innerHTML = reeksen.map((l) => { const v = l.reeks[n], d = v - bank; return rij(l, [eur(v), verschilEur(d), bank ? verschilPct((d / bank) * 100) : '0%']); }).join('');
+    const meer = (S.inleg2 - S.inleg) * n;
+    $('h-inleg').textContent = `Verschil tussen ${een} en ${twee} per maand`;
+    $('uitleg-inleg').textContent = meer ? `Je legt in totaal ${eur(Math.abs(meer))} ${meer < 0 ? 'minder' : 'meer'} in. Bedragen ${waarde}.` : 'Vul twee verschillende bedragen in om het verschil te zien.';
+    $('kol-1').textContent = een; $('kol-2').textContent = twee;
+    $('rijen-inleg').innerHTML = reeksen.map((l) => rij(l, [eur(l.reeks[n]), eur(l.reeks2[n]), verschilEur(l.reeks2[n] - l.reeks[n])])).join('');
+    tekenVelden(); tekenLooptijd(); tekenGrafiek(lijnen);
   }
   let wacht = 0;
   const teken = () => { if (!wacht) wacht = requestAnimationFrame(() => { wacht = 0; alles(); }); };
