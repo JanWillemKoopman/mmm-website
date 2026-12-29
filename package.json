@@ -1,0 +1,9 @@
+{
+  "name": "spaarplan",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Eenvoudig dashboard voor spaargeld in ETF's en op deposito",
+  "scripts": {
+    "test": "node --test"
+  }
+}

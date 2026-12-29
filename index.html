@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaarplan</title>
+<meta name="claude:search" content="Eenvoudige rekenhulp in het Nederlands voor spaargeld in ETF's en op een deposito. Je stelt startbedragen, inleg per maand, verdeling, rendement, rente, inflatie en looptijd in en ziet per maand hoe het groeit. Zachte saliekleurige widgets met een oranje accent, een draaiknop en een lijngrafiek. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<main>
+  <section class="paneel held" aria-labelledby="kop">
+    <p class="stil" id="kop-boven"></p>
+    <h1 id="kop">Spaarplan</h1>
+    <p class="stil" id="kop-onder"></p>
+    <svg id="klok" viewBox="0 0 260 260" role="slider" tabindex="0" aria-label="Looptijd in jaren" aria-valuemin="1" aria-valuemax="30"></svg>
+    <div class="put som">
+      <div><small>Zelf ingelegd</small><b id="ingelegd"></b></div>
+      <div><small id="verschil-naam">Meer dan de bank</small><b id="verschil"></b></div>
+    </div>
+  </section>
+
+  <section class="paneel grafiekvak" aria-labelledby="h-grafiek">
+    <h2 id="h-grafiek">Groei per maand</h2>
+    <div class="put doek">
+      <svg id="grafiek" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+  </section>
+
+  <form id="invoer" autocomplete="off" aria-label="Instellingen">
+    <fieldset class="paneel">
+      <legend>ETF's</legend>
+      <div data-veld="startEtf"></div>
+      <div data-veld="rendementEtf"></div>
+    </fieldset>
+    <fieldset class="paneel">
+      <legend>Deposito</legend>
+      <div data-veld="startDeposito"></div>
+      <div data-veld="renteDeposito"></div>
+    </fieldset>
+    <fieldset class="paneel">
+      <legend>Inleg per maand</legend>
+      <div data-veld="inleg"></div>
+      <div data-veld="deelEtf"></div>
+    </fieldset>
+    <fieldset class="paneel">
+      <legend>Inflatie</legend>
+      <label class="schakel"><span id="inflatie-stand"></span><input id="metInflatie" type="checkbox"><i></i></label>
+      <div data-veld="inflatie"></div>
+    </fieldset>
+  </form>
+
+  <footer>
+    <p class="stil">Rekenvoorbeeld zonder belasting en kosten. Op een deposito kun je meestal niet elke maand bijstorten. Wat je invult blijft in deze browser.</p>
+    <button id="opnieuw" class="pil" type="button">Begin opnieuw</button>
+  </footer>
+</main>
+
+<div id="plak" class="plak" aria-hidden="true" hidden><span id="plak-tekst"></span><b id="plak-som"></b></div>
+
+<script src="rekenmodel.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
