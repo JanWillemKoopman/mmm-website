@@ -9,7 +9,11 @@
 
   const fE = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const fG = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 });
+  const fD = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const eur = (v) => fE.format(Math.round(v) || 0);
+  const plus = (v, t) => (Math.round(v * 10) > 0 ? '+' : Math.round(v * 10) < 0 ? '−' : '') + t;
+  const verschilEur = (v) => { v = Math.round(v); return plus(v, eur(Math.abs(v))); };
+  const verschilPct = (v) => plus(v, fD.format(Math.abs(v)) + '%');
   const nu = new Date(), BEGIN = nu.getFullYear() * 12 + nu.getMonth();
   const datum = (k) => MND[(BEGIN + k) % 12] + ' ' + Math.floor((BEGIN + k) / 12);
 
@@ -18,12 +22,12 @@
     rendementEtf: { lab: 'Rendement', tot: 12, stap: 0.1, std: 6, min: -50, max: 50 },
     startDeposito: { lab: 'Startbedrag', euro: 1, tot: 100000, stap: 500, std: 5000 },
     renteDeposito: { lab: 'Rente', tot: 12, stap: 0.1, std: 3.5, min: -20, max: 50 },
-    inleg: { lab: 'Bedrag', euro: 1, tot: 1500, stap: 10, std: 200 },
-    deelEtf: { lab: "Naar ETF's", tot: 100, stap: 5, std: 50, max: 100 },
+    inleg: { lab: 'Bedrag', euro: 1, tot: 1500, stap: 10, std: 50 },
+    deelEtf: { lab: "Naar ETF's", tot: 100, stap: 5, std: 75, max: 100 },
     inflatie: { lab: 'Gemiddeld', tot: 12, stap: 0.1, std: 2.5, min: -20, max: 50 },
   };
   const grens = (n, v) => klem(v, VELD[n].min ?? 0, VELD[n].max ?? 1e8);
-  const standaard = () => ({ ...Object.fromEntries(Object.keys(VELD).map((n) => [n, VELD[n].std])), metInflatie: true, jaren: 15 });
+  const standaard = () => ({ ...Object.fromEntries(Object.keys(VELD).map((n) => [n, VELD[n].std])), metInflatie: true, jaren: 15, versie: 3 });
 
   /* Opgeslagen gegevens kunnen oud of beschadigd zijn. Wat niet klopt valt terug op de standaard. */
   function herstel(d) {
@@ -32,6 +36,8 @@
       const s = d.S.sc[klem(d.U?.act | 0, 0, d.S.sc.length - 1)] || {}, t = s.eigen ? s : d.S;
       d = { ...s, rendementEtf: t.rendementEtf, renteDeposito: t.renteDeposito, inflatie: d.S.inflatie, metInflatie: d.S.metInflatie, jaren: d.S.maanden / 12 };
     }
+    /* Wie de vorige standaard van 200 euro en 50% nooit heeft aangepast krijgt de nieuwe. */
+    if (d && d.versie !== 3 && d.inleg === 200 && d.deelEtf === 50) d = { ...d, inleg: undefined, deelEtf: undefined };
     for (const n in VELD) if (Number.isFinite(d?.[n])) uit[n] = grens(n, d[n]);
     if (Number.isFinite(d?.jaren)) uit.jaren = klem(Math.round(d.jaren), 1, 30);
     if (typeof d?.metInflatie === 'boolean') uit.metInflatie = d.metInflatie;
@@ -115,7 +121,7 @@
   }
   function tekenGrafiek(lijnen) {
     const W = svg.clientWidth; if (!W) return;
-    const smal = W < 560, n = S.jaren * 12, P = (v) => v.toFixed(1), h = smal ? 270 : 330;
+    const smal = W < 560, n = S.jaren * 12, P = (v) => v.toFixed(1), h = smal ? 270 : 264;
     const ts = stappen(Math.max(1, ...lijnen.map((l) => Math.max(...l.reeks))), smal ? 4 : 5), hi = ts.at(-1);
     const as = (v) => (smal ? fG.format(v) : eur(v));
     const L = Math.max(...ts.map((t) => as(t).length)) * 8 + 14, R = smal ? 84 : 150, T = 14, B = T + h;
@@ -176,11 +182,17 @@
     const n = S.jaren * 12, start = S.startEtf + S.startDeposito, basis = { ...S, maanden: n };
     const mijn = bereken(basis), tot = mijn.totaal[n];
     const bank = bereken({ ...basis, rendementEtf: 0, renteDeposito: 0 }).totaal, verschil = tot - bank[n];
-    const lijnen = [{ naam: 'Jouw verdeling', kort: 'Jij', reeks: mijn.totaal, kleur: ORANJE, hoofd: true },
+    const reeksen = [{ naam: 'Jouw verdeling', kort: 'Jij', reeks: mijn.totaal, kleur: ORANJE, hoofd: true },
       { naam: "Alles in ETF's", kort: "ETF's", reeks: bereken({ ...basis, startEtf: start, startDeposito: 0, deelEtf: 100 }).totaal, kleur: '#39443f' },
       { naam: 'Alles op deposito', kort: 'Deposito', reeks: bereken({ ...basis, startEtf: 0, startDeposito: start, deelEtf: 0 }).totaal, kleur: '#7d8983' },
-      { naam: 'Bank zonder rente', kort: 'Bank', reeks: bank, kleur: '#525d57', stippel: true }]
-      .filter((l) => l.hoofd || Math.abs(l.reeks[n] - tot) >= 1);
+      { naam: 'Bank zonder rente', kort: 'Bank', reeks: bank, kleur: '#525d57', stippel: true }];
+    const lijnen = reeksen.filter((l) => l.hoofd || Math.abs(l.reeks[n] - tot) >= 1);
+    $('tabel-uitleg').textContent = `In ${datum(n)}` + (S.metInflatie ? ", in euro's van nu" : '');
+    $('rijen').innerHTML = reeksen.map((l) => {
+      const v = l.reeks[n], d = v - bank[n];
+      return `<tr${l.hoofd ? ' class="mijn"' : ''}><th scope="row"><span class="streep${l.stippel ? ' stippel' : ''}" style="--c:${l.kleur}"></span>${l.naam}</th><td>${eur(v)}</td>`
+        + (l.reeks === bank ? '<td>€ 0</td><td>0%</td></tr>' : `<td>${verschilEur(d)}</td><td>${bank[n] ? verschilPct((d / bank[n]) * 100) : '0%'}</td></tr>`);
+    }).join('');
     $('kop-boven').textContent = `In ${datum(n)} heb je`;
     $('kop').textContent = eur(tot);
     $('kop-onder').textContent = S.metInflatie ? `in euro's van nu, ${eur(mijn.nominaal[n])} op de rekening` : 'op de rekening, zonder inflatie';

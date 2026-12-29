@@ -35,7 +35,7 @@ button,input{font:inherit;color:inherit}
 .som b{font-weight:500;font-size:20px;letter-spacing:-.02em}
 
 .grafiekvak{display:flex;flex-direction:column}
-.doek{position:relative;flex:1;margin-top:16px;padding:12px 8px 8px}
+.doek{position:relative;margin-top:16px;padding:12px 8px 8px}
 .doek svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;border-radius:22px}
 .doek svg.aanraak:focus{outline:0}
 .doek text{font-size:14px;fill:var(--stil)}
@@ -46,8 +46,19 @@ button,input{font:inherit;color:inherit}
 .tip div{display:grid;grid-template-columns:20px auto 1fr;gap:3px 8px;align-items:center;margin-top:6px}
 .tip div b{font-variant-numeric:tabular-nums;text-align:right}
 .tip i{font-style:normal;color:var(--stil)}
-.tip span{height:4px;border-radius:2px;background:var(--c)}
-.tip .stippel{border-radius:0;background:radial-gradient(circle,var(--c) 0 1.6px,transparent 2px) 0/6.6px 4px}
+.tip span,.streep{height:4px;border-radius:2px;background:var(--c)}
+.tip .stippel,.streep.stippel{border-radius:0;background:radial-gradient(circle,var(--c) 0 1.6px,transparent 2px) 0/6.6px 4px}
+
+.streep{flex:none;width:20px}
+.tabelkop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px;margin-top:24px}
+.tabel{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 0 7px 14px;text-align:right;white-space:nowrap;font-weight:400}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:15px;color:var(--stil);padding-block:4px}
+tbody tr{border-top:1px solid #c5cdc8}
+tbody th{display:flex;align-items:center;gap:10px}
+.mijn>*{font-weight:600}
 
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:inherit}
 fieldset{border:0;margin:0}
@@ -85,11 +96,20 @@ footer p{flex:1 1 300px;max-width:80ch}
 @media(min-width:900px){
   main{grid-template-columns:minmax(300px,1fr) minmax(0,2.5fr)}
   form,footer{grid-column:1/-1}
+  #klok{width:min(100%,270px);margin-block:auto}
+  .som{margin-top:0}
 }
 @media(max-width:899px){
   main{padding-bottom:96px}
   .doek{padding:10px 2px 6px}
+
   .schakel{margin-bottom:12px}
+}
+@media(max-width:560px){
+  table{font-size:14px;letter-spacing:-.01em}thead th{font-size:14px}
+  th,td{padding-left:8px}
+  tbody th{white-space:normal;line-height:1.25;gap:7px}
+  .streep{width:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 @media(forced-colors:active){.paneel,.put,.pil,.getal{border:1px solid}}

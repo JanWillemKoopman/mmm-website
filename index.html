@@ -29,6 +29,13 @@
       <svg id="grafiek" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
       <div class="tip" id="tip" hidden></div>
     </div>
+    <div class="tabelkop"><h2 id="h-tabel">Verschil met de bank zonder rente</h2><p class="stil" id="tabel-uitleg"></p></div>
+    <div class="tabel">
+      <table aria-labelledby="h-tabel">
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Bedrag</th><th scope="col">Verschil</th><th scope="col">In %</th></tr></thead>
+        <tbody id="rijen"></tbody>
+      </table>
+    </div>
   </section>
 
   <form id="invoer" autocomplete="off" aria-label="Instellingen">

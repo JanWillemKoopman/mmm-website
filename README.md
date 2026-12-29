@@ -12,7 +12,7 @@ Open `index.html` in een browser. Er is geen installatie en geen server nodig.
 - Inflatie, aan of uit
 - Looptijd van 1 tot 30 jaar met de draaiknop
 
-De grafiek zet jouw verdeling naast alles in ETF's, alles op deposito en een bankrekening zonder rente.
+De grafiek zet jouw verdeling naast alles in ETF's, alles op deposito en een bankrekening zonder rente. De tabel eronder toont per scenario het verschil met die bankrekening in euro's en in procenten.
 
 ## Hoe het rekent
 
