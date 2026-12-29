@@ -3,186 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spaarplan kinderen</title>
-<meta name="claude:search" content="Interactieve rekenhulp in het Nederlands om spaarscenario's voor kinderen te vergelijken. Je verdeelt geld over ETF's en een deposito, stelt startbedrag, inleg, rendement, rente en inflatie in en ziet per maand hoe het groeit. Zachte saliekleurige widgets met oranje vloeistof, een draaiknop voor de looptijd en een lijngrafiek. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
+<title>Spaarplan</title>
+<meta name="claude:search" content="Eenvoudige rekenhulp in het Nederlands voor spaargeld in ETF's en op een deposito. Je stelt startbedragen, inleg per maand, verdeling, rendement, rente, inflatie en looptijd in en ziet per maand hoe het groeit. Zachte saliekleurige widgets met een oranje accent, een draaiknop en een lijngrafiek. Ook te vinden als spaarcalculator, beleggingscalculator of samengestelde rente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
-<div class="blad">
-
-<header class="balk">
-  <strong>Spaarplan voor de kinderen</strong>
-  <div class="acties">
-    <button id="opnieuw" class="pil" type="button">Voorbeeld terugzetten</button>
-    <div class="duo">
-      <svg viewBox="0 0 116 56" aria-hidden="true"><path id="duo-vorm"/></svg>
-      <button id="terug" type="button" aria-label="Ongedaan maken" title="Ongedaan maken" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4.5 10.5 9 15M5 10.5h9a5 5 0 0 1 0 10h-3"/></svg></button>
-      <button id="vooruit" type="button" aria-label="Opnieuw uitvoeren" title="Opnieuw uitvoeren" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 4.5 4.5L15 15M19 10.5h-9a5 5 0 0 0 0 10h3"/></svg></button>
-    </div>
-  </div>
-</header>
-
 <main>
   <section class="paneel held" aria-labelledby="kop">
     <p class="stil" id="kop-boven"></p>
     <h1 id="kop">Spaarplan</h1>
-    <p id="kop-onder"></p>
-    <div class="put blokregel">
-      <div><small>Gekozen scenario</small><b id="blok-naam"></b></div>
-      <div><small>Per kind</small><b id="blok-kind"></b></div>
-    </div>
-    <div class="klokken">
-      <div class="klokvak">
-        <svg id="klok" viewBox="0 0 260 260" role="slider" tabindex="0" aria-label="Looptijd in maanden" aria-valuemin="12" aria-valuemax="360"></svg>
-      </div>
-      <figure class="tegelvak">
-        <div class="tegel"><svg id="blob" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
-        <figcaption id="blob-tekst"></figcaption>
-      </figure>
-    </div>
-    <div class="put looptijd">
-      <button id="korter" class="rond" type="button" aria-label="Een maand korter">−</button>
-      <div id="snel" class="snel"></div>
-      <button id="langer" class="rond" type="button" aria-label="Een maand langer">+</button>
+    <p class="stil" id="kop-onder"></p>
+    <svg id="klok" viewBox="0 0 260 260" role="slider" tabindex="0" aria-label="Looptijd in jaren" aria-valuemin="1" aria-valuemax="30"></svg>
+    <div class="put som">
+      <div><small>Zelf ingelegd</small><b id="ingelegd"></b></div>
+      <div><small>Erbij verdiend</small><b id="verdiend"></b></div>
     </div>
   </section>
 
   <section class="paneel grafiekvak" aria-labelledby="h-grafiek">
-    <div class="kopregel">
-      <div>
-        <h2 id="h-grafiek">Groei per maand</h2>
-        <p id="grafiek-uitleg" class="stil"></p>
-      </div>
-      <div class="keuzes">
-        <div class="keuze" id="k-beeld" role="group" aria-label="Weergave">
-          <button type="button" data-v="vergelijk">Vergelijk</button><button type="button" data-v="opbouw">Opbouw</button>
-        </div>
-        <div class="keuze" id="k-bereik" role="group" aria-label="Periode in de grafiek">
-          <button type="button" data-v="12">1 jaar</button><button type="button" data-v="60">5 jaar</button><button type="button" data-v="120">10 jaar</button><button type="button" data-v="0">Alles</button>
-        </div>
-      </div>
-    </div>
+    <h2 id="h-grafiek">Groei per maand</h2>
     <div class="put doek">
-      <svg id="hoofd" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
-      <div class="tip" id="tip-hoofd" hidden></div>
+      <svg id="grafiek" tabindex="0" role="img" aria-label="Bedrag per maand. Lees met de pijltjestoetsen elke maand af."></svg>
+      <div class="tip" id="tip" hidden></div>
     </div>
-    <div id="legenda" class="legenda"></div>
   </section>
 
-  <section class="buizenvak" aria-labelledby="h-buizen">
-    <h2 id="h-buizen">Scenario's</h2>
-    <div id="buizen" class="buizen"></div>
-    <p id="voorbeeld" class="stil">Dit zijn voorbeeldbedragen. Tik op een scenario en vul je eigen getallen in.</p>
-  </section>
-
-  <form id="invoer" class="paneel invoer" autocomplete="off" aria-label="Instellingen van het gekozen scenario">
-    <div class="scenariokop">
-      <div class="put naamveld"><label for="naam">Dit scenario pas je aan</label><input id="naam" type="text" maxlength="28"></div>
-      <button id="kopieer" class="pil" type="button">Kopieer</button>
-      <button id="verwijder" class="pil" type="button">Verwijder</button>
-    </div>
-    <div class="groepen">
-      <fieldset>
-        <legend>Startbedrag</legend>
-        <div data-veld="startEtf"></div>
-        <div data-veld="startDeposito"></div>
-        <p class="stil" id="stand"></p>
-      </fieldset>
-      <fieldset>
-        <legend>Inleg per maand</legend>
-        <div data-veld="inleg"></div>
-        <div data-veld="deelEtf"></div>
-        <div id="verdeling" class="verdeling"></div>
-        <div data-veld="inlegGroei"></div>
-      </fieldset>
-      <fieldset>
-        <legend>Verwachting per jaar</legend>
-        <div data-veld="rendementEtf"></div>
-        <div data-veld="renteDeposito"></div>
-        <label class="schakel"><input id="eigen" type="checkbox"><i></i><span>Alleen voor dit scenario</span></label>
-      </fieldset>
-      <fieldset>
-        <legend>Inflatie</legend>
-        <label class="schakel groot"><input id="metInflatie" type="checkbox"><i></i><span id="inflatie-stand"></span></label>
-        <div data-veld="inflatie"></div>
-        <p class="stil" id="inflatie-uitleg"></p>
-      </fieldset>
-    </div>
+  <form id="invoer" autocomplete="off" aria-label="Instellingen">
+    <fieldset class="paneel">
+      <legend>ETF's</legend>
+      <div data-veld="startEtf"></div>
+      <div data-veld="rendementEtf"></div>
+    </fieldset>
+    <fieldset class="paneel">
+      <legend>Deposito</legend>
+      <div data-veld="startDeposito"></div>
+      <div data-veld="renteDeposito"></div>
+    </fieldset>
+    <fieldset class="paneel">
+      <legend>Inleg per maand</legend>
+      <div data-veld="inleg"></div>
+      <div data-veld="deelEtf"></div>
+    </fieldset>
+    <fieldset class="paneel">
+      <legend>Inflatie</legend>
+      <label class="schakel"><span id="inflatie-stand"></span><input id="metInflatie" type="checkbox"><i></i></label>
+      <div data-veld="inflatie"></div>
+    </fieldset>
   </form>
 
-  <section class="paneel herkomst" aria-labelledby="h-cijfers">
-    <h2 id="h-cijfers">Waar het geld vandaan komt</h2>
-    <dl id="cijfers" class="cijfers"></dl>
-  </section>
-
-  <section class="paneel maandvak" aria-labelledby="h-maand">
-    <h2 id="h-maand">Wat er elke maand bij komt</h2>
-    <p id="maand-uitleg" class="stil"></p>
-    <div class="put doek">
-      <svg id="maand" tabindex="0" role="img" aria-label="Inleg en opbrengst per maand. Lees met de pijltjestoetsen elke maand af."></svg>
-      <div class="tip" id="tip-maand" hidden></div>
-    </div>
-    <div id="legenda-maand" class="legenda"></div>
-  </section>
-
-  <section class="heel" aria-labelledby="h-kinderen">
-    <div class="kopregel">
-      <div>
-        <h2 id="h-kinderen">Wat elk kind krijgt</h2>
-        <p class="stil">Elk kind heeft een gelijk deel van de start en de inleg. Dat deel groeit door tot de leeftijd die je kiest, ook als die na de looptijd ligt.</p>
-      </div>
-      <label class="kiesveld">Geld komt vrij op <select id="leeftijd"></select></label>
-    </div>
-    <div id="kinderen" class="kinderen"></div>
-  </section>
-
-  <section class="paneel half" aria-labelledby="h-anders">
-    <h2 id="h-anders">Als het anders loopt</h2>
-    <p id="anders-uitleg"></p>
-    <div id="anders" class="anders"></div>
-  </section>
-
-  <section class="paneel half" aria-labelledby="h-doel">
-    <h2 id="h-doel">Een doel halen</h2>
-    <div data-veld="doel"></div>
-    <div id="doelen" class="doelen"></div>
-  </section>
-
-  <section class="paneel heel" aria-labelledby="h-tabel">
-    <div class="kopregel">
-      <div>
-        <h2 id="h-tabel">Alle maanden op een rij</h2>
-        <p id="tabel-uitleg" class="stil"></p>
-      </div>
-      <div class="keuzes">
-        <div class="keuze" id="k-tabel" role="group" aria-label="Indeling van de tabel">
-          <button type="button" data-v="maand">Per maand</button><button type="button" data-v="jaar">Per jaar</button>
-        </div>
-        <button id="kopieer-tabel" class="pil" type="button">Kopieer tabel</button>
-      </div>
-    </div>
-    <div class="put tabel" tabindex="0" role="region" aria-labelledby="h-tabel">
-      <table>
-        <thead><tr><th>Maand</th><th>Inleg</th><th>Opbrengst</th><th>ETF's</th><th>Deposito</th><th>Totaal</th></tr></thead>
-        <tbody id="rijen"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="heel" aria-labelledby="h-weten">
-    <h2 id="h-weten">Goed om te weten</h2>
-    <div class="weten">
-      <div><h3>Een deposito staat vast</h3><p>Meestal kun je er niet elke maand geld bij storten. Zie de inleg hier als geld dat je eerst spaart en daarna vastzet. De rente ligt alleen vast voor de termijn die je kiest.</p></div>
-      <div><h3>ETF's stijgen niet in een rechte lijn</h3><p>De grafiek rekent met een gemiddelde. In het echt zitten er jaren met flink verlies tussen. Dat telt zwaarder als een kind het geld bijna nodig heeft.</p></div>
-      <div><h3>Belasting en kosten tellen niet mee</h3><p>Vermogen van kinderen onder de 18 geven ouders op in hun eigen <a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_">box 3</a>. Vul bij ETF's het rendement na fondskosten in.</p></div>
-      <div><h3>Je gegevens blijven bij jou</h3><p>Wat je invult wordt alleen in deze browser bewaard. Op een ander apparaat begin je weer met de voorbeeldbedragen.</p></div>
-    </div>
-  </section>
+  <footer>
+    <p class="stil">Rekenvoorbeeld zonder belasting en kosten. Op een deposito kun je meestal niet elke maand bijstorten. Wat je invult blijft in deze browser.</p>
+    <button id="opnieuw" class="pil" type="button">Begin opnieuw</button>
+  </footer>
 </main>
-</div>
 
 <div id="plak" class="plak" aria-hidden="true" hidden><span id="plak-tekst"></span><b id="plak-som"></b></div>
 
